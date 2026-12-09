@@ -1,0 +1,14 @@
+{{/*
+  A bookplate, for the pages nobody designs: 404 and taxonomy listings.
+
+  Takes: dict "label" <string> "title" <string> "body" <string, optional>
+*/}}
+{{- $name := or site.Params.author.name site.Title -}}
+<section class="bookplate">
+  <span class="bookplate-label">{{ .label }}</span>
+  <span class="bookplate-monogram" aria-hidden="true">
+    {{- substr $name 0 1 | upper -}}
+  </span>
+  <h1 class="bookplate-title">{{ .title }}</h1>
+  {{ with .body }}<p class="bookplate-body">{{ . }}</p>{{ end }}
+</section>

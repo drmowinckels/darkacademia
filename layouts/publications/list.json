@@ -1,0 +1,25 @@
+{{- /* Machine-readable publication list; also the fixture check in tools/test-publications.sh. */ -}}
+{{- $out := slice -}}
+{{- range .Pages.ByDate -}}
+  {{- $p := .Params -}}
+  {{- $out = $out | append (dict
+    "key" $p.key
+    "type" $p.pubType
+    "title" .Title
+    "authors" $p.authors
+    "year" $p.year
+    "month" $p.month
+    "venue" $p.venue
+    "volume" $p.volume
+    "number" $p.number
+    "pages" $p.pages
+    "doi" $p.doi
+    "url" $p.url
+    "pdf" $p.pdf
+    "code" $p.code
+    "keywords" $p.keywords
+    "source" $p.source
+    "permalink" .RelPermalink
+  ) -}}
+{{- end -}}
+{{- jsonify (dict "indent" "  ") $out -}}

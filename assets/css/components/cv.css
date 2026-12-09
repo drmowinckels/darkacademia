@@ -1,0 +1,42 @@
+@layer components {
+  .cv-header {
+    @apply flex flex-wrap items-end justify-between gap-4 border-b pb-6;
+    border-color: var(--color-rule);
+  }
+
+  .cv-section {
+    @apply mt-10;
+  }
+
+  .cv-section-title {
+    @apply mb-4 border-b pb-1 font-sans text-xs font-semibold tracking-[0.18em] uppercase;
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  .cv-row {
+    @apply grid gap-x-6 gap-y-1 py-3 md:grid-cols-[9rem_1fr];
+  }
+
+  .cv-period {
+    @apply font-sans text-sm tabular-nums;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-role {
+    @apply font-semibold;
+  }
+
+  .cv-org {
+    @apply font-sans text-sm;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-detail {
+    @apply mt-1 text-base;
+  }
+
+  .cv-skill-group {
+    @apply mt-2;
+  }
+}

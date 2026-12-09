@@ -1,0 +1,164 @@
+/*
+ * Five dark-academia colour schemes: parchment and ink by day, candlelit library by
+ * night. Select one with `params.palette`; the value lands on <html data-palette="…">.
+ * Only the tokens that differ from assets/css/tokens.css are listed, and every preset
+ * is contrast-checked in both modes by `npm run contrast`.
+ *
+ * The selectors are element-scoped rather than html-scoped on purpose: any element
+ * carrying data-palette gets that scheme's tokens, which is what makes the palette
+ * preview page able to render all five at once.
+ *
+ * The dark rules match the element ITSELF (.dark[data-palette=…]), never a descendant.
+ * Custom properties inherit, so a dark page needs no descendant rule — and a light
+ * preview card sitting inside a dark page must be able to win back the light tokens.
+ */
+
+/* palette:oxblood:light */
+[data-palette="oxblood"] {
+  --color-paper: #f7f2e7;
+  --color-surface: #efe7d6;
+  --color-raised: #fdfaf2;
+  --color-ink: #211b16;
+  --color-ink-muted: #5e5243;
+  --color-accent: #7b2730;
+  --color-accent-hover: #601d25;
+  --color-on-accent: #fdfaf2;
+  --color-rule: #ddd2bb;
+  --color-gilt: #8a6a22;
+}
+/* end palette:oxblood:light */
+
+/* palette:oxblood:dark */
+.dark[data-palette="oxblood"] {
+  --color-paper: #15110e;
+  --color-surface: #1e1813;
+  --color-raised: #241d17;
+  --color-ink: #ece2d2;
+  --color-ink-muted: #a89880;
+  --color-accent: #d08a7d;
+  --color-accent-hover: #e0a79b;
+  --color-on-accent: #1d0c09;
+  --color-rule: #352b22;
+  --color-gilt: #d9b36a;
+}
+/* end palette:oxblood:dark */
+
+/* palette:ivy:light */
+[data-palette="ivy"] {
+  --color-paper: #f5f4ea;
+  --color-surface: #e8ece0;
+  --color-raised: #fcfbf4;
+  --color-ink: #1a1f1a;
+  --color-ink-muted: #4d594b;
+  --color-accent: #28543b;
+  --color-accent-hover: #1d402d;
+  --color-on-accent: #fcfbf4;
+  --color-rule: #d4dbcc;
+  --color-gilt: #7a6a1e;
+}
+/* end palette:ivy:light */
+
+/* palette:ivy:dark */
+.dark[data-palette="ivy"] {
+  --color-paper: #10140f;
+  --color-surface: #192017;
+  --color-raised: #1e261c;
+  --color-ink: #e4ebdf;
+  --color-ink-muted: #96a890;
+  --color-accent: #8fc49c;
+  --color-accent-hover: #abd6b5;
+  --color-on-accent: #0a1a11;
+  --color-rule: #2a3327;
+  --color-gilt: #cdb978;
+}
+/* end palette:ivy:dark */
+
+/* palette:walnut:light */
+[data-palette="walnut"] {
+  --color-paper: #f8f3e8;
+  --color-surface: #efe6d4;
+  --color-raised: #fdfaf3;
+  --color-ink: #231c13;
+  --color-ink-muted: #5f523c;
+  --color-accent: #80501a;
+  --color-accent-hover: #643d12;
+  --color-on-accent: #fdfaf3;
+  --color-rule: #e0d4bc;
+  --color-gilt: #7d5e18;
+}
+/* end palette:walnut:light */
+
+/* palette:walnut:dark */
+.dark[data-palette="walnut"] {
+  --color-paper: #15110c;
+  --color-surface: #1f1810;
+  --color-raised: #261e15;
+  --color-ink: #eee3cf;
+  --color-ink-muted: #ab9a7c;
+  --color-accent: #d9a94e;
+  --color-accent-hover: #e8c178;
+  --color-on-accent: #1a1206;
+  --color-rule: #382d1e;
+  --color-gilt: #e0bd6e;
+}
+/* end palette:walnut:dark */
+
+/* palette:prussian:light */
+[data-palette="prussian"] {
+  --color-paper: #f4f4f0;
+  --color-surface: #e7eaef;
+  --color-raised: #fcfcfa;
+  --color-ink: #171a21;
+  --color-ink-muted: #4c5466;
+  --color-accent: #23456e;
+  --color-accent-hover: #1a3455;
+  --color-on-accent: #fcfcfa;
+  --color-rule: #d2d8e0;
+  --color-gilt: #7c6a2a;
+}
+/* end palette:prussian:light */
+
+/* palette:prussian:dark */
+.dark[data-palette="prussian"] {
+  --color-paper: #0f1218;
+  --color-surface: #171c25;
+  --color-raised: #1c222c;
+  --color-ink: #e3e7ee;
+  --color-ink-muted: #95a0b0;
+  --color-accent: #93b7de;
+  --color-accent-hover: #b2cdea;
+  --color-on-accent: #0c1724;
+  --color-rule: #29303c;
+  --color-gilt: #d4bb76;
+}
+/* end palette:prussian:dark */
+
+/* palette:aubergine:light */
+[data-palette="aubergine"] {
+  --color-paper: #f7f3ee;
+  --color-surface: #ece4e5;
+  --color-raised: #fdfaf7;
+  --color-ink: #1f1a1d;
+  --color-ink-muted: #5a4f54;
+  --color-accent: #5f2a4e;
+  --color-accent-hover: #4a1f3d;
+  --color-on-accent: #fdfaf7;
+  --color-rule: #ded0d3;
+  --color-gilt: #806420;
+}
+/* end palette:aubergine:light */
+
+/* palette:aubergine:dark */
+.dark[data-palette="aubergine"] {
+  --color-paper: #140f13;
+  --color-surface: #1d161c;
+  --color-raised: #231b22;
+  --color-ink: #ebe0e4;
+  --color-ink-muted: #a6949d;
+  --color-accent: #cf98bd;
+  --color-accent-hover: #ddb2cf;
+  --color-on-accent: #1d0c18;
+  --color-rule: #332a31;
+  --color-gilt: #d6b374;
+}
+/* end palette:aubergine:dark */

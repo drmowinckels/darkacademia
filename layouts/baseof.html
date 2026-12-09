@@ -1,0 +1,22 @@
+<!doctype html>
+<html
+  lang="{{ site.Language.Locale }}"
+  dir="{{ or site.Language.Direction "ltr" }}"
+  data-palette="{{ site.Params.palette | default "oxblood" }}"
+  data-palette-default="{{ site.Params.palette | default "oxblood" }}"
+  {{ if site.Params.palettePreview | default false }}data-palette-preview="true"{{ end }}
+>
+  <head>
+    {{ partial "head/head.html" . }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ i18n "skip_to_content" }}</a>
+    {{ partial "header.html" . }}
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer/footer.html" . }}
+    {{ partial "footer/scripts.html" . }}
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

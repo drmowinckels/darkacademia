@@ -1,0 +1,32 @@
+{{ define "main" }}
+  {{ $pages := .Pages.ByDate.Reverse }}
+  {{ $upcoming := where $pages "Date" "ge" now }}
+  {{ $past := where $pages "Date" "lt" now }}
+  <div class="wrap-narrow section">
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Params.lead | default .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+    </header>
+
+    {{ with .Content }}<div class="prose mt-8">{{ . }}</div>{{ end }}
+
+    {{ with $upcoming }}
+      <section class="mt-10">
+        <h2 class="eyebrow">{{ i18n "upcoming_talks" }}</h2>
+        {{ range sort . "Date" }}
+          {{ partial "entry-row.html" (dict "page" . "level" 3) }}
+        {{ end }}
+      </section>
+    {{ end }}
+
+    {{/* The heading always accompanies its rows, so no level is ever skipped. */}}
+    {{ with $past }}
+      <section class="mt-10">
+        <h2 class="eyebrow">{{ i18n "past_talks" }}</h2>
+        {{ range . }}{{ partial "entry-row.html" (dict "page" . "level" 3) }}{{ end }}
+      </section>
+    {{ end }}
+
+    {{ if not $pages }}<p class="meta mt-10">{{ i18n "none_found" }}</p>{{ end }}
+  </div>
+{{ end }}

@@ -1,0 +1,145 @@
+{{/*
+  Parse BibTeX into a slice of normalised publication maps.
+
+  Takes: dict "content" <string>
+  Gives: slice of maps — see layouts/_partials/funcs/publications.html for the shape.
+
+  shortcut: field values may nest braces three deep ({{Protected}}, {\emph{x}},
+  {\'{e}}), which covers what real .bib files contain; Go's RE2 has no recursion, so
+  deeper nesting falls back to text up to the first closing brace. Upgrade to a
+  character-walking parser only if a real .bib in the wild breaks.
+*/}}
+
+{{- $raw := .content -}}
+{{- $raw = replaceRE `(?m)^[ \t]*%.*$` "" $raw -}}
+
+{{/* @ at the start of a line begins an entry; split there. */}}
+{{- $chunks := split (replaceRE `(?m)^[ \t]*@` "%%BIBSPLIT%%@" $raw) "%%BIBSPLIT%%" -}}
+
+{{- $months := dict
+  "jan" 1 "feb" 2 "mar" 3 "apr" 4 "may" 5 "jun" 6
+  "jul" 7 "aug" 8 "sep" 9 "oct" 10 "nov" 11 "dec" 12
+-}}
+{{- $textFields := slice "author" "title" "journal" "booktitle" "publisher" "abstract" "series"
+  "institution" "school" "organization" "note" "award" "address" "editor" "howpublished"
+  "journaltitle" "subtitle" "venue" -}}
+{{- $skipTypes := slice "string" "preamble" "comment" -}}
+
+{{- $entries := slice -}}
+{{- range $chunks -}}
+  {{- $chunk := trim . "\n \t\r" -}}
+  {{- $head := findRESubmatch `(?s)^@(\w+)\s*[\{\(]\s*([^,\s\}\)]+)\s*,` $chunk 1 -}}
+  {{- if $head -}}
+    {{- $type := lower (index (index $head 0) 1) -}}
+    {{- $key := index (index $head 0) 2 -}}
+    {{- if not (in $skipTypes $type) -}}
+
+      {{- $fields := dict -}}
+      {{- range findRESubmatch `(?is)[,\{]\s*([a-z][\w-]*)\s*=\s*(\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|"[^"]*"|[^,\}\s][^,\}]*)` $chunk -}}
+        {{- $name := lower (index . 1) -}}
+        {{- $value := trim (index . 2) " \n\t\r" -}}
+        {{- $value = replaceRE `^[\{"]` "" $value -}}
+        {{- $value = replaceRE `[\}"]$` "" $value -}}
+        {{- if in $textFields $name -}}
+          {{- $value = partial "funcs/latex-unescape.html" $value -}}
+        {{- else -}}
+          {{- $value = trim (replaceRE `[{}]` "" $value) " \n\t\r" -}}
+        {{- end -}}
+        {{- if not (isset $fields $name) -}}
+          {{- $fields = merge $fields (dict $name $value) -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $title := or (index $fields "title") "" -}}
+      {{- with index $fields "subtitle" -}}
+        {{- $title = printf "%s: %s" $title . -}}
+      {{- end -}}
+
+      {{/* Authors: "Last, First and Last, First" or "First Last and First Last". */}}
+      {{- $authors := slice -}}
+      {{- with index $fields "author" -}}
+        {{- range split (replaceRE `(?i)\s+and\s+` "%%AND%%" .) "%%AND%%" -}}
+          {{- $name := trim . " \n\t\r" -}}
+          {{- if $name -}}
+            {{- if strings.Contains $name "," -}}
+              {{- $parts := split $name "," -}}
+              {{- $last := trim (index $parts 0) " " -}}
+              {{- $first := trim (delimit (after 1 $parts) " ") " " -}}
+              {{- $name = trim (printf "%s %s" $first $last) " " -}}
+            {{- end -}}
+            {{- $authors = $authors | append $name -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{/* Year: the year field, else the first four digits of a biblatex date. */}}
+      {{- $year := 0 -}}
+      {{- $yearSrc := or (index $fields "year") (index $fields "date") "" -}}
+      {{- with findRESubmatch `(\d{4})` $yearSrc 1 -}}
+        {{- $year = int (index (index . 0) 1) -}}
+      {{- end -}}
+
+      {{- $month := 0 -}}
+      {{- $monthSrc := lower (or (index $fields "month") "") -}}
+      {{- if $monthSrc -}}
+        {{- if index $months (substr $monthSrc 0 3) -}}
+          {{- $month = index $months (substr $monthSrc 0 3) -}}
+        {{- else if findRE `^\d{1,2}$` $monthSrc -}}
+          {{- $month = int (strings.TrimLeft "0" $monthSrc | default "0") -}}
+        {{- end -}}
+      {{- else -}}
+        {{- with findRESubmatch `^\d{4}-(\d{2})` (or (index $fields "date") "") 1 -}}
+          {{- $month = int (strings.TrimLeft "0" (index (index . 0) 1) | default "0") -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $doi := index $fields "doi" | default "" -}}
+      {{- $doi = replaceRE `(?i)^(https?://(dx\.)?doi\.org/|doi:)\s*` "" $doi -}}
+
+      {{- $pages := index $fields "pages" | default "" -}}
+      {{- $pages = replaceRE `-{2,3}` "–" $pages -}}
+
+      {{- $keywords := slice -}}
+      {{- with index $fields "keywords" -}}
+        {{- range split . "," -}}
+          {{- with trim . " " -}}{{- $keywords = $keywords | append . -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $entries = $entries | append (dict
+        "key" $key
+        "type" $type
+        "title" $title
+        "authors" $authors
+        "editors" (index $fields "editor" | default "")
+        "year" $year
+        "month" $month
+        "venue" (or (index $fields "journal") (index $fields "journaltitle") (index $fields "booktitle") (index $fields "school") (index $fields "institution") (index $fields "publisher") "")
+        "booktitle" (index $fields "booktitle" | default "")
+        "volume" (index $fields "volume" | default "")
+        "number" (or (index $fields "number") (index $fields "issue") "")
+        "pages" $pages
+        "publisher" (index $fields "publisher" | default "")
+        "doi" $doi
+        "url" (index $fields "url" | default "")
+        "abstract" (index $fields "abstract" | default "")
+        "pdf" (index $fields "pdf" | default "")
+        "code" (or (index $fields "code") (index $fields "software") "")
+        "data" (index $fields "data" | default "")
+        "slides" (index $fields "slides" | default "")
+        "poster" (index $fields "poster" | default "")
+        "video" (index $fields "video" | default "")
+        "preprint" (or (index $fields "preprint") (index $fields "eprint") "")
+        "award" (index $fields "award" | default "")
+        "project" (index $fields "project" | default "")
+        "keywords" $keywords
+        "featured" (in (slice "true" "yes" "1") (lower (or (index $fields "featured") "")))
+        "source" "bibtex"
+        "bibtex" $chunk
+      ) -}}
+
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $entries -}}

@@ -1,0 +1,22 @@
+{{- $author := site.Params.author | default dict -}}
+{{- $links := slice -}}
+{{- with $author.email -}}
+  {{- $links = $links | append (dict "label" (i18n "contact") "icon" "fa-solid fa-envelope" "url" (printf "mailto:%s" .)) -}}
+{{- end -}}
+{{- with $author.orcid -}}
+  {{- $links = $links | append (dict "label" "ORCID" "icon" "fa-brands fa-orcid" "url" (printf "https://orcid.org/%s" .)) -}}
+{{- end -}}
+{{- range site.Params.social | default slice -}}
+  {{- if and .url (not (and $author.orcid (strings.Contains .url "orcid.org"))) -}}
+    {{- $links = $links | append (dict "label" (.label | default .platform) "icon" (.icon | default "fa-solid fa-link") "url" .url) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $links }}
+  <div class="social-links">
+    {{- range . }}
+      <a class="social-link" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="me noopener"{{ end }}>
+        <i class="{{ .icon }}" aria-hidden="true"></i>{{ .label }}
+      </a>
+    {{- end }}
+  </div>
+{{- end -}}

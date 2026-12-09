@@ -1,0 +1,5 @@
+<a class="btn{{ if .Get "primary" }} btn-primary{{ end }}" href="{{ .Get "url" }}"
+  {{- if hasPrefix (.Get "url") "http" }} rel="noopener"{{ end }}>
+  {{- with .Get "icon" }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}
+  {{ .Get "text" | default .Inner }}
+</a>

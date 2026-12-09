@@ -1,0 +1,69 @@
+{{/*
+  Collect every publication the site knows about, from a .bib file and/or OpenAlex.
+
+  Takes: nothing (reads params.publications). Gives: a slice of publication maps,
+  newest first. Hand-curated BibTeX wins over OpenAlex on a DOI or title collision,
+  but citation counts and open-access flags from OpenAlex are merged in.
+*/}}
+
+{{- $cfg := site.Params.publications | default dict -}}
+{{- $bib := slice -}}
+{{- $alex := slice -}}
+
+{{- with resources.Get ($cfg.bibtex | default "publications.bib") -}}
+  {{- $bib = partial "funcs/parse-bibtex.html" (dict "content" .Content) -}}
+{{- end -}}
+
+{{- if $cfg.openalexORCID -}}
+  {{- $alex = partial "funcs/openalex.html" (dict
+    "orcid" $cfg.openalexORCID
+    "mailto" ($cfg.openalexMailto | default "")
+    "max" ($cfg.openalexMax | default 200)
+    "abstracts" ($cfg.openalexAbstracts | default true)
+  ) -}}
+{{- end -}}
+
+{{/* Identity of a publication: its DOI, or a squashed title when there is no DOI. */}}
+{{- $fingerprint := slice -}}
+{{- $byPrint := dict -}}
+{{- $out := slice -}}
+{{- range $bib -}}
+  {{- $id := cond (ne .doi "") (lower .doi) (lower (replaceRE `[^a-z0-9]` "" (lower .title))) -}}
+  {{- if not (in $fingerprint $id) -}}
+    {{- $fingerprint = $fingerprint | append $id -}}
+    {{- $byPrint = merge $byPrint (dict $id .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $alex -}}
+  {{- $id := cond (ne .doi "") (lower .doi) (lower (replaceRE `[^a-z0-9]` "" (lower .title))) -}}
+  {{- if in $fingerprint $id -}}
+    {{/* Enrich the curated entry with the things only OpenAlex knows. */}}
+    {{- $existing := index $byPrint $id -}}
+    {{- $byPrint = merge $byPrint (dict $id (merge $existing (dict
+      "citations" (.citations | default 0)
+      "openAccess" (.openAccess | default false)
+      "pdf" (or $existing.pdf .pdf)
+      "abstract" (or $existing.abstract .abstract)
+    ))) -}}
+  {{- else -}}
+    {{- $fingerprint = $fingerprint | append $id -}}
+    {{- $byPrint = merge $byPrint (dict $id .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $fingerprint -}}
+  {{- $out = $out | append (index $byPrint .) -}}
+{{- end -}}
+
+{{/* Newest first; zero-padded so the sort key is plain lexical. */}}
+{{- $keyed := slice -}}
+{{- range $out -}}
+  {{- $keyed = $keyed | append (dict "sort" (printf "%04d%02d%s" .year .month (lower .title)) "entry" .) -}}
+{{- end -}}
+{{- $sorted := slice -}}
+{{- range sort $keyed "sort" "desc" -}}
+  {{- $sorted = $sorted | append .entry -}}
+{{- end -}}
+
+{{- return $sorted -}}

@@ -1,0 +1,27 @@
+{{/* One publication in a list. Takes a publication page. */}}
+{{- $p := .Params -}}
+<article
+  class="pub-entry"
+  data-pub-year="{{ $p.year }}"
+  data-pub-type="{{ $p.pubType }}"
+  x-show="matches({{ $p.year }}, '{{ $p.pubType }}')"
+>
+  <h3 class="pub-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with $p.award }}
+      <i class="fa-solid fa-award" title="{{ . }}" aria-hidden="true"></i>
+      <span class="visually-hidden">{{ i18n "award" }}: {{ . }}</span>
+    {{- end }}
+  </h3>
+  <p class="pub-authors">{{ partial "funcs/author-list.html" (dict "authors" $p.authors "max" 12) }}</p>
+  <p class="pub-venue">
+    {{- with $p.venue }}{{ . }}{{ end -}}
+    {{- with $p.volume }}, {{ . }}{{ with $p.number }}({{ . }}){{ end }}{{ end -}}
+    {{- with $p.pages }}, {{ . }}{{ end -}}
+    {{- if gt $p.year 0 }} ({{ $p.year }}){{ end -}}
+  </p>
+  {{- if and (site.Params.publications.showCitations | default false) (gt ($p.citations | default 0) 0) }}
+    <p class="meta">{{ i18n "cited_by" $p.citations }}</p>
+  {{- end }}
+  {{ partial "pub-links.html" $p }}
+</article>

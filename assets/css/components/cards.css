@@ -1,0 +1,145 @@
+@layer components {
+  .card {
+    @apply relative flex flex-col border p-6 transition-all duration-200;
+    border-color: var(--color-rule);
+    background-color: var(--color-raised);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* An accent edge that draws itself on hover, rather than a bigger drop shadow. */
+  .card::after {
+    @apply absolute top-0 left-6 h-0.5 w-0 transition-all duration-200 content-[''];
+    background-color: var(--color-accent);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::after {
+    @apply w-12;
+  }
+
+  .card-title {
+    @apply text-xl;
+  }
+
+  .card-title a {
+    @apply no-underline;
+  }
+
+  .card-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .card-body {
+    @apply mt-2 flex-1 text-base;
+    color: var(--color-ink-muted);
+  }
+
+  .card-footer {
+    @apply mt-4 flex flex-wrap items-center gap-2;
+  }
+
+  .card-grid {
+    @apply grid gap-6 sm:grid-cols-2;
+  }
+
+  .card-grid-3 {
+    @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  /* Home page profile block: portrait beside bio. */
+  .profile {
+    @apply flex flex-col gap-8 md:flex-row md:items-start;
+  }
+
+  .profile-portrait {
+    @apply w-40 shrink-0 md:w-52;
+  }
+
+  /* Shape is owned by .portrait-plate / .portrait-arch, which load earlier. */
+  .profile-portrait img {
+    @apply w-full;
+  }
+
+  .profile-name {
+    @apply text-4xl md:text-5xl;
+  }
+
+  .profile-role {
+    @apply mt-2 font-sans text-base;
+    color: var(--color-ink-muted);
+  }
+
+  .profile-bio {
+    @apply mt-4;
+    max-width: var(--measure-prose);
+  }
+
+  .social-links {
+    @apply mt-5 flex flex-wrap items-center gap-3;
+  }
+
+  .social-link {
+    @apply inline-flex items-center gap-2 border px-3 py-1.5 font-sans text-sm no-underline transition-colors;
+    border-color: var(--color-rule);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+  }
+
+  .social-link i {
+    color: var(--color-accent);
+  }
+
+  .social-link:hover {
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 6%, transparent);
+  }
+
+  /* Dated row used by talks, teaching and post lists: year gutter, then content. */
+  .entry-row {
+    @apply grid gap-x-6 gap-y-1 border-b py-5 pl-4 transition-colors md:grid-cols-[7rem_1fr];
+    border-color: var(--color-rule);
+    box-shadow: inset 2px 0 0 transparent;
+    margin-left: -1rem;
+  }
+
+  .entry-row:hover {
+    background-color: color-mix(in srgb, var(--color-accent) 5%, transparent);
+    box-shadow: inset 2px 0 0 var(--color-accent);
+  }
+
+  .entry-date {
+    @apply font-sans text-sm tabular-nums;
+    color: var(--color-accent);
+    text-wrap: nowrap;
+  }
+
+  .entry-title {
+    @apply text-lg leading-snug;
+  }
+
+  .entry-title a {
+    @apply no-underline;
+  }
+
+  .entry-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .entry-note {
+    @apply text-base;
+    color: var(--color-ink-muted);
+  }
+
+  .entry-links {
+    @apply mt-1 flex flex-wrap gap-2;
+  }
+
+  .badge-row {
+    @apply mt-3 flex flex-wrap gap-1.5;
+  }
+}

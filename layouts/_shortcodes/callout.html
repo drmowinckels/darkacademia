@@ -1,0 +1,10 @@
+{{- $icons := dict "note" "fa-solid fa-circle-info" "tip" "fa-solid fa-lightbulb"
+  "warning" "fa-solid fa-triangle-exclamation" "important" "fa-solid fa-circle-exclamation" -}}
+{{- $kind := .Get "type" | default "note" -}}
+<aside class="callout">
+  <p class="callout-title">
+    <i class="{{ index $icons $kind | default "fa-solid fa-circle-info" }}" aria-hidden="true"></i>
+    {{ .Get "title" | default (humanize $kind) }}
+  </p>
+  <div class="callout-body">{{ .Inner | markdownify }}</div>
+</aside>

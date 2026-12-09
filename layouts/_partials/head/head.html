@@ -1,0 +1,76 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+{{/* Theme state must be set before first paint, so this script is inlined. */}}
+{{ with resources.Get "js/theme-toggle.js" }}
+  {{ with . | minify }}
+    <script>
+      {{ .Content | safeJS }}
+    </script>
+  {{ end }}
+{{ end }}
+
+{{ partial "head/meta.html" . }}
+
+<link
+  rel="preload"
+  href="{{ "webfonts/eb-garamond/eb-garamond-latin-wght-normal.woff2" | relURL }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+{{ $css := slice }}
+{{ with resources.Get "css/vendor/tailwind.css" }}
+  {{ $css = $css | append . }}
+{{ end }}
+{{/* Site-level overrides: drop assets/css/custom.css or custom.scss in your own site. */}}
+{{ with resources.Get "css/custom.scss" }}
+  {{ $css = $css | append (. | toCSS (dict "includePaths" (slice "assets/css"))) }}
+{{ end }}
+{{ with resources.Get "css/custom.css" }}
+  {{ $css = $css | append . }}
+{{ end }}
+{{ with $css }}
+  {{ $bundle := . | resources.Concat "css/academia.css" | minify | fingerprint }}
+  <link
+    rel="stylesheet"
+    href="{{ $bundle.RelPermalink }}"
+    integrity="{{ $bundle.Data.Integrity }}"
+  />
+{{ end }}
+
+{{/* Icons are not needed for first paint. */}}
+{{ with resources.Get "scss/fontawesome.scss" }}
+  {{ $fa := . | toCSS | minify | fingerprint }}
+  <link
+    rel="stylesheet"
+    href="{{ $fa.RelPermalink }}"
+    integrity="{{ $fa.Data.Integrity }}"
+    media="print"
+    onload="this.media='screen'"
+  />
+  <noscript><link rel="stylesheet" href="{{ $fa.RelPermalink }}" /></noscript>
+{{ end }}
+
+{{ partial "head/jsonld.html" . }}
+
+{{ range .AlternativeOutputFormats }}
+  <link
+    rel="{{ .Rel }}"
+    type="{{ .MediaType.Type }}"
+    href="{{ .Permalink }}"
+    title="{{ $.Site.Title }}"
+  />
+{{ end }}
+
+{{/* A monogram favicon built inline: no extra request, and no 404 out of the box. */}}
+{{ with site.Params.favicon }}
+  <link rel="icon" href="{{ . | relURL }}" />
+{{ else }}
+  {{ $palette := site.Params.palette | default "oxblood" }}
+  {{ $accent := index (site.Params.paletteAccent | default dict) $palette | default "#7b2730" }}
+  {{ $initial := substr (or site.Params.author.name site.Title "A") 0 1 | upper }}
+  {{ $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="%s"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="%%23fdfcfa">%s</text></svg>` (replace $accent "#" "%23") $initial }}
+  <link rel="icon" href="data:image/svg+xml,{{ $svg | safeURL }}" />
+{{ end }}

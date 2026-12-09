@@ -1,0 +1,68 @@
+<header
+  class="site-header"
+  x-data="{ open: false, scrolled: false }"
+  @scroll.window.throttle.100ms="scrolled = window.scrollY > 240"
+>
+  <div class="wrap">
+    <div class="site-header-inner">
+      <div class="flex min-w-0 items-center gap-3">
+        <a class="brand" href="{{ "" | relLangURL }}">
+          {{ or site.Params.author.nameShort site.Params.author.name site.Title }}
+        </a>
+        {{/* A running head, as a book carries the chapter title across the top. */}}
+        {{ if and .Title (not .IsHome) }}
+          <span class="running-head" x-show="scrolled" x-cloak x-transition aria-hidden="true">
+            {{ .Title }}
+          </span>
+        {{ end }}
+      </div>
+
+      <nav class="nav-links" aria-label="{{ i18n "nav_primary" }}">
+        {{ range site.Menus.main }}
+          {{ $link := partial "funcs/menu-url.html" (dict "url" .URL) }}
+          {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+          {{ if and (not $active) $.Page }}
+            {{ $active = hasPrefix $.RelPermalink $link.url }}
+          {{ end }}
+          <a
+            class="nav-link{{ if $active }} is-active{{ end }}"
+            href="{{ $link.url }}"
+            {{ with $link.lang }}hreflang="{{ . }}"{{ end }}
+            {{ if $active }}aria-current="page"{{ end }}
+          >
+            {{ or .Name (i18n .Identifier) }}
+          </a>
+        {{ end }}
+      </nav>
+
+      <div class="nav-actions">
+        {{ partial "lang-switcher.html" . }}
+        {{ partial "theme-toggle.html" . }}
+        <button
+          type="button"
+          class="icon-button nav-toggle"
+          @click="open = !open"
+          :aria-expanded="open ? 'true' : 'false'"
+          aria-controls="mobile-nav"
+          aria-label="{{ i18n "nav_toggle" }}"
+        >
+          <i class="fa-solid fa-bars" x-show="!open" aria-hidden="true"></i>
+          <i class="fa-solid fa-xmark" x-show="open" x-cloak aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" x-show="open" x-cloak x-transition>
+    <div class="wrap">
+      <nav aria-label="{{ i18n "nav_primary" }}">
+        {{ range site.Menus.main }}
+          {{ $link := partial "funcs/menu-url.html" (dict "url" .URL) }}
+          <a href="{{ $link.url }}" {{ with $link.lang }}hreflang="{{ . }}"{{ end }}>
+            {{ or .Name (i18n .Identifier) }}
+          </a>
+        {{ end }}
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,65 @@
+{{- $author := site.Params.author | default dict -}}
+{{- $pubSection := site.Params.publications.section | default "publications" -}}
+
+{{- if .IsHome -}}
+  {{- $sameAs := slice -}}
+  {{- with $author.orcid }}{{ $sameAs = $sameAs | append (printf "https://orcid.org/%s" .) }}{{ end -}}
+  {{- range site.Params.social | default slice -}}
+    {{- with .url }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- end -}}
+  {{- $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" ($author.name | default site.Title)
+    "url" site.Home.Permalink
+    "sameAs" $sameAs
+  -}}
+  {{- with $author.role }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end -}}
+  {{- with $author.affiliation }}
+    {{- $org := dict "@type" "Organization" "name" . -}}
+    {{- with $author.affiliationURL }}{{ $org = merge $org (dict "url" .) }}{{ end -}}
+    {{- $person = merge $person (dict "affiliation" $org) -}}
+  {{- end -}}
+  {{- with $author.photo }}{{ $person = merge $person (dict "image" (. | absURL)) }}{{ end -}}
+  <script type="application/ld+json">
+    {{ $person | jsonify (dict "indent" "  ") | safeJS }}
+  </script>
+
+{{- else if and .IsPage (eq .Type $pubSection) -}}
+  {{- $p := .Params -}}
+  {{- $authors := slice -}}
+  {{- range $p.authors }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end -}}
+  {{- $work := dict
+    "@context" "https://schema.org"
+    "@type" "ScholarlyArticle"
+    "headline" .Title
+    "name" .Title
+    "url" .Permalink
+    "author" $authors
+  -}}
+  {{- if gt ($p.year | default 0) 0 }}{{ $work = merge $work (dict "datePublished" (printf "%d" $p.year)) }}{{ end -}}
+  {{- with $p.venue }}{{ $work = merge $work (dict "isPartOf" (dict "@type" "Periodical" "name" .)) }}{{ end -}}
+  {{- with $p.doi }}
+    {{- $work = merge $work (dict "identifier" (printf "https://doi.org/%s" .) "sameAs" (printf "https://doi.org/%s" .)) -}}
+  {{- end -}}
+  {{- with $p.abstract }}{{ $work = merge $work (dict "abstract" .) }}{{ end -}}
+  {{- with $p.pages }}{{ $work = merge $work (dict "pagination" .) }}{{ end -}}
+  <script type="application/ld+json">
+    {{ $work | jsonify (dict "indent" "  ") | safeJS }}
+  </script>
+
+{{- else if .IsPage -}}
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" "Article"
+    "headline" .Title
+    "url" .Permalink
+    "author" (dict "@type" "Person" "name" ($author.name | default site.Title))
+  -}}
+  {{- if not .Date.IsZero }}{{ $article = merge $article (dict "datePublished" (.Date.Format "2006-01-02")) }}{{ end -}}
+  {{- if not .Lastmod.IsZero }}{{ $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end -}}
+  {{- with .Description }}{{ $article = merge $article (dict "description" .) }}{{ end -}}
+  <script type="application/ld+json">
+    {{ $article | jsonify (dict "indent" "  ") | safeJS }}
+  </script>
+{{- end -}}

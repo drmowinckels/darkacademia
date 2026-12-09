@@ -1,0 +1,20 @@
+{{- $id := printf "code-%s" (substr (sha256 .Inner) 0 8) -}}
+<div class="code-block">
+  {{- with .Attributes.filename }}<p class="code-filename">{{ . }}</p>{{ end }}
+  <button
+    type="button"
+    class="copy-button"
+    data-copy-target="#{{ $id }}"
+    data-label-copied="{{ i18n "copied" }}"
+    data-label-failed="{{ i18n "copy_failed" }}"
+  >
+    {{ i18n "copy_code" }}
+  </button>
+  <div id="{{ $id }}">
+    {{- /* Hugo ignores a theme's [markup] config, so class-based highlighting (which
+           assets/css/vendor/chroma.css styles) is requested here instead. Options set
+           on the fence itself still win. */ -}}
+    {{- $opts := merge (dict "noClasses" false "lineNumbersInTable" true "tabWidth" 2) .Options -}}
+    {{- highlight (trim .Inner "\n") .Type $opts -}}
+  </div>
+</div>

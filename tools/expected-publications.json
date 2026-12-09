@@ -1,0 +1,137 @@
+[
+  {
+    "authors": [
+      "Jań Nowak"
+    ],
+    "code": "",
+    "doi": "",
+    "key": "thesis2021",
+    "keywords": [],
+    "month": 0,
+    "number": "",
+    "pages": "",
+    "pdf": "",
+    "permalink": "/publications/thesis2021/",
+    "source": "bibtex",
+    "title": "A thesis, whose school becomes the venue",
+    "type": "phdthesis",
+    "url": "",
+    "venue": "University of Oslo",
+    "volume": "",
+    "year": 2021
+  },
+  {
+    "authors": [
+      "José Müller",
+      "Ada B. Lastname"
+    ],
+    "code": "",
+    "doi": "",
+    "key": "chapter2022",
+    "keywords": [],
+    "month": 0,
+    "number": "",
+    "pages": "201–230",
+    "pdf": "",
+    "permalink": "/publications/chapter2022/",
+    "source": "bibtex",
+    "title": "A chapter, with an umlaut and an acute accent in the author list",
+    "type": "incollection",
+    "url": "",
+    "venue": "Handbook of Examples",
+    "volume": "",
+    "year": 2022
+  },
+  {
+    "authors": [
+      "Jań Nowak"
+    ],
+    "code": "",
+    "doi": "",
+    "key": "proceedings2023",
+    "keywords": [],
+    "month": 0,
+    "number": "",
+    "pages": "",
+    "pdf": "",
+    "permalink": "/publications/proceedings2023/",
+    "source": "bibtex",
+    "title": "A conference paper with an award and slides",
+    "type": "inproceedings",
+    "url": "",
+    "venue": "Proceedings of the Example Conference",
+    "volume": "",
+    "year": 2023
+  },
+  {
+    "authors": [
+      "Ada B. Lastname",
+      "Jań Nowak"
+    ],
+    "code": "",
+    "doi": "10.1016/j.example.2024.120531",
+    "key": "quoted2024",
+    "keywords": [],
+    "month": 0,
+    "number": "",
+    "pages": "120531",
+    "pdf": "",
+    "permalink": "/publications/quoted2024/",
+    "source": "bibtex",
+    "title": "Quoted values, a bare year, and a DOI written as a URL",
+    "type": "article",
+    "url": "https://example.org/quoted",
+    "venue": "Journal of Results",
+    "volume": "290",
+    "year": 2024
+  },
+  {
+    "authors": [
+      "Jań Nowak",
+      "Øivind Østergaard",
+      "A. Vidal-Piñeiro"
+    ],
+    "code": "https://example.org/code",
+    "doi": "10.1038/s41593-025-01234-5",
+    "key": "braced2025",
+    "keywords": [
+      "braces",
+      "accents",
+      "nesting"
+    ],
+    "month": 3,
+    "number": "3",
+    "pages": "412–425",
+    "pdf": "/papers/example-2025.pdf",
+    "permalink": "/publications/braced2025/",
+    "source": "bibtex",
+    "title": "Brace-protected MRI capitals and emphasis in one title",
+    "type": "article",
+    "url": "",
+    "venue": "Nature Results",
+    "volume": "28",
+    "year": 2025
+  },
+  {
+    "authors": [
+      "Jań Nowak",
+      "John Doe"
+    ],
+    "code": "",
+    "doi": "10.1101/2026.07.01.123456",
+    "key": "nodate2026",
+    "keywords": [],
+    "month": 7,
+    "number": "",
+    "pages": "",
+    "pdf": "",
+    "permalink": "/publications/nodate2026/",
+    "source": "bibtex",
+    "title": "A preprint with a biblatex date and no year field in sight",
+    "type": "misc",
+    "url": "",
+    "venue": "",
+    "volume": "",
+    "year": 2026
+  }
+]

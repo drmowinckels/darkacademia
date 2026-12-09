@@ -1,0 +1,66 @@
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 border px-4 py-2 font-sans text-sm font-medium no-underline transition-colors;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-rule);
+    color: var(--color-ink);
+  }
+
+  .btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  .btn-sm {
+    @apply px-2.5 py-1 text-xs;
+  }
+
+  /* Inline resource links (PDF, DOI, code) under a publication or talk. */
+  .link-pill {
+    @apply inline-flex items-center gap-1.5 border px-2 py-0.5 font-sans text-xs no-underline transition-colors;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  .link-pill:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .tag {
+    @apply inline-block px-2 py-0.5 font-sans text-xs no-underline;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-ink-muted);
+  }
+
+  .tag:hover {
+    color: var(--color-accent);
+  }
+
+  .filter-chip {
+    @apply border px-3 py-1 font-sans text-xs transition-colors;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  .filter-chip[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

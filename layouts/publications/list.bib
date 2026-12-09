@@ -1,0 +1,4 @@
+{{- /* Every publication as one BibTeX file. */ -}}
+{{- range .Pages.ByDate.Reverse }}
+{{ .Params.bibtexEntry }}
+{{ end -}}

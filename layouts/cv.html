@@ -1,0 +1,96 @@
+{{ define "main" }}
+  {{ $author := site.Params.author | default dict }}
+  {{/* data/ is not language-aware, so a translated CV lives in data/cv_<lang>.yaml. */}}
+  {{ $cv := or (index hugo.Data (printf "cv_%s" site.Language.Lang)) hugo.Data.cv | default dict }}
+  <article class="wrap-prose section">
+    <header class="cv-header">
+      <div>
+        <h1 class="page-title">{{ $author.name | default .Title }}</h1>
+        {{ with $author.role }}<p class="profile-role">{{ . }}</p>{{ end }}
+        {{ with $author.affiliation }}<p class="profile-role">{{ . }}</p>{{ end }}
+        {{ with $author.orcid }}
+          <p class="meta mt-1">ORCID <a href="https://orcid.org/{{ . }}">{{ . }}</a></p>
+        {{ end }}
+      </div>
+      <div class="flex flex-wrap gap-2 no-print">
+        {{ with .Params.pdf }}
+          <a class="btn btn-sm" href="{{ . | relURL }}" download>
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>{{ i18n "download_cv" }}
+          </a>
+        {{ end }}
+        <button type="button" class="btn btn-sm" onclick="window.print()">
+          <i class="fa-solid fa-print" aria-hidden="true"></i>{{ i18n "print_cv" }}
+        </button>
+      </div>
+    </header>
+
+    {{ with .Content }}<div class="prose mt-8">{{ . }}</div>{{ end }}
+
+    {{ range $cv.sections }}
+      <section class="cv-section">
+        <h2 class="cv-section-title">{{ .title }}</h2>
+
+        {{ range $entry := .entries }}
+          <div class="cv-row">
+            <p class="cv-period">
+              {{- with $entry.period }}{{ . }}{{ else }}{{ $entry.year }}{{ end -}}
+            </p>
+            <div>
+              {{ with $entry.role }}<p class="cv-role">{{ . }}</p>{{ end }}
+              {{ if or $entry.org $entry.location }}
+                <p class="cv-org">
+                  {{- with $entry.org }}{{ . }}{{ end -}}
+                  {{- with $entry.location }}{{ with $entry.org }}, {{ end }}{{ . }}{{ end -}}
+                </p>
+              {{ end }}
+              {{ with $entry.detail }}<div class="cv-detail">{{ . | markdownify }}</div>{{ end }}
+              {{ with $entry.url }}
+                <p class="mt-1">
+                  <a class="link-pill" href="{{ . }}">
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>{{ i18n "website" }}
+                  </a>
+                </p>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+
+        {{ range .groups }}
+          <div class="cv-row cv-skill-group">
+            <p class="cv-period">{{ .label }}</p>
+            <p>{{ delimit .items ", " }}</p>
+          </div>
+        {{ end }}
+
+        {{ with .body }}<div class="prose mt-2">{{ . | markdownify }}</div>{{ end }}
+      </section>
+    {{ end }}
+
+    {{/* Publications belong on a CV; reuse the parsed list rather than retyping it. */}}
+    {{ if .Params.includePublications | default false }}
+      {{ with site.GetPage (site.Params.publications.section | default "publications") }}
+        <section class="cv-section">
+          <h2 class="cv-section-title">{{ i18n "publications" }}</h2>
+          {{ range .Pages.ByDate.Reverse }}
+            {{ $p := .Params }}
+            <div class="cv-row">
+              <p class="cv-period">{{ $p.year }}</p>
+              <div>
+                <p>{{ partial "funcs/author-list.html" (dict "authors" $p.authors) }}</p>
+                <p class="cv-role">{{ .Title }}</p>
+                <p class="cv-org">
+                  {{- $bits := slice -}}
+                  {{- with $p.venue }}{{ $bits = $bits | append . }}{{ end -}}
+                  {{- with $p.volume }}{{ $bits = $bits | append . }}{{ end -}}
+                  {{- with $p.pages }}{{ $bits = $bits | append . }}{{ end -}}
+                  {{- with $p.doi }}{{ $bits = $bits | append (printf "doi:%s" .) }}{{ end -}}
+                  {{- delimit $bits ", " -}}
+                </p>
+              </div>
+            </div>
+          {{ end }}
+        </section>
+      {{ end }}
+    {{ end }}
+  </article>
+{{ end }}

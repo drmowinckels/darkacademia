@@ -1,0 +1,33 @@
+{{/*
+  Builds one page per publication from params.publications (a .bib file, OpenAlex, or
+  both). Shipped by the theme, so a site gets publication pages without writing any
+  content files. Adds nothing when no source is configured.
+
+  Per-paper pages exist because Google Scholar only indexes a work if the page carries
+  citation_title, citation_author and citation_publication_date — a flat list is
+  invisible to it.
+*/}}
+
+{{/* Publication metadata is language-neutral, so the pages are generated for every
+     language; the surrounding labels translate through i18n. Without this the section
+     exists only in the default language and every other language 404s. */}}
+{{- .EnableAllLanguages -}}
+
+{{- $entries := partial "funcs/publications.html" . -}}
+
+{{- range $entries -}}
+  {{- $slug := anchorize (or .key (printf "%d-%s" .year .title)) -}}
+  {{- $date := printf "%04d-%02d-01" (cond (gt .year 0) .year 1) (cond (gt .month 0) .month 1) -}}
+
+  {{- $.AddPage (dict
+    "path" $slug
+    "kind" "page"
+    "title" .title
+    "description" (.abstract | truncate 200)
+    "dates" (dict "date" (time.AsTime $date))
+    "params" (merge . (dict
+      "pubType" .type
+      "bibtexEntry" (partial "funcs/to-bibtex.html" .)
+    ))
+  ) -}}
+{{- end -}}

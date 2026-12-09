@@ -1,0 +1,45 @@
+# Theme defaults. Hugo merges these under the site's own configuration, so a site only
+# has to set what it wants to change.
+
+[mediaTypes."application/x-bibtex"]
+suffixes = ["bib"]
+
+[outputFormats.bibtex]
+mediaType = "application/x-bibtex"
+baseName = "publications"
+isPlainText = true
+rel = "alternate"
+
+[outputs]
+home = ["html", "rss"]
+section = ["html", "rss"]
+taxonomy = ["html"]
+term = ["html"]
+
+[params]
+palette = "oxblood"
+
+# Accent per preset, used for the generated favicon (CSS custom properties cannot
+# reach into an SVG data URI).
+[params.paletteAccent]
+oxblood = "#7b2730"
+ivy = "#28543b"
+walnut = "#80501a"
+prussian = "#23456e"
+aubergine = "#5f2a4e"
+dateFormat = ":date_long"
+showLastUpdated = true
+
+[params.publications]
+section = "publications"
+bibtex = "publications.bib"
+openalexORCID = ""
+openalexMailto = ""
+openalexMax = 200
+openalexAbstracts = true
+groupByYear = true
+showCitations = false
+
+[taxonomies]
+tag = "tags"
+category = "categories"

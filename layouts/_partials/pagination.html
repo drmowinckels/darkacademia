@@ -1,0 +1,17 @@
+{{- with .Paginator -}}
+  {{- if gt .TotalPages 1 }}
+    <nav class="mt-10 flex items-center justify-between font-sans text-sm" aria-label="{{ i18n "pagination" | default "Pagination" }}">
+      {{ with .Prev }}
+        <a class="btn btn-sm" href="{{ .URL }}">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>{{ i18n "previous_post" }}
+        </a>
+      {{ else }}<span></span>{{ end }}
+      <span class="meta">{{ .PageNumber }} / {{ .TotalPages }}</span>
+      {{ with .Next }}
+        <a class="btn btn-sm" href="{{ .URL }}">
+          {{ i18n "next_post" }}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      {{ else }}<span></span>{{ end }}
+    </nav>
+  {{ end }}
+{{- end -}}

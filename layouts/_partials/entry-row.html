@@ -1,0 +1,40 @@
+{{/*
+  A dated row, used by post, talk and teaching lists.
+
+  Takes either a page, or dict "page" <page> "level" <int>. The level matters: these
+  rows sit under an h1 on a list page and under an h2 section label on the home page,
+  and a skipped heading level is an accessibility failure.
+*/}}
+{{- $page := . -}}
+{{- $level := 2 -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $level = .level | default 2 -}}
+{{- end -}}
+{{- with $page -}}
+<article class="entry-row">
+  <p class="entry-date">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">
+      {{ .Date.Format (site.Params.listDateFormat | default "2 Jan 2006") }}
+    </time>
+  </p>
+  <div>
+    <h{{ $level }} class="entry-title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h{{ $level }}>
+    {{ with .Params.event }}
+      <p class="entry-note">{{ i18n "talk_at" }} {{ . }}{{ with $.Params.location }}, {{ . }}{{ end }}</p>
+    {{ else }}
+      {{ with .Description | default .Summary }}<p class="entry-note">{{ . | plainify | truncate 180 }}</p>{{ end }}
+    {{ end }}
+    {{ partial "page-links.html" . }}
+    {{ with .Params.tags }}
+      <div class="badge-row">
+        {{ range . }}
+          <a class="tag" href="{{ (site.GetPage (printf "/tags/%s" (urlize .))).RelPermalink | default (printf "/tags/%s/" (urlize .)) }}">{{ . }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</article>
+{{- end -}}

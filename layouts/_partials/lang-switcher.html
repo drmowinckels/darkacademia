@@ -1,0 +1,33 @@
+{{ if gt (len site.Home.AllTranslations) 1 }}
+  <div class="relative" x-data="{ langOpen: false }" @keydown.escape="langOpen = false">
+    <button
+      type="button"
+      class="icon-button"
+      @click="langOpen = !langOpen"
+      :aria-expanded="langOpen ? 'true' : 'false'"
+      aria-haspopup="true"
+      aria-label="{{ i18n "switch_language" }}"
+    >
+      <i class="fa-solid fa-language" aria-hidden="true"></i>
+    </button>
+    <div class="lang-menu" x-show="langOpen" x-cloak x-transition @click.outside="langOpen = false" role="menu">
+      {{ $page := . }}
+      {{ range site.Home.AllTranslations }}
+        {{ $lang := .Language }}
+        {{/* Prefer this page's own translation; fall back to the translated home page. */}}
+        {{ $target := . }}
+        {{ range $page.AllTranslations }}
+          {{ if eq .Language.Lang $lang.Lang }}{{ $target = . }}{{ end }}
+        {{ end }}
+        <a
+          href="{{ $target.RelPermalink }}"
+          hreflang="{{ $lang.Locale }}"
+          role="menuitem"
+          {{ if eq $lang.Lang site.Language.Lang }}aria-current="true"{{ end }}
+        >
+          {{ or $lang.Label $lang.Lang }}
+        </a>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

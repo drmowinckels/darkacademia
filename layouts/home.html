@@ -1,0 +1,131 @@
+{{ define "main" }}
+  {{ $author := site.Params.author | default dict }}
+  {{ $pubPage := site.GetPage (site.Params.publications.section | default "publications") }}
+  {{ $blogPage := site.GetPage (site.Params.blogSection | default "blog") }}
+  {{ $talksPage := site.GetPage "talks" }}
+
+  <div class="band">
+    <div class="wrap section">
+      <div class="profile">
+        {{ with $author.photo }}
+          <div class="profile-portrait">
+            {{/* Arched and warm-toned by default; both are opt-out params. */}}
+            <div
+              class="portrait-plate{{ if ne ($author.photoShape | default "arch") "square" }} portrait-arch{{ end }}{{ if ne ($author.photoTreatment | default "duotone") "none" }} portrait-treated{{ end }}"
+            >
+            {{ $img := resources.Get . }}
+            {{ if and $img (ne $img.MediaType.SubType "svg") }}
+              {{ $img = $img.Fill "520x650 Center q85 webp" }}
+              <img
+                src="{{ $img.RelPermalink }}"
+                width="{{ $img.Width }}"
+                height="{{ $img.Height }}"
+                alt="{{ $author.name }}"
+                fetchpriority="high"
+              />
+            {{ else if $img }}
+              <img src="{{ $img.RelPermalink }}" alt="{{ $author.name }}" />
+            {{ else }}
+              <img src="{{ . | relURL }}" alt="{{ $author.name }}" />
+            {{ end }}
+            </div>
+            {{ with $author.photoCredit }}
+              <small class="portrait-credit">{{ . | safeHTML }}</small>
+            {{ end }}
+          </div>
+        {{ end }}
+
+        <div class="flex-1">
+          <h1 class="display">{{ $author.name | default site.Title }}</h1>
+          <span class="display-rule"></span>
+          {{ with $author.role }}<p class="profile-role mt-5">{{ . }}</p>{{ end }}
+          {{ with $author.affiliation }}
+            <p class="profile-role">
+              {{ with $author.affiliationURL }}<a href="{{ . }}">{{ $author.affiliation }}</a>
+              {{ else }}{{ . }}{{ end }}
+            </p>
+          {{ end }}
+          {{ with .Content }}<div class="profile-bio prose prose-lede">{{ . }}</div>{{ end }}
+          {{ partial "social-links.html" . }}
+
+          {{/* Counts come from content that already exists; nothing to maintain. */}}
+          {{ $pubCount := cond (ne $pubPage nil) (len $pubPage.Pages) 0 }}
+          {{ $talkCount := cond (ne $talksPage nil) (len $talksPage.Pages) 0 }}
+          {{ if gt $pubCount 0 }}
+            {{ $firstYear := 0 }}
+            {{ range $pubPage.Pages }}
+              {{ $y := int (.Params.year | default 0) }}
+              {{ if and (gt $y 0) (or (eq $firstYear 0) (lt $y $firstYear)) }}{{ $firstYear = $y }}{{ end }}
+            {{ end }}
+            <div class="stat-row">
+              <div>
+                <p class="stat-value">{{ $pubCount }}</p>
+                <p class="stat-label">{{ i18n "publications" }}</p>
+              </div>
+              {{ if gt $talkCount 0 }}
+                <div>
+                  <p class="stat-value">{{ $talkCount }}</p>
+                  <p class="stat-label">{{ i18n "talks" }}</p>
+                </div>
+              {{ end }}
+              {{ if gt $firstYear 0 }}
+                <div>
+                  <p class="stat-value">{{ $firstYear }}</p>
+                  <p class="stat-label">{{ i18n "publishing_since" }}</p>
+                </div>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{/* Featured entries if the .bib marks any, topped up to five with the newest. */}}
+  {{ with $pubPage }}
+    {{ $pubs := .Pages.ByDate.Reverse }}
+    {{ $show := where $pubs "Params.featured" true }}
+    {{ range $pubs }}
+      {{ if and (lt (len $show) 5) (not (in $show .)) }}{{ $show = $show | append . }}{{ end }}
+    {{ end }}
+    {{ with $show }}
+      <section class="band band-alt">
+        <div class="wrap section-tight">
+          <div class="section-grid">
+            <h2 class="section-label">{{ i18n "selected_publications" }}</h2>
+            <div>
+              {{ range . }}{{ partial "pub-entry.html" . }}{{ end }}
+              <p class="mt-6">
+                <a class="btn btn-sm" href="{{ $pubPage.RelPermalink }}">
+                  {{ i18n "all_publications" }}
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+
+  {{ with $blogPage }}
+    {{ with first 3 .Pages.ByDate.Reverse }}
+      <section class="band band-last">
+        <div class="wrap section-tight">
+          <div class="section-grid">
+            <h2 class="section-label">{{ i18n "recent_posts" }}</h2>
+            <div>
+              {{ range . }}{{ partial "entry-row.html" (dict "page" . "level" 3) }}{{ end }}
+              <p class="mt-6">
+                <a class="btn btn-sm" href="{{ $blogPage.RelPermalink }}">
+                  {{ i18n "view_all" }}
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+{{ end }}

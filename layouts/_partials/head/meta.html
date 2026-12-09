@@ -1,0 +1,55 @@
+{{ $title := .Title }}
+{{ if .IsHome }}
+  {{ $title = site.Title }}
+{{ else }}
+  {{ $title = printf "%s · %s" .Title site.Title }}
+{{ end }}
+{{ $description := or .Description .Summary site.Params.description | plainify | chomp | truncate 200 }}
+{{ $author := site.Params.author }}
+
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}" />
+{{ with $author.name }}<meta name="author" content="{{ . }}" />{{ end }}
+<link rel="canonical" href="{{ .Permalink }}" />
+
+{{/* Translations of this page, plus the site default. */}}
+{{ if .IsTranslated }}
+  {{ range .AllTranslations }}
+    <link
+      rel="alternate"
+      hreflang="{{ .Language.Locale }}"
+      href="{{ .Permalink }}"
+    />
+  {{ end }}
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="{{ (index (where .AllTranslations "Language.Lang" site.Language.Lang) 0).Permalink }}"
+  />
+{{ end }}
+
+{{ $image := "" }}
+{{ with .Params.image }}
+  {{ $image = . | absURL }}
+{{ else }}
+  {{ with site.Params.ogImage }}{{ $image = . | absURL }}{{ end }}
+{{ end }}
+
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}" />
+{{ with $image }}<meta property="og:image" content="{{ . }}" />{{ end }}
+<meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}" />
+{{ with site.Params.social }}
+  {{ range where . "platform" "twitter" }}
+    <meta name="twitter:site" content="{{ .handle }}" />
+  {{ end }}
+{{ end }}
+
+{{/* Highwire Press tags: Google Scholar needs title, author and date, or it ignores the page. */}}
+{{ if eq .Type (site.Params.publications.section | default "publications") }}
+  {{ partial "head/scholar-meta.html" . }}
+{{ end }}

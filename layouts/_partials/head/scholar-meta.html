@@ -1,0 +1,39 @@
+{{/*
+  Highwire Press tags. Google Scholar requires citation_title, at least one
+  citation_author and citation_publication_date; a page missing any of the three is
+  treated as having no metadata at all, so bail out rather than emit a partial set.
+*/}}
+{{- $p := .Params -}}
+{{- if and .Title $p.authors (gt (int ($p.year | default 0)) 0) -}}
+  <meta name="citation_title" content="{{ .Title }}" />
+  {{- range $p.authors }}
+    <meta name="citation_author" content="{{ . }}" />
+  {{- end }}
+  <meta
+    name="citation_publication_date"
+    content="{{ $p.year }}{{ if gt (int ($p.month | default 0)) 0 }}/{{ printf "%02d" (int $p.month) }}{{ end }}"
+  />
+  {{- if eq $p.pubType "article" }}
+    {{- with $p.venue }}<meta name="citation_journal_title" content="{{ . }}" />{{ end }}
+  {{- else if eq $p.pubType "inproceedings" }}
+    {{- with $p.venue }}<meta name="citation_conference_title" content="{{ . }}" />{{ end }}
+  {{- else if or (eq $p.pubType "incollection") (eq $p.pubType "inbook") }}
+    {{- with $p.venue }}<meta name="citation_inbook_title" content="{{ . }}" />{{ end }}
+  {{- else if or (eq $p.pubType "phdthesis") (eq $p.pubType "mastersthesis") }}
+    {{- with $p.venue }}<meta name="citation_dissertation_institution" content="{{ . }}" />{{ end }}
+  {{- end }}
+  {{- with $p.volume }}<meta name="citation_volume" content="{{ . }}" />{{ end }}
+  {{- with $p.number }}<meta name="citation_issue" content="{{ . }}" />{{ end }}
+  {{- with $p.pages }}
+    {{- $pages := split (replace . "–" "-") "-" }}
+    <meta name="citation_firstpage" content="{{ index $pages 0 }}" />
+    {{- if gt (len $pages) 1 }}
+      <meta name="citation_lastpage" content="{{ index $pages 1 }}" />
+    {{- end }}
+  {{- end }}
+  {{- with $p.publisher }}<meta name="citation_publisher" content="{{ . }}" />{{ end }}
+  {{- with $p.doi }}<meta name="citation_doi" content="{{ . }}" />{{ end }}
+  {{- with $p.pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}" />{{ end }}
+  <meta name="citation_abstract_html_url" content="{{ .Permalink }}" />
+  <meta name="citation_language" content="{{ site.Language.Lang }}" />
+{{- end -}}

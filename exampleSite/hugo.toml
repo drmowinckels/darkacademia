@@ -1,0 +1,172 @@
+baseURL = "https://example.org/"
+title = "Marie Skłodowska-Curie"
+theme = "hugo-academia"
+themesDir = "../.."
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+
+# Required for the "Upcoming" section on /talks/: Hugo skips future-dated content
+# otherwise. Hugo ignores this key in a theme's config, so it has to live here.
+buildFuture = true
+
+[languages.en]
+label = "English"
+locale = "en-GB"
+weight = 1
+title = "Marie Skłodowska-Curie"
+
+[languages.fr]
+label = "Français"
+locale = "fr-FR"
+weight = 2
+title = "Marie Skłodowska-Curie"
+
+# Params are per-language too, so anything shown as prose gets translated here.
+[languages.fr.params]
+description = "Physicienne et chimiste. Découvreuse du polonium et du radium ; directrice du laboratoire Curie à l'Institut du radium, Paris."
+
+[languages.fr.params.author]
+role = "Professeure de physique générale ; directrice du laboratoire Curie"
+affiliation = "Institut du radium, Paris"
+photoCredit = 'Henri Manuel, vers 1920. <a href="https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg">Domaine public, via Wikimedia Commons</a>.'
+
+[outputs]
+home = ["html", "rss"]
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.goldmark.parser.attribute]
+block = true
+title = true
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3
+
+[params]
+palette = "oxblood"
+# Demo site: let visitors browse in any preset. Off by default in the theme.
+palettePreview = true
+description = "Physicist and chemist. Discoverer of polonium and radium; director of the Curie Laboratory at the Institut du radium, Paris."
+
+[params.author]
+name = "Marie Skłodowska-Curie"
+nameShort = "M. Skłodowska-Curie"
+role = "Professor of General Physics; Director, Curie Laboratory"
+affiliation = "Institut du radium, Paris"
+affiliationURL = "https://example.org/institut-du-radium"
+photo = "images/marie-curie.jpg"
+photoCredit = 'Henri Manuel, c. 1920. <a href="https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg">Public domain, via Wikimedia Commons</a>.'
+# No ORCID: the demo subject predates it by a century. Set one and it appears here.
+highlight = "Skłodowska-Curie"
+
+[params.colophon]
+themeURL = "https://github.com/drmowinckels/hugo-academia"
+
+[params.publications]
+bibtex = "publications.bib"
+# openalexORCID = "0000-0000-0000-0000"
+# openalexMailto = "you@example.org"
+
+[[params.social]]
+label = "Nobel Prize"
+icon = "fa-solid fa-award"
+url = "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/"
+
+[[params.social]]
+label = "Wikipedia"
+icon = "fa-brands fa-wikipedia-w"
+url = "https://en.wikipedia.org/wiki/Marie_Curie"
+
+[[params.social]]
+label = "Institut Curie"
+icon = "fa-solid fa-flask"
+url = "https://curie.fr/"
+
+[[menus.main]]
+name = "About"
+identifier = "about"
+url = "/about/"
+weight = 10
+
+[[menus.main]]
+name = "Publications"
+identifier = "publications"
+url = "/publications/"
+weight = 20
+
+[[menus.main]]
+name = "Talks"
+identifier = "talks"
+url = "/talks/"
+weight = 30
+
+[[menus.main]]
+name = "Teaching"
+identifier = "teaching"
+url = "/teaching/"
+weight = 40
+
+[[menus.main]]
+name = "Projects"
+identifier = "projects"
+url = "/projects/"
+weight = 50
+
+[[menus.main]]
+name = "Notebook"
+identifier = "blog"
+url = "/blog/"
+weight = 60
+
+[[menus.main]]
+name = "CV"
+identifier = "cv"
+url = "/cv/"
+weight = 70
+
+# Menu labels come from the configuration, so a translated menu is defined per language.
+[[languages.fr.menus.main]]
+name = "À propos"
+identifier = "about"
+url = "/about/"
+weight = 10
+
+[[languages.fr.menus.main]]
+name = "Publications"
+identifier = "publications"
+url = "/publications/"
+weight = 20
+
+[[languages.fr.menus.main]]
+name = "Conférences"
+identifier = "talks"
+url = "/talks/"
+weight = 30
+
+[[languages.fr.menus.main]]
+name = "Enseignement"
+identifier = "teaching"
+url = "/teaching/"
+weight = 40
+
+[[languages.fr.menus.main]]
+name = "Projets"
+identifier = "projects"
+url = "/projects/"
+weight = 50
+
+[[languages.fr.menus.main]]
+name = "Carnet"
+identifier = "blog"
+url = "/blog/"
+weight = 60
+
+[[languages.fr.menus.main]]
+name = "CV"
+identifier = "cv"
+url = "/cv/"
+weight = 70

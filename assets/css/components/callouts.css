@@ -1,0 +1,20 @@
+@layer components {
+  .callout {
+    @apply my-6 border-l-4 p-4;
+    background-color: var(--color-surface);
+    border-color: var(--color-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .callout-title {
+    @apply flex items-center gap-2 font-sans text-sm font-semibold;
+  }
+
+  .callout-body > * + * {
+    @apply mt-3;
+  }
+
+  .callout-body {
+    @apply mt-2 text-base;
+  }
+}

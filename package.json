@@ -1,0 +1,37 @@
+{
+  "name": "hugo-academia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hugo theme for academic personal websites \u2014 Tailwind CSS 4, Alpine.js, BibTeX and OpenAlex publications",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "clean": "rm -rf assets/css/vendor assets/js/vendor assets/scss/vendor static/webfonts",
+    "setup": "mkdir -p assets/css/vendor assets/js/vendor assets/scss/vendor static/webfonts",
+    "build": "npm run clean && npm run setup && npm run sync:deps && npm run build:chroma && npm run build:css",
+    "build:css": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/vendor/tailwind.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/vendor/tailwind.css --watch",
+    "sync:deps": "npm run sync:fontawesome && npm run sync:alpine && npm run sync:fonts",
+    "sync:fontawesome": "rm -rf static/webfonts/fontawesome assets/scss/vendor/fontawesome && mkdir -p static/webfonts/fontawesome && cp node_modules/@fortawesome/fontawesome-free/webfonts/*.woff2 static/webfonts/fontawesome/ && cp -r node_modules/@fortawesome/fontawesome-free/scss assets/scss/vendor/fontawesome",
+    "sync:alpine": "cp node_modules/alpinejs/dist/cdn.min.js assets/js/vendor/alpine.min.js",
+    "sync:fonts": "node tools/sync-fonts.mjs",
+    "contrast": "node tools/check-contrast.mjs",
+    "test": "npm run format:check && npm run contrast && tools/test-publications.sh",
+    "update": "npm update && npm run build",
+    "postinstall": "npm run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build:chroma": "node tools/build-chroma.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/eb-garamond": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "@tailwindcss/cli": "^4.1.0",
+    "alpinejs": "^3.14.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

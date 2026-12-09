@@ -1,0 +1,118 @@
+@layer components {
+  .prose {
+    max-width: var(--measure-prose);
+  }
+
+  .prose > * + * {
+    @apply mt-5;
+  }
+
+  .prose h2 {
+    @apply mt-12 text-3xl;
+  }
+
+  .prose h3 {
+    @apply mt-10 text-2xl;
+  }
+
+  .prose h4 {
+    @apply mt-8 text-xl;
+  }
+
+  .prose p,
+  .prose li {
+    text-wrap: pretty;
+  }
+
+  .prose a {
+    @apply underline;
+    color: var(--color-accent);
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-accent) 35%,
+      transparent
+    );
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.15s ease-in-out;
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .prose ul {
+    @apply list-disc pl-6;
+  }
+
+  .prose ol {
+    @apply list-decimal pl-6;
+  }
+
+  .prose li + li {
+    @apply mt-1;
+  }
+
+  .prose blockquote {
+    @apply border-l-2 pl-5 italic;
+    border-color: var(--color-accent);
+    color: var(--color-ink-muted);
+  }
+
+  .prose figure {
+    @apply my-8;
+  }
+
+  .prose figcaption {
+    @apply mt-2 font-sans text-sm;
+    color: var(--color-ink-muted);
+  }
+
+  .prose img {
+    @apply mx-auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .prose table {
+    @apply w-full border-collapse font-sans text-sm;
+  }
+
+  .prose th {
+    @apply border-b-2 px-3 py-2 text-left font-semibold;
+    border-color: var(--color-ink);
+  }
+
+  .prose td {
+    @apply border-b px-3 py-2 align-top;
+    border-color: var(--color-rule);
+  }
+
+  .prose sup a {
+    @apply no-underline;
+  }
+
+  .prose .footnotes {
+    @apply mt-12 border-t pt-6 text-sm;
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  /* Heading anchor appears on hover; hidden from assistive tech via aria-hidden in the hook. */
+  .heading-anchor {
+    @apply ml-2 no-underline opacity-0 transition-opacity;
+    color: var(--color-accent);
+  }
+
+  h2:hover > .heading-anchor,
+  h3:hover > .heading-anchor,
+  h4:hover > .heading-anchor,
+  .heading-anchor:focus-visible {
+    @apply opacity-100;
+  }
+
+  .lead {
+    @apply text-xl;
+    color: var(--color-ink-muted);
+  }
+}

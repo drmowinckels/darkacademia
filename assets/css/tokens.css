@@ -1,0 +1,54 @@
+/* light */
+@theme {
+  --color-paper: #f7f2e7;
+  --color-surface: #efe7d6;
+  --color-raised: #fdfaf2;
+  --color-ink: #211b16;
+  --color-ink-muted: #5e5243;
+  --color-accent: #7b2730;
+  --color-accent-hover: #601d25;
+  --color-on-accent: #fdfaf2;
+  --color-rule: #ddd2bb;
+  /* Gilt is ornamental only: fleurons, rules, highlights. Never body text. */
+  --color-gilt: #8a6a22;
+
+  --font-serif:
+    "Source Serif 4 Variable", "Iowan Old Style", Georgia, "Times New Roman",
+    serif;
+  --font-sans:
+    "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --measure-prose: 68ch;
+  --measure-wide: 72rem;
+  --gutter-label: 11rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  --shadow-card: 0 1px 2px rgb(33 27 22 / 0.05), 0 1px 3px rgb(33 27 22 / 0.07);
+  --shadow-card-hover:
+    0 2px 4px rgb(33 27 22 / 0.07), 0 8px 24px rgb(33 27 22 / 0.1);
+}
+/* end light */
+
+/* dark */
+.dark {
+  --color-paper: #15110e;
+  --color-surface: #1e1813;
+  --color-raised: #241d17;
+  --color-ink: #ece2d2;
+  --color-ink-muted: #a89880;
+  --color-accent: #d08a7d;
+  --color-accent-hover: #e0a79b;
+  --color-on-accent: #1d0c09;
+  --color-rule: #352b22;
+  --color-gilt: #d9b36a;
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: 0 8px 24px rgb(0 0 0 / 0.6);
+
+  color-scheme: dark;
+}
+/* end dark */

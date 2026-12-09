@@ -1,0 +1,77 @@
+@layer components {
+  .wrap {
+    @apply mx-auto w-full px-4 sm:px-6;
+    max-width: var(--measure-wide);
+  }
+
+  /* List pages: narrow enough that the text column does not look stranded. */
+  .wrap-narrow {
+    @apply mx-auto w-full px-4 sm:px-6;
+    max-width: 58rem;
+  }
+
+  .wrap-prose {
+    @apply mx-auto w-full px-4 sm:px-6;
+    max-width: var(--measure-prose);
+  }
+
+  .section {
+    @apply py-12 md:py-16;
+  }
+
+  .section-tight {
+    @apply py-8 md:py-10;
+  }
+
+  /* Small-caps label above a section, with a hairline rule running off to the right. */
+  .eyebrow {
+    @apply mb-6 flex items-center gap-4 font-sans text-xs font-semibold tracking-[0.18em] uppercase;
+    color: var(--color-accent);
+  }
+
+  .eyebrow::after {
+    @apply block h-px flex-1 content-[''];
+    background-color: var(--color-rule);
+  }
+
+  /* The accent tab under every page title is the theme's signature. */
+  .page-header {
+    @apply relative border-b pb-6 md:pb-8;
+    border-color: var(--color-rule);
+  }
+
+  .page-header::after {
+    @apply absolute bottom-0 left-0 h-0.5 w-16 content-[''];
+    background-color: var(--color-accent);
+  }
+
+  .page-title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .page-lead {
+    @apply mt-3 text-xl;
+    color: var(--color-ink-muted);
+    max-width: var(--measure-prose);
+  }
+
+  .rule {
+    @apply my-10 h-px border-0;
+    background-color: var(--color-rule);
+  }
+
+  .meta {
+    @apply font-sans text-sm;
+    color: var(--color-ink-muted);
+  }
+
+  .meta-sep::before {
+    @apply mx-2 content-['·'];
+  }
+
+  .stack > * + * {
+    @apply mt-4;
+  }
+}

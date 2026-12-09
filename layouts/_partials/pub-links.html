@@ -1,0 +1,42 @@
+{{/* Resource links for a publication. Takes a publication params map. */}}
+{{- $p := . -}}
+{{- $links := slice -}}
+{{- with $p.doi -}}
+  {{- $links = $links | append (dict "label" (i18n "doi") "icon" "fa-solid fa-link" "url" (printf "https://doi.org/%s" .)) -}}
+{{- end -}}
+{{- with $p.pdf -}}
+  {{- $links = $links | append (dict "label" (i18n "pdf") "icon" "fa-solid fa-file-pdf" "url" .) -}}
+{{- end -}}
+{{- with $p.preprint -}}
+  {{- $links = $links | append (dict "label" (i18n "preprint") "icon" "fa-solid fa-file-lines" "url" .) -}}
+{{- end -}}
+{{- with $p.code -}}
+  {{- $links = $links | append (dict "label" (i18n "code") "icon" "fa-solid fa-code" "url" .) -}}
+{{- end -}}
+{{- with $p.data -}}
+  {{- $links = $links | append (dict "label" (i18n "data") "icon" "fa-solid fa-database" "url" .) -}}
+{{- end -}}
+{{- with $p.slides -}}
+  {{- $links = $links | append (dict "label" (i18n "slides") "icon" "fa-solid fa-display" "url" .) -}}
+{{- end -}}
+{{- with $p.poster -}}
+  {{- $links = $links | append (dict "label" (i18n "poster") "icon" "fa-solid fa-image" "url" .) -}}
+{{- end -}}
+{{- with $p.video -}}
+  {{- $links = $links | append (dict "label" (i18n "video") "icon" "fa-solid fa-video" "url" .) -}}
+{{- end -}}
+{{- with $p.project -}}
+  {{- $links = $links | append (dict "label" (i18n "project_page") "icon" "fa-solid fa-diagram-project" "url" .) -}}
+{{- end -}}
+{{- with $p.url -}}
+  {{- $links = $links | append (dict "label" (i18n "publisher_page") "icon" "fa-solid fa-up-right-from-square" "url" .) -}}
+{{- end -}}
+{{- with $links -}}
+  <div class="pub-links">
+    {{- range . }}
+      <a class="link-pill" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>
+        <i class="{{ .icon }}" aria-hidden="true"></i>{{ .label }}
+      </a>
+    {{- end }}
+  </div>
+{{- end -}}

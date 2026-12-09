@@ -1,0 +1,10 @@
+node_modules/
+assets/css/vendor/
+assets/js/vendor/
+assets/scss/vendor/
+static/webfonts/
+exampleSite/public/
+exampleSite/resources/
+tools/expected-publications.json
+# Go templates are not Prettier's language
+layouts/

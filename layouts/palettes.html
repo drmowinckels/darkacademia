@@ -1,0 +1,41 @@
+{{ define "main" }}
+  {{ $current := site.Params.palette | default "oxblood" }}
+  {{ $names := slice "oxblood" "ivy" "walnut" "prussian" "aubergine" }}
+  <article class="wrap section">
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Params.lead | default .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+    </header>
+
+    {{ with .Content }}<div class="prose mt-8">{{ . }}</div>{{ end }}
+
+    <div class="palette-grid">
+      {{ range $names }}
+        <section aria-label="{{ . }}">
+          <div class="palette-pair">
+            {{ partial "palette-card.html" (dict "name" . "dark" false "current" (eq . $current)) }}
+            {{ partial "palette-card.html" (dict "name" . "dark" true "current" (eq . $current)) }}
+          </div>
+          {{ if site.Params.palettePreview | default false }}
+            <div class="palette-actions">
+              <button type="button" class="btn btn-sm" data-palette-apply="{{ . }}">
+                {{ i18n "palette_apply" }}
+              </button>
+              {{ if eq . $current }}
+                <span class="meta">{{ i18n "palette_site_default" }}</span>
+              {{ end }}
+            </div>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+
+    {{ if site.Params.palettePreview | default false }}
+      <p class="mt-8">
+        <button type="button" class="btn btn-sm" data-palette-apply="">
+          {{ i18n "palette_reset" }}
+        </button>
+      </p>
+    {{ end }}
+  </article>
+{{ end }}

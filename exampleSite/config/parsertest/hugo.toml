@@ -1,0 +1,4 @@
+# Used only by tools/test-publications.sh: point the publication pipeline at the
+# synthetic parser fixture instead of the demo site's real bibliography.
+[params.publications]
+bibtex = "parser-fixture.bib"

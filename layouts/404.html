@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="wrap-prose section">
+    {{ partial "bookplate.html" (dict
+      "label" "Ex libris"
+      "title" (i18n "page_not_found")
+      "body" (i18n "page_not_found_body")
+      "page" .
+    ) }}
+    <p class="mt-8 text-center">
+      <a class="btn btn-primary" href="{{ "" | relLangURL }}">{{ i18n "go_home" }}</a>
+    </p>
+  </div>
+{{ end }}

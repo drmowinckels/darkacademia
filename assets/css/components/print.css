@@ -1,0 +1,59 @@
+/* Print styles aim at one thing: a CV page that prints as a clean PDF. */
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .skip-link,
+  .pub-filters,
+  .copy-button,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10.5pt;
+  }
+
+  .wrap,
+  .wrap-prose {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cv-row,
+  .pub-entry,
+  .entry-row {
+    break-inside: avoid;
+  }
+
+  .cv-section-title,
+  .eyebrow,
+  .pub-year {
+    color: #000 !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  /* Expose link targets that are lost on paper. */
+  .prose a[href^="http"]::after,
+  .cv-detail a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  .card {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+}

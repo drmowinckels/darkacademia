@@ -1,0 +1,22 @@
+{{/*
+  Render an author list, highlighting the site owner.
+
+  Takes: dict "authors" <slice of strings> "max" <int, optional>
+*/}}
+{{- $self := site.Params.author.highlight | default "" -}}
+{{- $authors := .authors | default slice -}}
+{{- $max := .max | default 0 -}}
+{{- $truncated := false -}}
+{{- if and (gt $max 0) (gt (len $authors) $max) -}}
+  {{- $authors = first $max $authors -}}
+  {{- $truncated = true -}}
+{{- end -}}
+{{- range $i, $name := $authors -}}
+  {{- if $i }}, {{ end -}}
+  {{- if and $self (strings.Contains $name $self) -}}
+    <span class="pub-author-self">{{ $name }}</span>
+  {{- else -}}
+    {{ $name }}
+  {{- end -}}
+{{- end -}}
+{{- if $truncated }} et al.{{ end -}}

@@ -1,0 +1,8 @@
+// FontAwesome Free, compiled by Hugo from the SCSS synced out of node_modules by
+// `npm run sync:fontawesome`. Only the styles the theme uses are imported.
+$fa-font-path: "/webfonts/fontawesome";
+
+@import "vendor/fontawesome/fontawesome";
+@import "vendor/fontawesome/solid";
+@import "vendor/fontawesome/regular";
+@import "vendor/fontawesome/brands";

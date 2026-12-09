@@ -1,0 +1,63 @@
+{{ define "main" }}
+  <article class="wrap-prose section">
+    {{/* A dated page opens like a chapter; a standing page keeps the plain header. */}}
+    {{ $chapter := and (ne .Type "page") (site.Params.chapterOpeners | default true) }}
+    {{ $chapter = .Params.chapterOpener | default $chapter }}
+    <header class="{{ if $chapter }}chapter-opener{{ else }}page-header{{ end }}">
+      {{ if $chapter }}<span class="chapter-mark" aria-hidden="true">&#10086;</span>{{ end }}
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Params.lead | default .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+      {{ if .Params.showDate | default (ne .Type "page") }}
+        <p class="meta mt-4">
+          {{ with site.Params.author.nameShort | default site.Params.author.name }}
+            {{ . }}<span class="meta-sep"></span>
+          {{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">
+            {{ partial "funcs/date.html" (dict "date" .Date) }}
+          </time>
+          {{ if gt .ReadingTime 0 }}
+            <span class="meta-sep"></span>{{ i18n "reading_time" .ReadingTime }}
+          {{ end }}
+        </p>
+      {{ end }}
+      {{ partial "page-links.html" . }}
+      {{ if $chapter }}<hr class="chapter-rule" />{{ end }}
+    </header>
+
+    {{ with .TableOfContents }}
+      {{ if $.Params.toc | default false }}
+        <nav class="toc" aria-label="{{ i18n "contents" }}">
+          <p class="toc-title">{{ i18n "contents" }}</p>
+          {{ . }}
+        </nav>
+      {{ end }}
+    {{ end }}
+
+    {{/* A chapter opener earns a versal and a small-caps opening line. */}}
+    <div class="prose mt-8{{ if $chapter }} prose-lede{{ end }}">{{ .Content }}</div>
+
+    {{ with .Params.tags }}
+      <div class="badge-row mt-8">
+        {{ range . }}<a class="tag" href="{{ printf "/tags/%s/" (urlize .) | relLangURL }}">{{ . }}</a>{{ end }}
+      </div>
+    {{ end }}
+
+    {{ if ne .Type "page" }}
+      <p class="ornament" aria-hidden="true">&#10086;</p>
+      <nav class="flex justify-between gap-4 font-sans text-sm">
+        {{ with .PrevInSection }}
+          <a class="btn btn-sm" href="{{ .RelPermalink }}">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>{{ .Title | truncate 40 }}
+          </a>
+        {{ else }}<span></span>{{ end }}
+        {{ with .NextInSection }}
+          <a class="btn btn-sm" href="{{ .RelPermalink }}">
+            {{ .Title | truncate 40 }}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        {{ else }}<span></span>{{ end }}
+      </nav>
+    {{ end }}
+
+    {{ partial "giscus.html" . }}
+  </article>
+{{ end }}

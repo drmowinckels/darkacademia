@@ -1,0 +1,32 @@
+@layer components {
+  .site-footer {
+    @apply mt-16 border-t py-10 font-sans text-sm;
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  .site-footer-inner {
+    @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  .site-footer a {
+    @apply no-underline;
+  }
+
+  .site-footer a:hover {
+    color: var(--color-accent);
+  }
+
+  .back-to-top {
+    @apply fixed right-4 bottom-4 z-30 inline-flex h-10 w-10 items-center justify-center border;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-rule);
+    background-color: var(--color-raised);
+    color: var(--color-ink-muted);
+    box-shadow: var(--shadow-card);
+  }
+
+  .back-to-top:hover {
+    color: var(--color-accent);
+  }
+}

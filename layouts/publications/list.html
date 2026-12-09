@@ -1,0 +1,96 @@
+{{ define "main" }}
+  {{ $pages := .Pages.ByDate.Reverse }}
+  {{ $years := slice }}
+  {{ $types := slice }}
+  {{ range $pages }}
+    {{ if not (in $years .Params.year) }}{{ $years = $years | append .Params.year }}{{ end }}
+    {{ if not (in $types .Params.pubType) }}{{ $types = $types | append .Params.pubType }}{{ end }}
+  {{ end }}
+
+  <div class="wrap section">
+    <header class="page-header flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.lead | default .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+      </div>
+      {{ with .OutputFormats.Get "bibtex" }}
+        <a class="btn btn-sm" href="{{ .RelPermalink }}" download>
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          {{ i18n "download_bibtex" }}
+        </a>
+      {{ end }}
+    </header>
+
+    {{ with .Content }}<div class="prose mt-8">{{ . }}</div>{{ end }}
+
+    <div
+      x-data="{
+        year: 'all',
+        type: 'all',
+        matches(y, t) {
+          return (this.year === 'all' || this.year === String(y)) &&
+                 (this.type === 'all' || this.type === t);
+        }
+      }"
+    >
+      <div class="section-grid mt-10">
+        {{/* Filters need JS; without it every entry is simply shown. */}}
+        <div class="pub-filter-rail" x-cloak>
+          <div>
+            <span class="pub-filter-group-label">{{ i18n "filter_by_year" }}</span>
+            <div class="pub-filters">
+              <button type="button" class="filter-chip" @click="year = 'all'" :aria-pressed="year === 'all'">
+                {{ i18n "all_of" }}
+              </button>
+              {{ range sort $years "value" "desc" }}
+                <button
+                  type="button"
+                  class="filter-chip"
+                  @click="year = '{{ . }}'"
+                  :aria-pressed="year === '{{ . }}'"
+                >
+                  {{ . }}
+                </button>
+              {{ end }}
+            </div>
+          </div>
+          <div>
+            <span class="pub-filter-group-label">{{ i18n "filter_by_type" }}</span>
+            <div class="pub-filters">
+              <button type="button" class="filter-chip" @click="type = 'all'" :aria-pressed="type === 'all'">
+                {{ i18n "all_of" }}
+              </button>
+              {{ range $types }}
+                <button
+                  type="button"
+                  class="filter-chip"
+                  @click="type = '{{ . }}'"
+                  :aria-pressed="type === '{{ . }}'"
+                >
+                  {{ or (i18n (printf "publication_types.%s" .)) . }}
+                </button>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          {{ if site.Params.publications.groupByYear | default true }}
+            {{ range $pages.GroupByParam "year" "desc" }}
+              <section x-show="year === 'all' || year === '{{ .Key }}'">
+                <h2 class="pub-year">{{ .Key }}</h2>
+                {{ range .Pages }}{{ partial "pub-entry.html" . }}{{ end }}
+              </section>
+            {{ end }}
+          {{ else }}
+            {{ range $pages }}{{ partial "pub-entry.html" . }}{{ end }}
+          {{ end }}
+
+          {{ if not $pages }}
+            <p class="meta mt-8">{{ i18n "none_found" }}</p>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+{{ end }}

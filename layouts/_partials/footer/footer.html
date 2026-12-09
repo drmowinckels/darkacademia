@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer-inner">
+      <p>
+        &copy; {{ now.Format "2006" }}
+        {{ or site.Params.author.name site.Title }}{{ with site.Params.license }} ·
+          {{ . | safeHTML }}
+        {{ end }}
+      </p>
+      <p>
+        {{/* An explicit freshness date is a feature on an academic site, not noise. */}}
+        {{ if site.Params.showLastUpdated | default true }}
+          {{ i18n "last_updated" }}
+          <time datetime="{{ site.Lastmod.Format "2006-01-02" }}">
+            {{ partial "funcs/date.html" (dict "date" site.Lastmod) }}
+          </time>
+          ·
+        {{ end }}
+        {{ $extras := slice }}
+        {{ range slice "/palettes" "/colophon" }}
+          {{ with site.GetPage . }}{{ $extras = $extras | append . }}{{ end }}
+        {{ end }}
+        {{ if $extras }}
+          {{ range $i, $p := $extras }}
+            {{ if $i }}<span class="meta-sep"></span>{{ end }}
+            <a class="footer-colophon-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+          {{ end }}
+        {{ else }}
+          {{ i18n "built_with" }}
+        {{ end }}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button
+  type="button"
+  class="back-to-top"
+  x-data="{ show: false }"
+  x-show="show"
+  x-cloak
+  x-transition
+  @scroll.window.throttle.200ms="show = window.scrollY > 600"
+  @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+  aria-label="{{ i18n "back_to_top" }}"
+>
+  <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+</button>

@@ -1,0 +1,85 @@
+sections:
+  - title: Fonctions
+    entries:
+      - period: 1914–aujourd'hui
+        role: Directrice du laboratoire Curie
+        org: Institut du radium
+        location: Paris
+        detail: Physique et chimie des radio-éléments ; formation doctorale.
+      - period: 1906–aujourd'hui
+        role: Professeure de physique générale
+        org: Faculté des sciences de Paris (Sorbonne)
+        detail: Première femme nommée à une chaire de la Sorbonne.
+      - period: 1900–1906
+        role: Chargée de cours de physique
+        org: École normale supérieure de Sèvres
+      - period: 1914–1918
+        role: Directrice du Service de radiologie de la Croix-Rouge
+        org: France
+        detail: Voitures radiologiques et formation des manipulatrices.
+
+  - title: Formation
+    entries:
+      - period: 1903
+        role: Doctorat ès sciences physiques
+        org: Université de Paris
+        detail: "Thèse : *Recherches sur les substances radioactives*."
+      - period: 1894
+        role: Licence ès sciences mathématiques
+        org: Université de Paris
+      - period: 1893
+        role: Licence ès sciences physiques
+        org: Université de Paris
+        detail: Première de sa promotion.
+
+  - title: Distinctions
+    entries:
+      - period: 1911
+        role: Prix Nobel de chimie
+        org: Académie royale des sciences de Suède
+        detail: Pour la découverte du radium et du polonium, et l'isolement du radium.
+      - period: 1903
+        role: Prix Nobel de physique
+        org: Académie royale des sciences de Suède
+        detail: Partagé avec Pierre Curie et Henri Becquerel, pour les recherches sur le rayonnement.
+      - period: 1903
+        role: Médaille Davy
+        org: Royal Society de Londres
+        detail: Conjointement avec Pierre Curie.
+      - period: 1904
+        role: Médaille Matteucci
+        org: Société italienne des sciences
+      - period: 1909
+        role: Médaille Elliott Cresson
+        org: Franklin Institute
+      - period: 1910
+        role: Médaille Albert
+        org: Royal Society of Arts
+
+  - title: Responsabilités
+    entries:
+      - period: 1922–aujourd'hui
+        role: Membre
+        org: Commission internationale de coopération intellectuelle, Société des Nations
+      - period: 1912
+        role: Préparation de l'étalon international du radium
+        org: Bureau international des poids et mesures, Sèvres
+
+  - title: Compétences
+    groups:
+      - label: Mesure
+        items:
+          [
+            Électrométrie à quartz piézoélectrique,
+            Chambres d'ionisation,
+            Détermination de poids atomiques,
+          ]
+      - label: Chimie
+        items:
+          [
+            Cristallisation fractionnée,
+            Séparation radiochimique,
+            Identification spectroscopique,
+          ]
+      - label: Langues
+        items: [Polonais, Français, Russe, Allemand, Anglais]

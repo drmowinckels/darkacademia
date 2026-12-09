@@ -1,0 +1,71 @@
+% Synthetic input for tools/test-publications.sh. Nothing here is a real publication;
+% every entry exists to pin down one awkward shape a real .bib file can contain.
+% The demo site reads assets/publications.bib instead.
+
+@string{jor = "Journal of Results"}
+
+@comment{A comment entry, which the parser must skip.}
+
+@article{braced2025,
+  author    = {Nowak, Ja{\'n} and {\O}stergaard, {\O}ivind and Vidal-Pi{\~n}eiro, A.},
+  title     = {Brace-protected {{MRI}} capitals and {\emph{emphasis}} in one title},
+  journal   = {Nature Results},
+  year      = {2025},
+  month     = mar,
+  volume    = {28},
+  number    = {3},
+  pages     = {412--425},
+  doi       = {10.1038/s41593-025-01234-5},
+  abstract  = {Three levels of brace nesting, two LaTeX accents and a slashed O.},
+  pdf       = {/papers/example-2025.pdf},
+  code      = {https://example.org/code},
+  data      = {https://example.org/data},
+  featured  = {true},
+  keywords  = {braces, accents, nesting}
+}
+
+@article{quoted2024,
+  author  = "Lastname, Ada B. and Nowak, Ja{\'n}",
+  title   = "Quoted values, a bare year, and a DOI written as a URL",
+  journal = "Journal of Results",
+  year    = 2024,
+  volume  = 290,
+  pages   = {120531},
+  doi     = {https://doi.org/10.1016/j.example.2024.120531},
+  url     = {https://example.org/quoted}
+}
+
+@inproceedings{proceedings2023,
+  author    = {Nowak, Ja{\'n}},
+  title     = {A conference paper with an award and slides},
+  booktitle = {Proceedings of the Example Conference},
+  year      = {2023},
+  address   = {Basel, Switzerland},
+  slides    = {https://example.org/slides},
+  award     = {Best paper}
+}
+
+@incollection{chapter2022,
+  author    = {M{\"u}ller, Jos{\'e} and Lastname, Ada B.},
+  title     = {A chapter, with an umlaut and an acute accent in the author list},
+  booktitle = {Handbook of Examples},
+  publisher = {Springer},
+  year      = {2022},
+  pages     = {201--230}
+}
+
+@phdthesis{thesis2021,
+  author = {Nowak, Ja{\'n}},
+  title  = {A thesis, whose school becomes the venue},
+  school = {University of Oslo},
+  year   = {2021}
+}
+
+@misc{nodate2026,
+  author       = {Nowak, Ja{\'n} and Doe, John},
+  title        = {A preprint with a biblatex date and no year field in sight},
+  howpublished = {bioRxiv},
+  date         = {2026-07-01},
+  doi          = {10.1101/2026.07.01.123456},
+  preprint     = {https://example.org/preprint}
+}

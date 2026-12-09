@@ -1,0 +1,59 @@
+@layer components {
+  .prose code {
+    @apply px-1 py-0.5 font-mono text-[0.9em];
+    background-color: var(--color-surface);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Chroma ships its own background; the theme's paper tone wins. */
+  .prose pre,
+  .prose pre.chroma,
+  .dark .prose pre.chroma {
+    @apply overflow-x-auto border p-4 font-mono text-sm leading-relaxed;
+    background-color: var(--color-surface);
+    border-color: var(--color-rule);
+    border-radius: var(--radius-md);
+  }
+
+  .prose .highlight {
+    @apply my-0;
+  }
+
+  .prose pre code {
+    @apply bg-transparent p-0;
+    font-size: inherit;
+  }
+
+  .code-block {
+    @apply relative my-6;
+  }
+
+  .code-filename {
+    @apply px-4 py-1.5 font-mono text-xs;
+    background-color: var(--color-surface);
+    color: var(--color-ink-muted);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+
+  .code-filename + pre {
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+
+  .copy-button {
+    @apply absolute top-2 right-2 border px-2 py-1 font-sans text-xs opacity-0 transition-opacity;
+    border-radius: var(--radius-sm);
+    border-color: var(--color-rule);
+    background-color: var(--color-raised);
+    color: var(--color-ink-muted);
+  }
+
+  .code-block:hover .copy-button,
+  .copy-button:focus-visible {
+    @apply opacity-100;
+  }
+
+  .copy-button:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}

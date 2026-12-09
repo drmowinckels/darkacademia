@@ -1,0 +1,64 @@
+{{ define "main" }}
+  {{ $p := .Params }}
+  <article class="wrap-prose section">
+    <header class="page-header">
+      <p class="eyebrow">{{ or (i18n (printf "publication_types.%s" $p.pubType)) $p.pubType }}</p>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="pub-authors mt-4 text-base">
+        {{ partial "funcs/author-list.html" (dict "authors" $p.authors) }}
+      </p>
+      <p class="pub-venue text-base">
+        {{- with $p.venue }}{{ . }}{{ end -}}
+        {{- with $p.volume }}, {{ . }}{{ with $p.number }}({{ . }}){{ end }}{{ end -}}
+        {{- with $p.pages }}, {{ . }}{{ end -}}
+        {{- if gt $p.year 0 }} ({{ $p.year }}){{ end -}}
+      </p>
+      {{ with $p.award }}
+        <p class="meta mt-2">
+          <i class="fa-solid fa-award" aria-hidden="true"></i> {{ i18n "award" }}: {{ . }}
+        </p>
+      {{ end }}
+      {{ partial "pub-links.html" $p }}
+    </header>
+
+    {{ with $p.abstract }}
+      <section class="pub-abstract">
+        <h2 class="eyebrow">{{ i18n "abstract" }}</h2>
+        <p>{{ . }}</p>
+      </section>
+    {{ end }}
+
+    {{ with .Content }}<div class="prose mt-8">{{ . }}</div>{{ end }}
+
+    {{ with $p.keywords }}
+      <div class="badge-row mt-6">
+        {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
+
+    {{ with $p.bibtexEntry }}
+      <section class="pub-cite">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="eyebrow mb-0">{{ i18n "cite_this" }}</h2>
+          <button
+            type="button"
+            class="btn btn-sm"
+            data-copy-target="#bibtex-{{ $p.key | anchorize }}"
+            data-label-copied="{{ i18n "copied" }}"
+            data-label-failed="{{ i18n "copy_failed" }}"
+          >
+            {{ i18n "copy_bibtex" }}
+          </button>
+        </div>
+        <pre id="bibtex-{{ $p.key | anchorize }}">{{ . }}</pre>
+      </section>
+    {{ end }}
+
+    {{ if eq $p.source "openalex" }}
+      <p class="pub-source-note">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        Metadata from <a href="https://openalex.org/">OpenAlex</a>.
+      </p>
+    {{ end }}
+  </article>
+{{ end }}

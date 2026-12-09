@@ -1,0 +1,35 @@
+{{/*
+  One palette preview. The wrapper carries data-palette, so every token inside resolves
+  to that scheme — no duplicated hex values in the template.
+
+  Takes: dict "name" <string> "dark" <bool> "current" <bool>
+*/}}
+<div
+  class="palette-card{{ if .dark }} dark{{ end }}"
+  data-palette="{{ .name }}"
+  {{ if .dark }}style="color-scheme: dark"{{ end }}
+>
+  <div class="palette-card-head">
+    <span class="palette-name">{{ .name }}</span>
+    <span class="palette-current">
+      {{- if .current }}{{ i18n "palette_in_use" }}{{ else }}{{ i18n (cond .dark "dark" "light") }}{{ end -}}
+    </span>
+  </div>
+
+  <div class="palette-swatches" aria-hidden="true">
+    <span class="palette-swatch" style="background-color: var(--color-surface)"></span>
+    <span class="palette-swatch" style="background-color: var(--color-raised)"></span>
+    <span class="palette-swatch" style="background-color: var(--color-accent)"></span>
+    <span class="palette-swatch" style="background-color: var(--color-gilt)"></span>
+    <span class="palette-swatch" style="background-color: var(--color-ink)"></span>
+  </div>
+
+  <div class="palette-sample">
+    <p class="palette-sample-title">{{ i18n "palette_sample_title" }}</p>
+    <p class="palette-sample-meta">
+      {{ i18n "palette_sample_meta" }}
+      <span style="color: var(--color-gilt)" aria-hidden="true">&#10086;</span>
+    </p>
+    <span class="palette-sample-link">{{ i18n "palette_sample_link" }}</span>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <div class="wrap section">
+    {{ partial "bookplate.html" (dict
+      "label" (i18n "ex_libris")
+      "title" .Title
+      "body" (printf "%d" (len .Pages) | printf (i18n "n_entries"))
+    ) }}
+    <div class="badge-row mt-8">
+      {{ range .Pages }}
+        <a class="tag" href="{{ .RelPermalink }}">{{ .Title }} ({{ len .Pages }})</a>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

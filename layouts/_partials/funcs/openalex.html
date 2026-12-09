@@ -1,0 +1,142 @@
+{{/*
+  Fetch a researcher's works from OpenAlex and normalise them to the same shape as
+  funcs/parse-bibtex.html.
+
+  Takes: dict "orcid" <string> "mailto" <string> "max" <int> "abstracts" <bool>
+  Gives: slice of publication maps (empty if the ORCID is unset or the API is unreachable).
+
+  shortcut: one request, up to 200 works (the OpenAlex page maximum); no cursor
+  paging. Add paging if someone has more than 200 indexed works.
+*/}}
+
+{{- $orcid := trim (.orcid | default "") " " -}}
+{{- $out := slice -}}
+
+{{- if $orcid -}}
+  {{- $max := math.Min (.max | default 200) 200 | int -}}
+  {{- $url := printf "https://api.openalex.org/works?filter=author.orcid:%s&per-page=%d&sort=publication_year:desc" $orcid $max -}}
+  {{- with .mailto -}}
+    {{- $url = printf "%s&mailto=%s" $url . -}}
+  {{- end -}}
+
+  {{- $typeMap := dict
+    "article" "article"
+    "journal-article" "article"
+    "preprint" "misc"
+    "book" "book"
+    "book-chapter" "incollection"
+    "monograph" "book"
+    "proceedings-article" "inproceedings"
+    "dissertation" "phdthesis"
+    "report" "techreport"
+    "dataset" "misc"
+    "software" "misc"
+    "review" "article"
+    "editorial" "article"
+    "letter" "article"
+  -}}
+
+  {{- $response := try (resources.GetRemote $url) -}}
+  {{- with $response.Err -}}
+    {{- warnf "hugo-academia: OpenAlex request failed (%s); publications fall back to BibTeX only" . -}}
+  {{- else -}}
+    {{- $json := dict -}}
+    {{- with $response.Value -}}
+      {{- $json = . | transform.Unmarshal -}}
+    {{- end -}}
+    {{- $count := int (index ($json.meta | default dict) "count" | default 0) -}}
+    {{- $results := $json.results | default slice -}}
+    {{- if gt $count (len $results) -}}
+      {{- warnf "hugo-academia: OpenAlex reports %d works but only %d were fetched; raise params.publications.openalexMax (max 200)" $count (len $results) -}}
+    {{- end -}}
+
+    {{- range $results -}}
+      {{- $loc := .primary_location | default dict -}}
+      {{- $src := index $loc "source" | default dict -}}
+      {{- $oa := .best_oa_location | default dict -}}
+      {{- $biblio := .biblio | default dict -}}
+
+      {{- $authors := slice -}}
+      {{- range .authorships | default slice -}}
+        {{- with (.author | default dict).display_name -}}
+          {{- $authors = $authors | append . -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $pages := "" -}}
+      {{- $first := index $biblio "first_page" -}}
+      {{- $lastPage := index $biblio "last_page" -}}
+      {{- if and $first $lastPage -}}
+        {{- $pages = printf "%s–%s" $first $lastPage -}}
+      {{- else if $first -}}
+        {{- $pages = printf "%s" $first -}}
+      {{- end -}}
+
+      {{/*
+        OpenAlex ships abstracts as a word -> [positions] index. Zero-padding each
+        position makes a plain lexical sort put the words back in order, which is far
+        cheaper than merging a position map.
+      */}}
+      {{- $abstract := "" -}}
+      {{- if $.abstracts -}}
+        {{- with .abstract_inverted_index -}}
+          {{- $pairs := slice -}}
+          {{- range $word, $positions := . -}}
+            {{- range $positions -}}
+              {{- $pairs = $pairs | append (printf "%06d|%s" (int .) $word) -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $words := slice -}}
+          {{- range sort $pairs -}}
+            {{- $words = $words | append (index (split . "|") 1) -}}
+          {{- end -}}
+          {{- $abstract = delimit $words " " -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $month := 0 -}}
+      {{- with findRESubmatch `^\d{4}-(\d{2})` (.publication_date | default "") 1 -}}
+        {{- $month = int (strings.TrimLeft "0" (index (index . 0) 1) | default "0") -}}
+      {{- end -}}
+
+      {{- $entry := dict
+        "key" (path.Base (.id | default (.doi | default "openalex")))
+        "type" (index $typeMap (.type | default "article") | default "article")
+        "title" (.display_name | default .title | default "")
+        "authors" $authors
+        "editors" ""
+        "year" (int (.publication_year | default 0))
+        "month" $month
+        "venue" (index $src "display_name" | default "")
+        "booktitle" ""
+        "volume" (index $biblio "volume" | default "")
+        "number" (index $biblio "issue" | default "")
+        "pages" $pages
+        "publisher" (index $src "host_organization_name" | default "")
+        "doi" (replaceRE `(?i)^https?://(dx\.)?doi\.org/` "" (.doi | default ""))
+        "url" (or (index $loc "landing_page_url") (.id | default "") "")
+        "abstract" $abstract
+        "pdf" (or (index $oa "pdf_url") (index $loc "pdf_url") "")
+        "code" ""
+        "data" ""
+        "slides" ""
+        "poster" ""
+        "video" ""
+        "preprint" ""
+        "award" ""
+        "project" ""
+        "keywords" slice
+        "featured" false
+        "citations" (int (.cited_by_count | default 0))
+        "openAccess" (eq (index (.open_access | default dict) "is_oa") true)
+        "source" "openalex"
+        "bibtex" ""
+      -}}
+      {{- if and $entry.title (gt $entry.year 0) -}}
+        {{- $out = $out | append $entry -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $out -}}

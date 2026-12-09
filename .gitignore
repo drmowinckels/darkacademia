@@ -1,0 +1,9 @@
+node_modules/
+.hugo_build.lock
+public/
+resources/
+.DS_Store
+exampleSite/public/
+exampleSite/public-test/
+exampleSite/resources/
+exampleSite/.hugo_build.lock

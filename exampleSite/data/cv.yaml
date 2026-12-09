@@ -1,0 +1,85 @@
+sections:
+  - title: Appointments
+    entries:
+      - period: 1914–present
+        role: Director, Curie Laboratory
+        org: Institut du radium
+        location: Paris
+        detail: Physics and chemistry of the radio-elements; doctoral training.
+      - period: 1906–present
+        role: Professor of General Physics
+        org: Faculté des sciences de Paris (Sorbonne)
+        detail: First woman appointed to a professorship at the Sorbonne.
+      - period: 1900–1906
+        role: Lecturer in Physics
+        org: École Normale Supérieure de Sèvres
+      - period: 1914–1918
+        role: Director of the Red Cross Radiology Service
+        org: France
+        detail: Mobile radiography units and operator training.
+
+  - title: Education
+    entries:
+      - period: 1903
+        role: Doctorat ès sciences physiques
+        org: Université de Paris
+        detail: "Thesis: *Recherches sur les substances radioactives*."
+      - period: 1894
+        role: Licence ès sciences mathématiques
+        org: Université de Paris
+      - period: 1893
+        role: Licence ès sciences physiques
+        org: Université de Paris
+        detail: First in the year.
+
+  - title: Honours
+    entries:
+      - period: 1911
+        role: Nobel Prize in Chemistry
+        org: Royal Swedish Academy of Sciences
+        detail: For the discovery of radium and polonium, and the isolation of radium.
+      - period: 1903
+        role: Nobel Prize in Physics
+        org: Royal Swedish Academy of Sciences
+        detail: Shared with Pierre Curie and Henri Becquerel, for the research on radiation.
+      - period: 1903
+        role: Davy Medal
+        org: Royal Society of London
+        detail: Jointly with Pierre Curie.
+      - period: 1904
+        role: Matteucci Medal
+        org: Italian Society of Sciences
+      - period: 1909
+        role: Elliott Cresson Medal
+        org: Franklin Institute
+      - period: 1910
+        role: Albert Medal
+        org: Royal Society of Arts
+
+  - title: Service
+    entries:
+      - period: 1922–present
+        role: Member
+        org: International Committee on Intellectual Cooperation, League of Nations
+      - period: 1912
+        role: Preparation of the international radium standard
+        org: Bureau international des poids et mesures, Sèvres
+
+  - title: Skills
+    groups:
+      - label: Measurement
+        items:
+          [
+            Piezoelectric quartz electrometry,
+            Ionisation chambers,
+            Atomic weight determination,
+          ]
+      - label: Chemistry
+        items:
+          [
+            Fractional crystallisation,
+            Radiochemical separation,
+            Spectroscopic identification,
+          ]
+      - label: Languages
+        items: [Polish, French, Russian, German, English]

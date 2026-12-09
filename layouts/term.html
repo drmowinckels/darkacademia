@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <div class="wrap section">
+    {{ partial "bookplate.html" (dict
+      "label" .Data.Singular
+      "title" .Title
+      "body" (printf "%d" (len .Pages) | printf (i18n "n_entries"))
+    ) }}
+    <div class="mt-8">
+      {{ range .Pages.ByDate.Reverse }}{{ partial "entry-row.html" . }}{{ end }}
+    </div>
+  </div>
+{{ end }}

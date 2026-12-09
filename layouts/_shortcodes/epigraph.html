@@ -1,0 +1,5 @@
+{{/* A quotation set above a page's text, as a book opens a chapter. */}}
+<blockquote class="epigraph">
+  {{ .Inner | markdownify }}
+  {{ with .Get "cite" }}<cite>{{ . }}</cite>{{ end }}
+</blockquote>

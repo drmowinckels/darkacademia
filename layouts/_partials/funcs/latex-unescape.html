@@ -1,0 +1,62 @@
+{{/*
+  Turn the LaTeX escapes found in .bib files into plain Unicode.
+  Takes a string, returns a string.
+
+  Replacements are an ordered slice, not a dict: `range` over a dict sorts keys
+  lexically, which would let \o fire before \oe and corrupt it.
+*/}}
+{{- $s := . -}}
+
+{{/* \"{o} and \"o mean the same thing; normalise to the braceless form first. */}}
+{{- $s = replaceRE "\\\\([`'\"^~=.])\\s*\\{(\\w)\\}" "\\${1}${2}" $s -}}
+{{- $s = replaceRE "\\\\([cuvHrbdk])\\s*\\{(\\w)\\}" "\\${1}${2}" $s -}}
+{{- $s = replaceRE "\\\\([`'\"^~=.])\\s+(\\w)" "\\${1}${2}" $s -}}
+
+{{/* Markup commands whose argument survives: \emph{x}, \textit{x}, \mkbibquote{x}, … */}}
+{{- $s = replaceRE `\\(?:emph|textit|textbf|textsc|texttt|textsuperscript|textsubscript|mkbibquote|mbox|text|ensuremath|url|href)\s*\{([^{}]*)\}` "${1}" $s -}}
+
+{{- $subs := slice
+  (slice `\textendash` "–") (slice `\textemdash` "—")
+  (slice `\textquotesingle` "'") (slice `\textregistered` "®")
+  (slice `\textcopyright` "©") (slice `\textdegree` "°")
+  (slice `\textbullet` "•") (slice `\textmu` "µ")
+  (slice `\ldots` "…") (slice `\dots` "…")
+  (slice `\&amp;` "&")
+  (slice `\"a` "ä") (slice `\"e` "ë") (slice `\"i` "ï") (slice `\"o` "ö")
+  (slice `\"u` "ü") (slice `\"y` "ÿ") (slice `\"A` "Ä") (slice `\"E` "Ë")
+  (slice `\"I` "Ï") (slice `\"O` "Ö") (slice `\"U` "Ü")
+  (slice `\'a` "á") (slice `\'e` "é") (slice `\'i` "í") (slice `\'o` "ó")
+  (slice `\'u` "ú") (slice `\'y` "ý") (slice `\'c` "ć") (slice `\'n` "ń")
+  (slice `\'s` "ś") (slice `\'z` "ź") (slice `\'A` "Á") (slice `\'E` "É")
+  (slice `\'I` "Í") (slice `\'O` "Ó") (slice `\'U` "Ú") (slice `\'C` "Ć")
+  (slice "\\`a" "à") (slice "\\`e" "è") (slice "\\`i" "ì") (slice "\\`o" "ò")
+  (slice "\\`u" "ù") (slice "\\`A" "À") (slice "\\`E" "È") (slice "\\`O" "Ò")
+  (slice `\^a` "â") (slice `\^e` "ê") (slice `\^i` "î") (slice `\^o` "ô")
+  (slice `\^u` "û") (slice `\^A` "Â") (slice `\^E` "Ê") (slice `\^O` "Ô")
+  (slice `\~a` "ã") (slice `\~n` "ñ") (slice `\~o` "õ") (slice `\~A` "Ã")
+  (slice `\~N` "Ñ") (slice `\~O` "Õ")
+  (slice `\=a` "ā") (slice `\=e` "ē") (slice `\=i` "ī") (slice `\=o` "ō")
+  (slice `\=u` "ū")
+  (slice `\.c` "ċ") (slice `\.e` "ė") (slice `\.z` "ż")
+  (slice `\va` "ă") (slice `\vc` "č") (slice `\ve` "ě") (slice `\vr` "ř")
+  (slice `\vs` "š") (slice `\vz` "ž") (slice `\vC` "Č") (slice `\vS` "Š")
+  (slice `\vZ` "Ž")
+  (slice `\ca` "ą") (slice `\cc` "ç") (slice `\ce` "ę") (slice `\cs` "ş")
+  (slice `\ct` "ţ") (slice `\cC` "Ç") (slice `\cS` "Ş")
+  (slice `\ua` "ă") (slice `\ug` "ğ") (slice `\uG` "Ğ")
+  (slice `\Ho` "ő") (slice `\Hu` "ű")
+  (slice `\ss` "ß") (slice `\ae` "æ") (slice `\AE` "Æ") (slice `\oe` "œ")
+  (slice `\OE` "Œ") (slice `\aa` "å") (slice `\AA` "Å")
+  (slice `\o` "ø") (slice `\O` "Ø") (slice `\l` "ł") (slice `\L` "Ł")
+  (slice `\i` "ı") (slice `\j` "ȷ")
+  (slice `\&` "&") (slice `\%` "%") (slice `\$` "$") (slice `\#` "#")
+  (slice `\_` "_") (slice `\{` "(") (slice `\}` ")")
+-}}
+{{- range $subs -}}
+  {{- $s = replace $s (index . 0) (index . 1) -}}
+{{- end -}}
+
+{{/* Any braces left were only protecting capitalisation. */}}
+{{- $s = replaceRE `[{}]` "" $s -}}
+{{- $s = replaceRE `\s+` " " $s -}}
+{{- return trim $s " " -}}

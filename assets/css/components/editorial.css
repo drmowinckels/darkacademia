@@ -1,0 +1,641 @@
+@layer components {
+  /*
+   * Full-bleed horizontal bands. Alternating surfaces give the page a rhythm that a
+   * single flat background cannot, and the hairline edges read as printed rules.
+   */
+  .band {
+    @apply relative border-b;
+    border-color: var(--color-rule);
+  }
+
+  .band-alt {
+    background-color: var(--color-surface);
+  }
+
+  .band-last {
+    @apply border-b-0;
+  }
+
+  /*
+   * Journal layout: the section label sits in its own left column and sticks while
+   * its content scrolls, which both fills the page width and tells you where you are.
+   */
+  .section-grid {
+    @apply grid gap-x-10 gap-y-6 lg:grid-cols-[var(--gutter-label)_minmax(0,1fr)];
+  }
+
+  .section-label {
+    @apply font-sans text-xs font-semibold tracking-[0.18em] uppercase lg:sticky lg:top-24 lg:self-start;
+    color: var(--color-ink-muted);
+    counter-increment: band;
+  }
+
+  .section-label::before {
+    @apply mb-2 block text-sm tabular-nums;
+    content: counter(band, decimal-leading-zero);
+    color: var(--color-accent);
+  }
+
+  .section-label-plain::before {
+    content: none;
+  }
+
+  .ornament {
+    @apply my-12 flex items-center justify-center gap-4 font-serif text-2xl;
+    color: var(--color-accent);
+  }
+
+  .ornament::before,
+  .ornament::after {
+    @apply block h-px w-16 content-[''];
+    background-color: var(--color-rule);
+  }
+
+  /* Oversized name, set tight. The one place the serif is allowed to shout. */
+  .display {
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .display-rule {
+    @apply mt-5 block h-0.5 w-16;
+    background-color: var(--color-accent);
+  }
+
+  /* Drop cap on the opening paragraph of the home bio. */
+  .prose-lede > p:first-of-type::first-letter {
+    @apply float-left pr-2 font-serif;
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding-top: 0.08em;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .pull-quote {
+    @apply my-10 border-y py-6 text-center font-serif text-2xl italic;
+    border-color: var(--color-rule);
+    text-wrap: balance;
+  }
+
+  /* Portrait: an offset accent block behind the frame, like a printed plate. */
+  .portrait-plate {
+    @apply relative;
+  }
+
+  /* An offset accent frame reads as a printer's register mark; a tinted block reads as a smudge. */
+  .portrait-plate::before {
+    @apply absolute border content-[''];
+    inset: 0.75rem -0.75rem -0.75rem 0.75rem;
+    border-color: var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .portrait-plate img {
+    @apply relative block w-full border;
+    border-color: var(--color-rule);
+    border-radius: var(--radius-sm);
+  }
+
+  .stat-row {
+    @apply mt-8 flex flex-wrap gap-x-10 gap-y-4;
+  }
+
+  .stat-value {
+    @apply font-serif text-3xl tabular-nums;
+    color: var(--color-accent);
+  }
+
+  .stat-label {
+    @apply font-sans text-xs tracking-[0.14em] uppercase;
+    color: var(--color-ink-muted);
+  }
+}
+
+@layer components {
+  /*
+   * Dark-academia furniture: the things that make a page read as a printed book
+   * rather than a website with brown colours.
+   */
+
+  /* Section numbers as roman numerals, the way a book numbers its parts. */
+  .section-label::before {
+    content: counter(band, upper-roman);
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  /* Figures align in columns, so these keep lining, tabular numerals. */
+  .cv-period,
+  .entry-date,
+  .pub-year,
+  .prose table {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* A candle on the desk: the page edges fall away into the dark. */
+  .dark body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 85% 70% at 50% 28%,
+      transparent 0%,
+      transparent 45%,
+      rgb(0 0 0 / 0.38) 100%
+    );
+  }
+
+  /* Thin-over-thick rules close the header and open the footer. */
+  .site-header {
+    border-bottom-width: 3px;
+    border-bottom-style: double;
+  }
+
+  .site-footer {
+    border-top-width: 3px;
+    border-top-style: double;
+  }
+
+  /* A fleuron sitting on the rule between two bands. */
+  .band + .band {
+    position: relative;
+  }
+
+  .band + .band::before {
+    content: "\2766";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    padding: 0 1rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--color-accent);
+    background-color: var(--color-paper);
+  }
+
+  .band-alt + .band::before,
+  .band + .band-alt::before {
+    background-color: var(--color-surface);
+  }
+
+  .band-alt + .band::before {
+    background-color: var(--color-paper);
+  }
+
+  /* An opening line in small caps, after the drop cap. */
+  .prose-lede > p:first-of-type::first-line {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.03em;
+  }
+
+  /* Prose is justified like a book, but only where the measure can carry it. */
+  @media (min-width: 640px) {
+    .prose p,
+    .profile-bio p {
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+  }
+
+  .prose figure img,
+  .plate img {
+    @apply border p-2;
+    border-color: var(--color-rule);
+    background-color: var(--color-raised);
+  }
+
+  .prose figcaption {
+    @apply text-center italic;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  /* Marginalia: a note set in the margin on wide screens, inline when there is none. */
+  .sidenote {
+    @apply my-6 border-l-2 pl-4 text-base italic;
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  /* The margin note is positioned against the prose column, so .prose anchors it. */
+  .prose {
+    position: relative;
+  }
+
+  @media (min-width: 1280px) {
+    .sidenote {
+      @apply absolute m-0 border-l-0 p-0 text-sm not-italic;
+      left: calc(100% + 2.5rem);
+      width: 12rem;
+      text-align: left;
+      hyphens: none;
+    }
+  }
+
+  /* Overrides the blockquote rule it inherits from .prose. */
+  .prose blockquote.epigraph,
+  .epigraph {
+    @apply mx-auto my-10 border-0 p-0 text-center italic;
+    max-width: 38ch;
+    color: var(--color-ink-muted);
+  }
+
+  .prose blockquote.pull-quote {
+    @apply border-l-0 pl-0;
+  }
+
+  /* Beats the justified .prose p rule, which has the same specificity. */
+  .prose .pull-quote p,
+  .prose .epigraph p {
+    text-align: center;
+    hyphens: none;
+  }
+
+  .epigraph cite {
+    @apply mt-2 block text-sm not-italic;
+    font-family: var(--font-sans);
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+  }
+
+  /* Photo credit under the portrait plate. */
+  /* Clears the offset accent frame, which extends 0.75rem below the image. */
+  .portrait-credit {
+    @apply mt-6 block text-xs leading-snug;
+    font-family: var(--font-sans);
+    color: var(--color-ink-muted);
+  }
+
+  .portrait-credit a {
+    @apply no-underline;
+  }
+
+  .portrait-credit a:hover {
+    color: var(--color-accent);
+  }
+}
+
+@layer components {
+  .toc {
+    @apply my-8 border-y py-4;
+    border-color: var(--color-rule);
+  }
+
+  .toc-title {
+    @apply mb-2 text-xs;
+    font-family: var(--font-sans);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .toc ul {
+    @apply list-none pl-0 text-base;
+  }
+
+  .toc li + li {
+    @apply mt-1;
+  }
+
+  .toc a {
+    @apply no-underline;
+  }
+
+  .toc a:hover {
+    color: var(--color-accent);
+  }
+
+  .toc ul ul {
+    @apply mt-1 pl-5;
+    color: var(--color-ink-muted);
+  }
+}
+
+@layer components {
+  /*
+   * Researched additions: patina (gilt), chiaroscuro (a light source, not just a
+   * vignette), and the dark-botanical pattern that dark academia takes from damask
+   * wallpaper. Plus two book conventions: the running head and the colophon.
+   */
+
+  /* Gilt belongs on ornament, the way it belongs on a tooled spine. */
+  .ornament,
+  .band + .band::before,
+  .section-label::before {
+    color: var(--color-gilt);
+  }
+
+  .prose mark,
+  mark {
+    background-color: color-mix(in srgb, var(--color-gilt) 26%, transparent);
+    color: inherit;
+    padding: 0 0.15em;
+    border-radius: 2px;
+  }
+
+  /*
+   * A dark-botanical lattice, at the opacity of a pattern you notice only after a
+   * while. Inline, so it costs no request.
+   */
+  .band-alt,
+  .site-footer {
+    position: relative;
+  }
+
+  .band-alt::after,
+  .site-footer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-size: 104px 104px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M36 6c6 8 6 14 0 20-6-6-6-12 0-20zM36 46c6 8 6 14 0 20-6-6-6-12 0-20zM6 36c8-6 14-6 20 0-6 6-12 6-20 0zM46 36c8-6 14-6 20 0-6 6-12 6-20 0z'/%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3Cpath d='M0 0c10 4 14 8 18 18M72 0c-10 4-14 8-18 18M0 72c10-4 14-8 18-18M72 72c-10-4-14-8-18-18'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* The footer carries the pattern more lightly: it is endpaper, not wallpaper. */
+  .site-footer::after {
+    opacity: 0.028;
+  }
+
+  .dark .band-alt::after {
+    opacity: 0.05;
+    filter: invert(1);
+  }
+
+  .dark .site-footer::after {
+    opacity: 0.035;
+    filter: invert(1);
+  }
+
+  .band-alt > *,
+  .site-footer > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Chiaroscuro: a lamp above the page, not just darkness at its edges. */
+  .dark body::after {
+    background:
+      radial-gradient(
+        ellipse 50% 32% at 50% -4%,
+        color-mix(in srgb, var(--color-gilt) 11%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 85% 70% at 50% 28%,
+        transparent 0%,
+        transparent 45%,
+        rgb(0 0 0 / 0.42) 100%
+      );
+  }
+
+  /* Running head: the page title joins the header once its own title scrolls away. */
+  .running-head {
+    @apply hidden items-center gap-3 overflow-hidden text-sm whitespace-nowrap sm:flex;
+    max-width: 22rem;
+    color: var(--color-ink-muted);
+    text-overflow: ellipsis;
+  }
+
+  .running-head::before {
+    @apply block h-4 w-px content-[''];
+    background-color: var(--color-rule);
+  }
+
+  .colophon {
+    @apply mx-auto my-12 max-w-prose border-y py-8 text-center text-base;
+    border-color: var(--color-rule);
+    color: var(--color-ink-muted);
+  }
+
+  .colophon p + p {
+    @apply mt-3;
+  }
+
+  .colophon-mark {
+    @apply mb-4 block text-2xl;
+    color: var(--color-gilt);
+  }
+
+  .footer-colophon-link {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+  }
+}
+
+@layer components {
+  /*
+   * Gothic/Beaux-Arts arch on the portrait, and a warm monochrome treatment so a
+   * photograph sits inside the palette instead of beside it.
+   *
+   * The treatment is NOT applied to content images by default: this is a research
+   * theme, and greyscaling a figure destroys the data in it. Opt in per image with
+   * the .duotone class.
+   */
+  .portrait-arch img,
+  .portrait-arch::before {
+    border-radius: 50% 50% var(--radius-sm) var(--radius-sm) / 34% 34% 0 0;
+  }
+
+  .portrait-treated img {
+    filter: grayscale(1) sepia(0.3) contrast(1.06) brightness(0.98);
+    transition: filter 0.4s ease-in-out;
+  }
+
+  .dark .portrait-treated img {
+    filter: grayscale(1) sepia(0.22) contrast(1.05) brightness(0.9);
+  }
+
+  /* The sitter returns to their own tones on hover. */
+  .portrait-treated:hover img {
+    filter: none;
+  }
+
+  .prose img.duotone,
+  .duotone img {
+    filter: grayscale(1) sepia(0.3) contrast(1.06);
+  }
+
+  .dark .prose img.duotone,
+  .dark .duotone img {
+    filter: grayscale(1) sepia(0.22) contrast(1.05) brightness(0.9);
+  }
+
+  /* Chapter opener: a post begins the way a chapter begins. */
+  .chapter-opener {
+    @apply mb-10 text-center;
+  }
+
+  .chapter-opener .chapter-mark {
+    @apply mb-6 block text-2xl;
+    color: var(--color-gilt);
+  }
+
+  .chapter-opener .page-title {
+    @apply mx-auto;
+    max-width: 24ch;
+  }
+
+  .chapter-opener .page-lead {
+    @apply mx-auto mt-4 text-center;
+    max-width: 48ch;
+  }
+
+  .chapter-opener .meta {
+    @apply mt-5;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.08em;
+  }
+
+  /* Thin over thick, centred and short, the way a chapter rule is set. */
+  .chapter-rule {
+    @apply mx-auto mt-6 border-0 border-t;
+    width: 7rem;
+    border-color: var(--color-rule);
+    box-shadow: 0 3px 0 -2px var(--color-accent);
+  }
+
+  /* Ex libris: a bookplate for the pages nobody designs. */
+  .bookplate {
+    @apply mx-auto my-10 max-w-lg border p-10 text-center;
+    border-color: var(--color-rule);
+    border-radius: var(--radius-sm);
+    outline: 1px solid var(--color-rule);
+    outline-offset: 6px;
+    background-color: var(--color-raised);
+  }
+
+  .bookplate-label {
+    @apply block text-xs;
+    font-family: var(--font-sans);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gilt);
+  }
+
+  .bookplate-monogram {
+    @apply my-5 block font-serif leading-none;
+    font-size: 4rem;
+    color: var(--color-accent);
+  }
+
+  .bookplate-title {
+    @apply font-serif text-2xl;
+  }
+
+  .bookplate-body {
+    @apply mt-3 text-base;
+    color: var(--color-ink-muted);
+  }
+
+  /*
+   * Tweed is a twill weave, so a fine diagonal is both more accurate and far quieter
+   * than houndstooth. Scoped to raised surfaces, at a wash the text does not notice.
+   */
+  .card,
+  .pub-cite {
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-ink) 4%, transparent) 0 1px,
+      transparent 1px 6px
+    );
+  }
+
+  .dark .card,
+  .dark .pub-cite {
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-ink) 6%, transparent) 0 1px,
+      transparent 1px 6px
+    );
+  }
+}
+
+@layer components {
+  /* Palette preview: each card carries data-palette, so it renders in its own scheme. */
+  .palette-grid {
+    @apply mt-10 grid gap-6 sm:grid-cols-2;
+  }
+
+  .palette-card {
+    @apply overflow-hidden border p-6;
+    border-color: var(--color-rule);
+    border-radius: var(--radius-md);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .palette-card-head {
+    @apply flex items-baseline justify-between gap-3;
+  }
+
+  .palette-name {
+    @apply font-serif text-xl;
+  }
+
+  .palette-current {
+    @apply text-xs;
+    font-family: var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gilt);
+  }
+
+  .palette-swatches {
+    @apply mt-4 flex gap-2;
+  }
+
+  .palette-swatch {
+    @apply h-9 flex-1 border;
+    border-color: var(--color-rule);
+    border-radius: var(--radius-sm);
+  }
+
+  .palette-sample {
+    @apply mt-5 border-t pt-4;
+    border-color: var(--color-rule);
+  }
+
+  .palette-sample-title {
+    @apply font-serif text-lg;
+  }
+
+  .palette-sample-meta {
+    @apply mt-1 text-sm;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--color-ink-muted);
+  }
+
+  .palette-sample-link {
+    @apply mt-2 inline-block text-sm underline;
+    color: var(--color-accent);
+  }
+
+  .palette-actions {
+    @apply mt-5 flex flex-wrap items-center gap-2;
+  }
+
+  /* The pair of cards showing one preset in both modes. */
+  .palette-pair {
+    @apply grid gap-0 overflow-hidden border sm:grid-cols-2;
+    border-color: var(--color-rule);
+    border-radius: var(--radius-md);
+  }
+
+  .palette-pair > * {
+    @apply border-0;
+    border-radius: 0;
+  }
+}

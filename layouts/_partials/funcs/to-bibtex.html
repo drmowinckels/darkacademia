@@ -1,0 +1,28 @@
+{{/*
+  Render a normalised publication map as a BibTeX entry. Entries that came from a .bib
+  file keep their original text; the rest are generated from their fields.
+
+  Takes: a publication map. Gives: a string.
+*/}}
+{{- $e := . -}}
+{{- if $e.bibtex -}}
+  {{- $e.bibtex -}}
+{{- else -}}
+  {{- $lines := slice -}}
+  {{- with $e.authors -}}
+    {{- $lines = $lines | append (printf "  author       = {%s}" (delimit . " and ")) -}}
+  {{- end -}}
+  {{- with $e.title -}}{{- $lines = $lines | append (printf "  title        = {%s}" .) -}}{{- end -}}
+  {{- if gt $e.year 0 -}}{{- $lines = $lines | append (printf "  year         = {%d}" $e.year) -}}{{- end -}}
+  {{- with $e.venue -}}
+    {{- $field := cond (eq $e.type "inproceedings") "booktitle" "journal" -}}
+    {{- $lines = $lines | append (printf "  %-12s = {%s}" $field .) -}}
+  {{- end -}}
+  {{- with $e.volume -}}{{- $lines = $lines | append (printf "  volume       = {%s}" .) -}}{{- end -}}
+  {{- with $e.number -}}{{- $lines = $lines | append (printf "  number       = {%s}" .) -}}{{- end -}}
+  {{- with $e.pages -}}{{- $lines = $lines | append (printf "  pages        = {%s}" (replace . "–" "--")) -}}{{- end -}}
+  {{- with $e.publisher -}}{{- $lines = $lines | append (printf "  publisher    = {%s}" .) -}}{{- end -}}
+  {{- with $e.doi -}}{{- $lines = $lines | append (printf "  doi          = {%s}" .) -}}{{- end -}}
+  {{- with $e.url -}}{{- $lines = $lines | append (printf "  url          = {%s}" .) -}}{{- end -}}
+  {{- printf "@%s{%s,\n%s\n}" $e.type $e.key (delimit $lines ",\n") -}}
+{{- end -}}
