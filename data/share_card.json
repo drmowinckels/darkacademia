@@ -1,0 +1,32 @@
+{
+  "oxblood": {
+    "ink": "#211b16",
+    "muted": "#5e5243",
+    "accent": "#7b2730",
+    "gilt": "#8a6a22"
+  },
+  "ivy": {
+    "ink": "#1a1f1a",
+    "muted": "#4d594b",
+    "accent": "#28543b",
+    "gilt": "#7a6a1e"
+  },
+  "walnut": {
+    "ink": "#231c13",
+    "muted": "#5f523c",
+    "accent": "#80501a",
+    "gilt": "#7d5e18"
+  },
+  "prussian": {
+    "ink": "#171a21",
+    "muted": "#4c5466",
+    "accent": "#23456e",
+    "gilt": "#7c6a2a"
+  },
+  "aubergine": {
+    "ink": "#1f1a1d",
+    "muted": "#5a4f54",
+    "accent": "#5f2a4e",
+    "gilt": "#806420"
+  }
+}

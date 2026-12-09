@@ -1,0 +1,24 @@
+{{/*
+  Greedy word wrap, because Hugo cannot measure rendered text. Returns the string with
+  newlines inserted, for images.Text.
+
+  Takes: dict "text" <string> "width" <int, characters per line> "max" <int, lines>
+*/}}
+{{- $width := .width | default 26 -}}
+{{- $max := .max | default 4 -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- range split (replaceRE `\s+` " " (trim .text " ")) " " -}}
+  {{- $candidate := cond (eq $line "") . (printf "%s %s" $line .) -}}
+  {{- if le (len $candidate) $width -}}
+    {{- $line = $candidate -}}
+  {{- else -}}
+    {{- if $line }}{{ $lines = $lines | append $line }}{{ end -}}
+    {{- $line = . -}}
+  {{- end -}}
+{{- end -}}
+{{- if $line }}{{ $lines = $lines | append $line }}{{ end -}}
+{{- if gt (len $lines) $max -}}
+  {{- $lines = (first (sub $max 1) $lines) | append (printf "%s…" (index $lines (sub $max 1))) -}}
+{{- end -}}
+{{- return delimit $lines "\n" -}}

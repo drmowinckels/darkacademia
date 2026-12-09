@@ -1,0 +1,7 @@
+# Used only by tools/test-publications.sh. Reads both the synthetic BibTeX fixture and
+# a recorded OpenAlex response from disk, so the normalising, deduplicating and
+# enriching paths are all exercised without touching the network.
+[params.publications]
+bibtex = "parser-fixture.bib"
+openalexFixture = "openalex-fixture.json"
+showCitations = true

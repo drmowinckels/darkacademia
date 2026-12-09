@@ -1,0 +1,31 @@
+{{/*
+  Draws a social share card for this page: the title set in the theme's own serif on
+  the palette's parchment. Hugo has no canvas, so a base image per palette is generated
+  by tools/build-share-base.mjs and the text is composed onto it here.
+
+  Returns the image's permalink, or "" when a card cannot be made.
+*/}}
+{{- $url := "" -}}
+{{- $palette := site.Params.palette | default "oxblood" -}}
+{{- $colours := index (index hugo.Data "share_card" | default dict) $palette -}}
+{{- $base := resources.Get (printf "images/share/%s.png" $palette) -}}
+{{- $font := resources.Get "fonts/share-card.ttf" -}}
+
+{{- if and $base $font $colours -}}
+  {{- $title := partial "funcs/wrap-text.html" (dict "text" .Title "width" 26 "max" 4) -}}
+  {{- $byline := or site.Params.author.name site.Title -}}
+  {{- with site.Params.author.affiliation }}{{ $byline = printf "%s · %s" $byline . }}{{ end -}}
+  {{- $byline = partial "funcs/wrap-text.html" (dict "text" $byline "width" 64 "max" 1) -}}
+
+  {{- $img := $base.Filter
+    (images.Text $title (dict
+      "color" $colours.ink "size" 68 "x" 92 "y" 120 "font" $font "linespacing" 22
+    ))
+    (images.Text $byline (dict
+      "color" $colours.muted "size" 30 "x" 92 "y" 500 "font" $font "linespacing" 8
+    ))
+  -}}
+  {{- $url = $img.Permalink -}}
+{{- end -}}
+
+{{- return $url -}}

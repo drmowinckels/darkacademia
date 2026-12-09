@@ -34,6 +34,10 @@
 {{ else }}
   {{ with site.Params.ogImage }}{{ $image = . | absURL }}{{ end }}
 {{ end }}
+{{/* Nothing supplied: draw one, so a shared link is not a blank card. */}}
+{{ if and (not $image) (site.Params.shareCards | default true) }}
+  {{ $image = partial "head/share-card.html" . }}
+{{ end }}
 
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $description }}" />

@@ -14,12 +14,13 @@
   {{- $bib = partial "funcs/parse-bibtex.html" (dict "content" .Content) -}}
 {{- end -}}
 
-{{- if $cfg.openalexORCID -}}
+{{- if or $cfg.openalexORCID $cfg.openalexFixture -}}
   {{- $alex = partial "funcs/openalex.html" (dict
     "orcid" $cfg.openalexORCID
     "mailto" ($cfg.openalexMailto | default "")
     "max" ($cfg.openalexMax | default 200)
     "abstracts" ($cfg.openalexAbstracts | default true)
+    "fixture" ($cfg.openalexFixture | default "")
   ) -}}
 {{- end -}}
 

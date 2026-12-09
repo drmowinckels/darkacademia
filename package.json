@@ -6,9 +6,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "clean": "rm -rf assets/css/vendor assets/js/vendor assets/scss/vendor static/webfonts",
+    "clean": "rm -rf assets/css/vendor assets/js/vendor assets/scss/vendor static/webfonts assets/images/share data/share_card.json",
     "setup": "mkdir -p assets/css/vendor assets/js/vendor assets/scss/vendor static/webfonts",
-    "build": "npm run clean && npm run setup && npm run sync:deps && npm run build:chroma && npm run build:css",
+    "build": "npm run clean && npm run setup && npm run sync:deps && npm run build:chroma && npm run build:share && npm run build:css",
     "build:css": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/vendor/tailwind.css --minify",
     "watch:css": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/vendor/tailwind.css --watch",
     "sync:deps": "npm run sync:fontawesome && npm run sync:alpine && npm run sync:fonts",
@@ -21,7 +21,8 @@
     "postinstall": "npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build:chroma": "node tools/build-chroma.mjs"
+    "build:chroma": "node tools/build-chroma.mjs",
+    "build:share": "node tools/build-share-base.mjs"
   },
   "devDependencies": {
     "prettier": "^3.9.6"

@@ -19,6 +19,8 @@
     "code" $p.code
     "keywords" $p.keywords
     "source" $p.source
+    "citations" ($p.citations | default 0)
+    "openAccess" ($p.openAccess | default false)
     "permalink" .RelPermalink
   ) -}}
 {{- end -}}

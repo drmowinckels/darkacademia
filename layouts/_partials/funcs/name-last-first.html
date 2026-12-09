@@ -1,0 +1,16 @@
+{{/*
+  "Marie Skłodowska-Curie" -> "Skłodowska-Curie, Marie", the form reference managers
+  and Google Scholar expect.
+
+  shortcut: splits on the last space, so a surname containing one ("van der Berg")
+  keeps only its final word as the family name. The .bib is parsed into display order
+  upstream; if this ever matters, carry the family name through from the parser instead.
+*/}}
+{{- $name := trim . " " -}}
+{{- $parts := split $name " " -}}
+{{- if gt (len $parts) 1 -}}
+  {{- $last := index $parts (sub (len $parts) 1) -}}
+  {{- $first := delimit (first (sub (len $parts) 1) $parts) " " -}}
+  {{- return printf "%s, %s" $last $first -}}
+{{- end -}}
+{{- return $name -}}

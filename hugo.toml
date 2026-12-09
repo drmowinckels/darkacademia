@@ -10,6 +10,15 @@ baseName = "publications"
 isPlainText = true
 rel = "alternate"
 
+[mediaTypes."application/x-research-info-systems"]
+suffixes = ["ris"]
+
+[outputFormats.ris]
+mediaType = "application/x-research-info-systems"
+baseName = "publications"
+isPlainText = true
+rel = "alternate"
+
 [outputs]
 home = ["html", "rss"]
 section = ["html", "rss"]
