@@ -468,6 +468,35 @@ locale = "nb-NO"
 weight = 2
 ```
 
+### Submenus
+
+Menu entries nest with Hugo's standard `parent` key, matched against the parent's
+`identifier`:
+
+```toml
+[[menus.main]]
+name = "Research"
+identifier = "research"
+weight = 20          # no url: a pure grouping label
+
+[[menus.main]]
+name = "Publications"
+identifier = "publications"
+parent = "research"
+url = "/publications/"
+weight = 21
+```
+
+On desktop a parent becomes a disclosure button — click or keyboard, not hover, so it
+works on touch and with a keyboard. `Escape` closes it, as does moving focus or clicking
+away, and `aria-expanded` / `aria-controls` are wired up. A parent is marked current
+when any of its children is, and the current child carries `aria-current="page"`.
+
+Give the parent a `url` as well and it appears as the first item inside its own
+submenu, so the parent page stays reachable. In the mobile panel — already a disclosure
+— submenus are simply indented sublists, with a URL-less parent set as a small-caps
+group label.
+
 A language menu appears in the header as soon as a second language exists. It links to
 the current page's translation where one exists and to the translated home page
 otherwise. `hreflang` alternates and an `x-default` are emitted for translated pages.

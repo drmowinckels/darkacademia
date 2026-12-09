@@ -1,0 +1,29 @@
+{{/*
+  Is this menu entry current, or does it contain the current page?
+
+  Takes: dict "entry" <menu entry> "page" <page>
+*/}}
+{{- $entry := .entry -}}
+{{- $page := .page -}}
+{{- $active := false -}}
+
+{{- with $page -}}
+  {{- $active = or (.IsMenuCurrent "main" $entry) (.HasMenuCurrent "main" $entry) -}}
+  {{- if not $active -}}
+    {{- $link := partial "funcs/menu-url.html" (dict "entry" $entry) -}}
+    {{- if and $link.url (ne $link.url "/") -}}
+      {{- $active = hasPrefix .RelPermalink $link.url -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* A parent is current when any of its children is. */}}
+{{- if and (not $active) $entry.HasChildren -}}
+  {{- range $entry.Children -}}
+    {{- if not $active -}}
+      {{- $active = partial "funcs/menu-active.html" (dict "entry" . "page" $page) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $active -}}

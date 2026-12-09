@@ -18,20 +18,61 @@
       </div>
 
       <nav class="nav-links" aria-label="{{ i18n "nav_primary" }}">
-        {{ range site.Menus.main }}
-          {{ $link := partial "funcs/menu-url.html" (dict "url" .URL) }}
-          {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
-          {{ if and (not $active) $.Page }}
-            {{ $active = hasPrefix $.RelPermalink $link.url }}
+        {{ range $i, $entry := site.Menus.main }}
+          {{ $active := partial "funcs/menu-active.html" (dict "entry" $entry "page" $) }}
+          {{ $link := partial "funcs/menu-url.html" (dict "entry" $entry) }}
+          {{ $label := or $entry.Name (i18n $entry.Identifier) }}
+
+          {{ if $entry.HasChildren }}
+            {{ $id := printf "submenu-%d" $i }}
+            <div
+              class="nav-item"
+              x-data="{ sub: false }"
+              @keydown.escape="sub = false"
+              @focusout="if (!$el.contains($event.relatedTarget)) sub = false"
+              @click.outside="sub = false"
+            >
+              <button
+                type="button"
+                class="nav-link nav-parent{{ if $active }} is-active{{ end }}"
+                :aria-expanded="sub ? 'true' : 'false'"
+                aria-controls="{{ $id }}"
+                @click="sub = !sub"
+              >
+                {{ $label }}
+                <i class="fa-solid fa-chevron-down nav-chevron" :class="sub && 'is-open'" aria-hidden="true"></i>
+              </button>
+
+              <ul class="submenu" id="{{ $id }}" x-show="sub" x-cloak x-transition>
+                {{/* A parent that is also a page keeps a way in to that page. */}}
+                {{ with $link.url }}
+                  <li><a href="{{ . }}">{{ $label }}</a></li>
+                {{ end }}
+                {{ range $entry.Children }}
+                  {{ $childLink := partial "funcs/menu-url.html" (dict "entry" .) }}
+                  {{ $childActive := partial "funcs/menu-active.html" (dict "entry" . "page" $) }}
+                  <li>
+                    <a
+                      href="{{ $childLink.url }}"
+                      {{ with $childLink.lang }}hreflang="{{ . }}"{{ end }}
+                      {{ if $childActive }}aria-current="page"{{ end }}
+                    >
+                      {{ or .Name (i18n .Identifier) }}
+                    </a>
+                  </li>
+                {{ end }}
+              </ul>
+            </div>
+          {{ else }}
+            <a
+              class="nav-link{{ if $active }} is-active{{ end }}"
+              href="{{ $link.url }}"
+              {{ with $link.lang }}hreflang="{{ . }}"{{ end }}
+              {{ if $active }}aria-current="page"{{ end }}
+            >
+              {{ $label }}
+            </a>
           {{ end }}
-          <a
-            class="nav-link{{ if $active }} is-active{{ end }}"
-            href="{{ $link.url }}"
-            {{ with $link.lang }}hreflang="{{ . }}"{{ end }}
-            {{ if $active }}aria-current="page"{{ end }}
-          >
-            {{ or .Name (i18n .Identifier) }}
-          </a>
         {{ end }}
       </nav>
 
@@ -53,15 +94,35 @@
     </div>
   </div>
 
+  {{/* The panel is already a disclosure, so submenus are simply nested lists. */}}
   <div id="mobile-nav" class="mobile-nav" x-show="open" x-cloak x-transition>
     <div class="wrap">
       <nav aria-label="{{ i18n "nav_primary" }}">
-        {{ range site.Menus.main }}
-          {{ $link := partial "funcs/menu-url.html" (dict "url" .URL) }}
-          <a href="{{ $link.url }}" {{ with $link.lang }}hreflang="{{ . }}"{{ end }}>
-            {{ or .Name (i18n .Identifier) }}
-          </a>
-        {{ end }}
+        <ul>
+          {{ range site.Menus.main }}
+            {{ $link := partial "funcs/menu-url.html" (dict "entry" .) }}
+            {{ $label := or .Name (i18n .Identifier) }}
+            <li>
+              {{ with $link.url }}
+                <a href="{{ . }}" {{ with $link.lang }}hreflang="{{ . }}"{{ end }}>{{ $label }}</a>
+              {{ else }}
+                <span class="mobile-nav-group">{{ $label }}</span>
+              {{ end }}
+              {{ with .Children }}
+                <ul class="mobile-subnav">
+                  {{ range . }}
+                    {{ $childLink := partial "funcs/menu-url.html" (dict "entry" .) }}
+                    <li>
+                      <a href="{{ $childLink.url }}" {{ with $childLink.lang }}hreflang="{{ . }}"{{ end }}>
+                        {{ or .Name (i18n .Identifier) }}
+                      </a>
+                    </li>
+                  {{ end }}
+                </ul>
+              {{ end }}
+            </li>
+          {{ end }}
+        </ul>
       </nav>
     </div>
   </div>

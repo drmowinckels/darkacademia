@@ -92,29 +92,39 @@ identifier = "about"
 url = "/about/"
 weight = 10
 
+# A parent with no URL is a pure grouping label; give it one and it also
+# appears as the first item inside its own submenu.
+[[menus.main]]
+name = "Research"
+identifier = "research"
+weight = 20
+
 [[menus.main]]
 name = "Publications"
 identifier = "publications"
+parent = "research"
 url = "/publications/"
-weight = 20
+weight = 21
+
+[[menus.main]]
+name = "Projects"
+identifier = "projects"
+parent = "research"
+url = "/projects/"
+weight = 22
 
 [[menus.main]]
 name = "Talks"
 identifier = "talks"
+parent = "research"
 url = "/talks/"
-weight = 30
+weight = 23
 
 [[menus.main]]
 name = "Teaching"
 identifier = "teaching"
 url = "/teaching/"
 weight = 40
-
-[[menus.main]]
-name = "Projects"
-identifier = "projects"
-url = "/projects/"
-weight = 50
 
 [[menus.main]]
 name = "Notebook"
@@ -136,28 +146,36 @@ url = "/about/"
 weight = 10
 
 [[languages.fr.menus.main]]
+name = "Recherche"
+identifier = "research"
+weight = 20
+
+[[languages.fr.menus.main]]
 name = "Publications"
 identifier = "publications"
+parent = "research"
 url = "/publications/"
-weight = 20
+weight = 21
+
+[[languages.fr.menus.main]]
+name = "Projets"
+identifier = "projects"
+parent = "research"
+url = "/projects/"
+weight = 22
 
 [[languages.fr.menus.main]]
 name = "Conférences"
 identifier = "talks"
+parent = "research"
 url = "/talks/"
-weight = 30
+weight = 23
 
 [[languages.fr.menus.main]]
 name = "Enseignement"
 identifier = "teaching"
 url = "/teaching/"
 weight = 40
-
-[[languages.fr.menus.main]]
-name = "Projets"
-identifier = "projects"
-url = "/projects/"
-weight = 50
 
 [[languages.fr.menus.main]]
 name = "Carnet"
