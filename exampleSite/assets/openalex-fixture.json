@@ -1,0 +1,771 @@
+{
+ "_note": "Recorded from api.openalex.org, trimmed to the fields the theme reads. Two values are edited on purpose: results[0].doi is set to a DOI that also appears in parser-fixture.bib so the dedupe and enrichment path is covered, and results[2].primary_location.source is nulled to cover a work with no venue.",
+ "meta": {
+  "count": 4
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W7240095653",
+   "doi": "https://doi.org/10.1016/j.example.2024.120531",
+   "title": "The NOT_CRAN Line I Don't Remember Writing",
+   "display_name": "The NOT_CRAN Line I Don't Remember Writing",
+   "publication_year": 2026,
+   "publication_date": "2026-11-26",
+   "type": "article",
+   "cited_by_count": 42,
+   "open_access": {
+    "is_oa": true
+   },
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Athanasia M. Mowinckel"
+     }
+    }
+   ],
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.24562629",
+    "pdf_url": "https://zenodo.org/records/24562630/files/drmowinckels_2026-11-26_not-cran.pdf",
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "best_oa_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.24562629",
+    "pdf_url": "https://zenodo.org/records/24562630/files/drmowinckels_2026-11-26_not-cran.pdf",
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "abstract_inverted_index": {
+    "Dr.": [
+     0
+    ],
+    "Mowinckel's": [
+     1
+    ],
+    "blog:": [
+     2
+    ],
+    "I": [
+     3
+    ],
+    "have": [
+     4
+    ],
+    "been": [
+     5
+    ],
+    "getting": [
+     6
+    ],
+    "a": [
+     7
+    ],
+    "whole": [
+     8
+    ],
+    "bunch": [
+     9
+    ],
+    "of": [
+     10,
+     18
+    ],
+    "ggseg": [
+     11
+    ],
+    "packages": [
+     12
+    ],
+    "ready": [
+     13
+    ],
+    "for": [
+     14
+    ],
+    "CRAN": [
+     15,
+     33,
+     37
+    ],
+    "lately.": [
+     16
+    ],
+    "Part": [
+     17
+    ],
+    "that": [
+     19
+    ],
+    "is": [
+     20
+    ],
+    "running": [
+     21
+    ],
+    "`R": [
+     22
+    ],
+    "CMD": [
+     23
+    ],
+    "check": [
+     24
+    ],
+    "--as-cran`": [
+     25
+    ],
+    "over": [
+     26
+    ],
+    "and": [
+     27
+    ],
+    "over,": [
+     28
+    ],
+    "so": [
+     29
+    ],
+    "you": [
+     30
+    ],
+    "know": [
+     31
+    ],
+    "what": [
+     32
+    ],
+    "will": [
+     34
+    ],
+    "see": [
+     35
+    ],
+    "before": [
+     36
+    ],
+    "sees": [
+     38
+    ],
+    "it.": [
+     39
+    ]
+   }
+  },
+  {
+   "id": "https://openalex.org/W7223683606",
+   "doi": "https://doi.org/10.5281/zenodo.23669791",
+   "title": "Tachisto",
+   "display_name": "Tachisto",
+   "publication_year": 2026,
+   "publication_date": "2026-10-26",
+   "type": "software",
+   "cited_by_count": 0,
+   "open_access": {
+    "is_oa": true
+   },
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Athanasia M. Mowinckel"
+     }
+    }
+   ],
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.23669791",
+    "pdf_url": null,
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "best_oa_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.23669791",
+    "pdf_url": null,
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "abstract_inverted_index": {
+    "A": [
+     0
+    ],
+    "no-code": [
+     1
+    ],
+    "builder": [
+     2
+    ],
+    "for": [
+     3
+    ],
+    "jsPsych": [
+     4,
+     12
+    ],
+    "experiments:": [
+     5
+    ],
+    "author": [
+     6
+    ],
+    "in": [
+     7
+    ],
+    "the": [
+     8
+    ],
+    "browser,": [
+     9
+    ],
+    "export": [
+     10
+    ],
+    "readable": [
+     11
+    ],
+    "you": [
+     13
+    ],
+    "can": [
+     14
+    ],
+    "host": [
+     15
+    ],
+    "anywhere.": [
+     16
+    ]
+   }
+  },
+  {
+   "id": "https://openalex.org/W7223084100",
+   "doi": "https://doi.org/10.5281/zenodo.23541522",
+   "title": "capro-uio/jspsych-humancheck: v0.1.0",
+   "display_name": "capro-uio/jspsych-humancheck: v0.1.0",
+   "publication_year": 2026,
+   "publication_date": "2026-10-21",
+   "type": "software",
+   "cited_by_count": 0,
+   "open_access": {
+    "is_oa": true
+   },
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Athanasia M. Mowinckel"
+     }
+    }
+   ],
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.23541522",
+    "pdf_url": null,
+    "source": null
+   },
+   "best_oa_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.23541522",
+    "pdf_url": null,
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "abstract_inverted_index": {
+    "First": [
+     0
+    ],
+    "release": [
+     1
+    ],
+    "of": [
+     2,
+     63,
+     130,
+     176
+    ],
+    "extension-humancheck,": [
+     3
+    ],
+    "a": [
+     4,
+     10,
+     13,
+     21,
+     74,
+     76,
+     79,
+     91,
+     93,
+     102,
+     125,
+     128,
+     159,
+     165,
+     213,
+     225,
+     231
+    ],
+    "jsPsych": [
+     5,
+     256
+    ],
+    "extension": [
+     6
+    ],
+    "that": [
+     7,
+     241
+    ],
+    "collects": [
+     8
+    ],
+    "evidence": [
+     9
+    ],
+    "participant": [
+     11,
+     160
+    ],
+    "is": [
+     12,
+     139,
+     161
+    ],
+    "bot": [
+     14
+    ],
+    "or": [
+     15,
+     258
+    ],
+    "an": [
+     16,
+     97
+    ],
+    "AI": [
+     17,
+     98
+    ],
+    "agent": [
+     18,
+     99,
+     227
+    ],
+    "rather": [
+     19
+    ],
+    "than": [
+     20
+    ],
+    "person,": [
+     22
+    ],
+    "and": [
+     23,
+     51,
+     54,
+     65,
+     108,
+     116,
+     127,
+     170,
+     203,
+     223,
+     245,
+     251
+    ],
+    "scores": [
+     24
+    ],
+    "each": [
+     25
+    ],
+    "session": [
+     26,
+     123
+    ],
+    "without": [
+     27
+    ],
+    "blocking": [
+     28
+    ],
+    "anyone.": [
+     29
+    ],
+    "What": [
+     30
+    ],
+    "it": [
+     31,
+     34
+    ],
+    "does": [
+     32
+    ],
+    "Attach": [
+     33
+    ],
+    "to": [
+     35,
+     89,
+     100,
+     145
+    ],
+    "any": [
+     36
+    ],
+    "trial.": [
+     37
+    ],
+    "It": [
+     38
+    ],
+    "passively": [
+     39
+    ],
+    "records": [
+     40
+    ],
+    "interaction": [
+     41
+    ],
+    "traces": [
+     42
+    ],
+    "(pointer": [
+     43
+    ],
+    "movement,": [
+     44
+    ],
+    "click": [
+     45
+    ],
+    "geometry,": [
+     46
+    ],
+    "key": [
+     47
+    ],
+    "timing,": [
+     48
+    ],
+    "pastes,": [
+     49
+    ],
+    "focus": [
+     50
+    ],
+    "visibility": [
+     52
+    ],
+    "changes,": [
+     53
+    ],
+    "synthetic": [
+     55
+    ],
+    "events),": [
+     56
+    ],
+    "probes": [
+     57
+    ],
+    "the": [
+     58,
+     71,
+     86,
+     110,
+     133,
+     243,
+     247
+    ],
+    "browser": [
+     59,
+     167
+    ],
+    "once": [
+     60
+    ],
+    "for": [
+     61
+    ],
+    "signs": [
+     62
+    ],
+    "automation,": [
+     64
+    ],
+    "plants": [
+     66
+    ],
+    "two": [
+     67
+    ]
+   }
+  },
+  {
+   "id": "https://openalex.org/W7213579737",
+   "doi": "https://doi.org/10.5281/zenodo.22828846",
+   "title": "Why ggseg Atlases Became Function Calls",
+   "display_name": "Why ggseg Atlases Became Function Calls",
+   "publication_year": 2026,
+   "publication_date": "2026-09-17",
+   "type": "article",
+   "cited_by_count": 0,
+   "open_access": {
+    "is_oa": true
+   },
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Athanasia M. Mowinckel"
+     }
+    }
+   ],
+   "primary_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.22828846",
+    "pdf_url": "https://zenodo.org/records/22828847/files/drmowinckels_2026-09-17_atlases-as-functions.pdf",
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "best_oa_location": {
+    "landing_page_url": "https://doi.org/10.5281/zenodo.22828846",
+    "pdf_url": "https://zenodo.org/records/22828847/files/drmowinckels_2026-09-17_atlases-as-functions.pdf",
+    "source": {
+     "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+     "host_organization_name": "European Organization for Nuclear Research"
+    }
+   },
+   "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null
+   },
+   "abstract_inverted_index": {
+    "Dr.": [
+     0
+    ],
+    "Mowinckel's": [
+     1
+    ],
+    "blog:": [
+     2
+    ],
+    "A": [
+     3
+    ],
+    "little": [
+     4
+    ],
+    "while": [
+     5
+    ],
+    "ago,": [
+     6
+    ],
+    "I": [
+     7,
+     16,
+     39,
+     71
+    ],
+    "started": [
+     8
+    ],
+    "doing": [
+     9
+    ],
+    "quite": [
+     10
+    ],
+    "some": [
+     11,
+     43
+    ],
+    "substantial": [
+     12
+    ],
+    "work": [
+     13
+    ],
+    "on": [
+     14,
+     46
+    ],
+    "ggseg-packages.": [
+     15
+    ],
+    "wanted": [
+     17
+    ],
+    "to": [
+     18,
+     41,
+     68
+    ],
+    "make": [
+     19,
+     42
+    ],
+    "things": [
+     20,
+     48
+    ],
+    "more": [
+     21,
+     31
+    ],
+    "coherent,": [
+     22
+    ],
+    "clear,": [
+     23
+    ],
+    "a": [
+     24
+    ],
+    "proper": [
+     25
+    ],
+    "ecosystem": [
+     26
+    ],
+    "of": [
+     27
+    ],
+    "packages": [
+     28
+    ],
+    "that": [
+     29,
+     37
+    ],
+    "could": [
+     30
+    ],
+    "easily": [
+     32
+    ],
+    "be": [
+     33
+    ],
+    "expanded": [
+     34
+    ],
+    "upon.": [
+     35
+    ],
+    "In": [
+     36
+    ],
+    "work,": [
+     38
+    ],
+    "needed": [
+     40
+    ],
+    "hard": [
+     44,
+     67
+    ],
+    "decisions": [
+     45
+    ],
+    "how": [
+     47,
+     57
+    ],
+    "should": [
+     49
+    ],
+    "_work_": [
+     50
+    ],
+    "for": [
+     51,
+     61
+    ],
+    "the": [
+     52,
+     62
+    ],
+    "user,": [
+     53
+    ],
+    "which": [
+     54
+    ],
+    "collided": [
+     55
+    ],
+    "with": [
+     56
+    ],
+    "they": [
+     58
+    ],
+    "currently": [
+     59
+    ],
+    "worked": [
+     60
+    ],
+    "user.": [
+     63
+    ],
+    "Ick,": [
+     64
+    ],
+    "it": [
+     65
+    ],
+    "was": [
+     66
+    ],
+    "do": [
+     69
+    ],
+    "something": [
+     70
+    ],
+    "knew": [
+     72
+    ],
+    "would": [
+     73
+    ],
+    "break": [
+     74
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{{- /* Every publication as one RIS file, for Zotero, EndNote and Mendeley. */ -}}
+{{- $types := dict
+  "article" "JOUR" "inproceedings" "CPAPER" "incollection" "CHAP" "inbook" "CHAP"
+  "book" "BOOK" "phdthesis" "THES" "mastersthesis" "THES" "techreport" "RPRT"
+  "unpublished" "UNPB" "misc" "GEN"
+-}}
+{{- range .Pages.ByDate.Reverse -}}
+{{- $p := .Params -}}
+TY  - {{ index $types ($p.pubType | default "misc") | default "GEN" }}
+{{ range $p.authors -}}
+AU  - {{ partial "funcs/name-last-first.html" . }}
+{{ end -}}
+TI  - {{ .Title }}
+{{ if gt ($p.year | default 0) 0 -}}
+PY  - {{ $p.year }}
+{{ end -}}
+{{/* venue falls back to the publisher for books, and that belongs in PB, not T2. */ -}}
+{{ if and $p.venue (ne $p.venue $p.publisher) -}}
+{{ if eq $p.pubType "article" }}JO{{ else if in (slice "phdthesis" "mastersthesis" "techreport") $p.pubType }}PB{{ else }}T2{{ end }}  - {{ $p.venue }}
+{{ end -}}
+{{ with $p.volume -}}
+VL  - {{ . }}
+{{ end -}}
+{{ with $p.number -}}
+IS  - {{ . }}
+{{ end -}}
+{{ with $p.pages -}}
+{{ $range := split (replace . "–" "-") "-" -}}
+SP  - {{ index $range 0 }}
+{{ if and (gt (len $range) 1) (index $range 1) -}}
+EP  - {{ index $range 1 }}
+{{ end -}}
+{{ end -}}
+{{ with $p.publisher -}}
+PB  - {{ . }}
+{{ end -}}
+{{ with $p.doi -}}
+DO  - {{ . }}
+{{ end -}}
+{{ with $p.url -}}
+UR  - {{ . }}
+{{ end -}}
+{{ with $p.abstract -}}
+AB  - {{ . | plainify | chomp }}
+{{ end -}}
+{{ range $p.keywords -}}
+KW  - {{ . }}
+{{ end -}}
+ER  - 
+
+{{ end -}}

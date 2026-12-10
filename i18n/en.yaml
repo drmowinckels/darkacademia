@@ -5,9 +5,7 @@ toggle_theme: Toggle dark mode
 switch_language: Switch language
 back_to_top: Back to top
 last_updated: Last updated
-built_with: Built with Hugo
 
-read_more: Read more
 all_of: All
 none_found: Nothing here yet.
 page_not_found: Page not found
@@ -28,7 +26,6 @@ selected_publications: Selected publications
 recent_posts: Recent writing
 all_publications: All publications
 view_all: View all
-published_in: Published in
 abstract: Abstract
 cite_this: Cite this
 copy_bibtex: Copy BibTeX
@@ -39,7 +36,6 @@ download_bibtex: Download all as BibTeX
 filter_by_year: Year
 filter_by_type: Type
 preprint: Preprint
-in_press: In press
 authors: Authors
 doi: DOI
 pdf: PDF
@@ -55,8 +51,6 @@ award: Award
 upcoming_talks: Upcoming
 past_talks: Past
 talk_at: at
-course_level: Level
-course_role: Role
 institution: Institution
 
 repository: Repository
@@ -65,11 +59,8 @@ website: Website
 
 print_cv: Print or save as PDF
 download_cv: Download CV
-present: present
 
 reading_time: "{{ . }} min read"
-posted_on: Posted
-updated_on: Updated
 tags: Tags
 categories: Categories
 series: Series
@@ -95,17 +86,16 @@ publishing_since: Publishing since
 colophon_set_in: Set in
 colophon_and: and
 colophon_built_with: Built with
-colophon_theme: theme
 colophon_source: Source
 colophon_revised: Last revised
 ex_libris: Ex libris
 n_entries: "%s entries"
-light: Light
-dark: Dark
 palette_in_use: In use
 palette_apply: Browse the site in this palette
 palette_reset: Back to the site default
-palette_site_default: Site default
 palette_sample_title: Recherches sur les substances radioactives
 palette_sample_meta: "Université de Paris · 1903"
-palette_sample_link: A link, and the accent it carries
+palette_sample_link: Read the paper
+download_ris: Download all as RIS
+light: Light
+dark: Dark

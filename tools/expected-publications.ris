@@ -1,0 +1,63 @@
+TY  - GEN
+AU  - Nowak, Jań
+AU  - Doe, John
+TI  - A preprint with a biblatex date and no year field in sight
+PY  - 2026
+DO  - 10.1101/2026.07.01.123456
+ER  - 
+
+TY  - JOUR
+AU  - Nowak, Jań
+AU  - Østergaard, Øivind
+AU  - Vidal-Piñeiro, A.
+TI  - Brace-protected MRI capitals and emphasis in one title
+PY  - 2025
+JO  - Nature Results
+VL  - 28
+IS  - 3
+SP  - 412
+EP  - 425
+DO  - 10.1038/s41593-025-01234-5
+AB  - Three levels of brace nesting, two LaTeX accents and a slashed O.
+KW  - braces
+KW  - accents
+KW  - nesting
+ER  - 
+
+TY  - JOUR
+AU  - Lastname, Ada B.
+AU  - Nowak, Jań
+TI  - Quoted values, a bare year, and a DOI written as a URL
+PY  - 2024
+JO  - Journal of Results
+VL  - 290
+SP  - 120531
+DO  - 10.1016/j.example.2024.120531
+UR  - https://example.org/quoted
+ER  - 
+
+TY  - CPAPER
+AU  - Nowak, Jań
+TI  - A conference paper with an award and slides
+PY  - 2023
+T2  - Proceedings of the Example Conference
+ER  - 
+
+TY  - CHAP
+AU  - Müller, José
+AU  - Lastname, Ada B.
+TI  - A chapter, with an umlaut and an acute accent in the author list
+PY  - 2022
+T2  - Handbook of Examples
+SP  - 201
+EP  - 230
+PB  - Springer
+ER  - 
+
+TY  - THES
+AU  - Nowak, Jań
+TI  - A thesis, whose school becomes the venue
+PY  - 2021
+PB  - University of Oslo
+ER  - 
+

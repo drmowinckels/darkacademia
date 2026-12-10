@@ -10,14 +10,19 @@ baseName = "publications"
 isPlainText = true
 rel = "alternate"
 
-[outputs]
-home = ["html", "rss"]
-section = ["html", "rss"]
-taxonomy = ["html"]
-term = ["html"]
+[mediaTypes."application/x-research-info-systems"]
+suffixes = ["ris"]
+
+[outputFormats.ris]
+mediaType = "application/x-research-info-systems"
+baseName = "publications"
+isPlainText = true
+rel = "alternate"
 
 [params]
 palette = "oxblood"
+dateFormat = ":date_long"
+showLastUpdated = true
 
 # Accent per preset, used for the generated favicon (CSS custom properties cannot
 # reach into an SVG data URI).
@@ -27,11 +32,8 @@ ivy = "#28543b"
 walnut = "#80501a"
 prussian = "#23456e"
 aubergine = "#5f2a4e"
-dateFormat = ":date_long"
-showLastUpdated = true
 
 [params.publications]
-section = "publications"
 bibtex = "publications.bib"
 openalexORCID = ""
 openalexMailto = ""
@@ -40,6 +42,3 @@ openalexAbstracts = true
 groupByYear = true
 showCitations = false
 
-[taxonomies]
-tag = "tags"
-category = "categories"

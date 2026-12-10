@@ -5,9 +5,7 @@ toggle_theme: Bytt mellom lys og mørk
 switch_language: Bytt språk
 back_to_top: Til toppen
 last_updated: Sist oppdatert
-built_with: Laget med Hugo
 
-read_more: Les mer
 all_of: Alle
 none_found: Ingenting her ennå.
 page_not_found: Siden finnes ikke
@@ -30,7 +28,6 @@ selected_publications: Utvalgte publikasjoner
 recent_posts: Siste innlegg
 all_publications: Alle publikasjoner
 view_all: Se alle
-published_in: Publisert i
 abstract: Sammendrag
 cite_this: Siter
 copy_bibtex: Kopier BibTeX
@@ -41,7 +38,6 @@ download_bibtex: Last ned alt som BibTeX
 filter_by_year: År
 filter_by_type: Type
 preprint: Preprint
-in_press: I trykk
 authors: Forfattere
 doi: DOI
 pdf: PDF
@@ -57,8 +53,6 @@ award: Pris
 upcoming_talks: Kommende
 past_talks: Tidligere
 talk_at: på
-course_level: Nivå
-course_role: Rolle
 institution: Institusjon
 
 repository: Kodelager
@@ -67,11 +61,8 @@ website: Nettside
 
 print_cv: Skriv ut eller lagre som PDF
 download_cv: Last ned CV
-present: i dag
 
 reading_time: "{{ . }} min lesing"
-posted_on: Publisert
-updated_on: Oppdatert
 tags: Emneknagger
 categories: Kategorier
 series: Serie
@@ -95,17 +86,16 @@ publishing_since: Publiserer siden
 colophon_set_in: Satt i
 colophon_and: og
 colophon_built_with: Laget med
-colophon_theme: tema
 colophon_source: Kildekode
 colophon_revised: Sist revidert
 ex_libris: Ex libris
 n_entries: "%s oppføringer"
-light: Lys
-dark: Mørk
 palette_in_use: I bruk
 palette_apply: Se nettstedet i denne paletten
 palette_reset: Tilbake til nettstedets palett
-palette_site_default: Nettstedets palett
 palette_sample_title: Recherches sur les substances radioactives
 palette_sample_meta: "Université de Paris · 1903"
-palette_sample_link: En lenke, og fargen den bærer
+palette_sample_link: Les artikkelen
+download_ris: Last ned alt som RIS
+light: Lys
+dark: Mørk

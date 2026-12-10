@@ -1,0 +1,24 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./exampleSite/public",
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/publications/index.html",
+        "http://localhost/publications/curie1898radium/index.html",
+        "http://localhost/cv/index.html",
+        "http://localhost/blog/four-years-of-crystallisation/index.html",
+        "http://localhost/palettes/index.html"
+      ],
+      "numberOfRuns": 1
+    },
+    "assert": {
+      "assertions": {
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:best-practices": ["error", { "minScore": 1 }],
+        "categories:seo": ["error", { "minScore": 1 }],
+        "categories:performance": "off"
+      }
+    }
+  }
+}

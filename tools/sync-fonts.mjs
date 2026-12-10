@@ -20,5 +20,8 @@ for (const [name, { pkg, match }] of Object.entries(families)) {
   const files = (await readdir(src)).filter(match);
   if (!files.length) throw new Error(`no latin woff2 found for ${pkg}`);
   for (const f of files) await cp(`${src}/${f}`, `${dest}/${f}`);
-  console.log(`${name}: ${files.join(", ")}`);
+
+  // The OFL requires its text to travel with the font files it covers.
+  await cp(`node_modules/${pkg}/LICENSE`, `${dest}/LICENSE.txt`);
+  console.log(`${name}: ${files.join(", ")} (+ LICENSE.txt)`);
 }

@@ -13,12 +13,20 @@
         <h1 class="page-title">{{ .Title }}</h1>
         {{ with .Params.lead | default .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
       </div>
-      {{ with .OutputFormats.Get "bibtex" }}
-        <a class="btn btn-sm" href="{{ .RelPermalink }}" download>
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          {{ i18n "download_bibtex" }}
-        </a>
-      {{ end }}
+      <div class="flex flex-wrap gap-2">
+        {{ with .OutputFormats.Get "bibtex" }}
+          <a class="btn btn-sm" href="{{ .RelPermalink }}" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            {{ i18n "download_bibtex" }}
+          </a>
+        {{ end }}
+        {{ with .OutputFormats.Get "ris" }}
+          <a class="btn btn-sm" href="{{ .RelPermalink }}" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            {{ i18n "download_ris" }}
+          </a>
+        {{ end }}
+      </div>
     </header>
 
     {{ with .Content }}<div class="prose mt-8">{{ . }}</div>{{ end }}
@@ -64,8 +72,8 @@
                 <button
                   type="button"
                   class="filter-chip"
-                  @click="type = '{{ . }}'"
-                  :aria-pressed="type === '{{ . }}'"
+                  @click="type = {{ . | jsonify }}"
+                  :aria-pressed="type === {{ . | jsonify }}"
                 >
                   {{ or (i18n (printf "publication_types.%s" .)) . }}
                 </button>
@@ -77,7 +85,7 @@
         <div>
           {{ if site.Params.publications.groupByYear | default true }}
             {{ range $pages.GroupByParam "year" "desc" }}
-              <section x-show="year === 'all' || year === '{{ .Key }}'">
+              <section x-show="year === 'all' || year === {{ printf "%v" .Key | jsonify }}">
                 <h2 class="pub-year">{{ .Key }}</h2>
                 {{ range .Pages }}{{ partial "pub-entry.html" . }}{{ end }}
               </section>

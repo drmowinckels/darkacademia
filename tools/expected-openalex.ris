@@ -1,0 +1,95 @@
+TY  - GEN
+AU  - Mowinckel, Athanasia M.
+TI  - Tachisto
+PY  - 2026
+T2  - Zenodo (CERN European Organization for Nuclear Research)
+PB  - European Organization for Nuclear Research
+DO  - 10.5281/zenodo.23669791
+UR  - https://doi.org/10.5281/zenodo.23669791
+AB  - A no-code builder for jsPsych experiments: author in the browser, export readable jsPsych you can host anywhere.
+ER  - 
+
+TY  - GEN
+AU  - Mowinckel, Athanasia M.
+TI  - capro-uio/jspsych-humancheck: v0.1.0
+PY  - 2026
+DO  - 10.5281/zenodo.23541522
+UR  - https://doi.org/10.5281/zenodo.23541522
+AB  - First release of extension-humancheck, a jsPsych extension that collects evidence a participant is a bot or an AI agent rather than a person, and scores each session without blocking anyone. What it does Attach it to any trial. It passively records interaction traces (pointer movement, click geometry, key timing, pastes, focus and visibility changes, and synthetic events), probes the browser once for signs of automation, and plants two the a a a the to a a an AI agent to a and the and session a and a of the is to a participant is a browser and of and a and a agent a that the and the and jsPsych or
+ER  - 
+
+TY  - JOUR
+AU  - Mowinckel, Athanasia M.
+TI  - Why ggseg Atlases Became Function Calls
+PY  - 2026
+JO  - Zenodo (CERN European Organization for Nuclear Research)
+PB  - European Organization for Nuclear Research
+DO  - 10.5281/zenodo.22828846
+UR  - https://doi.org/10.5281/zenodo.22828846
+AB  - Dr. Mowinckel's blog: A little while ago, I started doing quite some substantial work on ggseg-packages. I wanted to make things more coherent, clear, a proper ecosystem of packages that could more easily be expanded upon. In that work, I needed to make some hard decisions on how things should _work_ for the user, which collided with how they currently worked for the user. Ick, it was hard to do something I knew would break
+ER  - 
+
+TY  - GEN
+AU  - Nowak, Jań
+AU  - Doe, John
+TI  - A preprint with a biblatex date and no year field in sight
+PY  - 2026
+DO  - 10.1101/2026.07.01.123456
+ER  - 
+
+TY  - JOUR
+AU  - Nowak, Jań
+AU  - Østergaard, Øivind
+AU  - Vidal-Piñeiro, A.
+TI  - Brace-protected MRI capitals and emphasis in one title
+PY  - 2025
+JO  - Nature Results
+VL  - 28
+IS  - 3
+SP  - 412
+EP  - 425
+DO  - 10.1038/s41593-025-01234-5
+AB  - Three levels of brace nesting, two LaTeX accents and a slashed O.
+KW  - braces
+KW  - accents
+KW  - nesting
+ER  - 
+
+TY  - JOUR
+AU  - Lastname, Ada B.
+AU  - Nowak, Jań
+TI  - Quoted values, a bare year, and a DOI written as a URL
+PY  - 2024
+JO  - Journal of Results
+VL  - 290
+SP  - 120531
+DO  - 10.1016/j.example.2024.120531
+UR  - https://example.org/quoted
+AB  - Dr. Mowinckel's blog: I have been getting a whole bunch of ggseg packages ready for CRAN lately. Part of that is running `R CMD check --as-cran` over and over, so you know what CRAN will see before CRAN sees it.
+ER  - 
+
+TY  - CPAPER
+AU  - Nowak, Jań
+TI  - A conference paper with an award and slides
+PY  - 2023
+T2  - Proceedings of the Example Conference
+ER  - 
+
+TY  - CHAP
+AU  - Müller, José
+AU  - Lastname, Ada B.
+TI  - A chapter, with an umlaut and an acute accent in the author list
+PY  - 2022
+T2  - Handbook of Examples
+SP  - 201
+EP  - 230
+PB  - Springer
+ER  - 
+
+TY  - THES
+AU  - Nowak, Jań
+TI  - A thesis, whose school becomes the venue
+PY  - 2021
+PB  - University of Oslo
+ER  - 
+

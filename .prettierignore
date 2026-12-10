@@ -4,7 +4,15 @@ assets/js/vendor/
 assets/scss/vendor/
 static/webfonts/
 exampleSite/public/
+.test-build/
 exampleSite/resources/
 tools/expected-publications.json
+tools/expected-openalex.json
+tools/expected-publications.ris
+tools/expected-openalex.ris
+exampleSite/assets/openalex-fixture.json
+data/share_card.json
+assets/images/share/
+assets/fonts/
 # Go templates are not Prettier's language
 layouts/

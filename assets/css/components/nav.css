@@ -103,8 +103,14 @@
     box-shadow: inset 2px 0 0 var(--color-accent);
   }
 
-  .mobile-nav ul {
+  /* Scoped to the top level: a descendant selector here outranks .mobile-subnav
+     and silently flattens the indent the submenu exists to show. */
+  .mobile-nav > div > nav > ul {
     @apply list-none pl-0;
+  }
+
+  .mobile-subnav {
+    @apply list-none;
   }
 
   .mobile-nav-group {

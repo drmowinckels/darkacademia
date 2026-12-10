@@ -20,13 +20,9 @@
         {{ range slice "/palettes" "/colophon" }}
           {{ with site.GetPage . }}{{ $extras = $extras | append . }}{{ end }}
         {{ end }}
-        {{ if $extras }}
-          {{ range $i, $p := $extras }}
-            {{ if $i }}<span class="meta-sep"></span>{{ end }}
-            <a class="footer-colophon-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-          {{ end }}
-        {{ else }}
-          {{ i18n "built_with" }}
+        {{ range $i, $p := $extras }}
+          {{ if $i }}<span class="meta-sep"></span>{{ end }}
+          <a class="footer-colophon-link" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
         {{ end }}
       </p>
     </div>

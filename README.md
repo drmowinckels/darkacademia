@@ -1,4 +1,4 @@
-# Hugo Academia
+# Dark Academia
 
 A dark-academia Hugo theme for one academic's website: an old-style text face, a
 typewriter for every label, parchment by day and a candlelit library by night.
@@ -34,8 +34,8 @@ As a git submodule:
 hugo new site my-site
 cd my-site
 git init
-git submodule add https://github.com/drmowinckels/hugo-academia themes/hugo-academia
-echo 'theme = "hugo-academia"' >> hugo.toml
+git submodule add https://github.com/drmowinckels/hugo-darkacademia themes/hugo-darkacademia
+echo 'theme = "hugo-darkacademia"' >> hugo.toml
 hugo server
 ```
 
@@ -43,16 +43,16 @@ Or as a Hugo module:
 
 ```bash
 hugo mod init github.com/you/my-site
-hugo mod get github.com/drmowinckels/hugo-academia
+hugo mod get github.com/drmowinckels/hugo-darkacademia
 ```
 
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/drmowinckels/hugo-academia"
+    path = "github.com/drmowinckels/hugo-darkacademia"
 ```
 
-Requires Hugo **extended** 0.146 or newer (0.167+ recommended): the theme uses SCSS
+Requires Hugo **extended** 0.156 or newer (0.167+ recommended): the theme uses SCSS
 compilation, content adapters and the current template layout.
 
 ## Minimum configuration
@@ -60,7 +60,7 @@ compilation, content adapters and the current template layout.
 ```toml
 baseURL = "https://yourname.example/"
 title = "Your Name"
-theme = "hugo-academia"
+theme = "hugo-darkacademia"
 
 [params]
 palette = "oxblood"
@@ -151,7 +151,6 @@ The `exampleSite/` directory is a complete, working site — copy it as a starti
 | Key                 | Default            | What it does                                            |
 | ------------------- | ------------------ | ------------------------------------------------------- |
 | `bibtex`            | `publications.bib` | Path under `assets/`; absent means no BibTeX source     |
-| `section`           | `publications`     | Section the publication pages are generated into        |
 | `openalexORCID`     | `""`               | Set it to pull works from OpenAlex as well              |
 | `openalexMailto`    | `""`               | Your email — puts you in OpenAlex's polite request pool |
 | `openalexMax`       | `200`              | Works to request (200 is the API maximum per request)   |
@@ -297,7 +296,21 @@ shape. Use it on its own, or alongside a `.bib`:
 - Citation counts, open-access flags and a missing PDF link or abstract from OpenAlex
   are merged into the curated entry.
 - If the API is unreachable the build logs a warning and carries on with BibTeX only,
-  so a flaky network cannot break a deploy.
+  so a flaky network cannot break a deploy — **unless** you build with
+  `--panicOnWarning`, which promotes that warning to a failure. Either drop the flag or
+  accept that an OpenAlex outage fails the build.
+
+### Downloads
+
+The publication list offers the whole bibliography as **BibTeX** and as **RIS**, for
+Zotero, EndNote and Mendeley. Add the formats to the section's front matter:
+
+```yaml
+outputs: [html, rss, json, bibtex, ris]
+```
+
+Front matter is per-translation, so add the line to each `_index.<lang>.md` that should
+offer the downloads. `hugo new publications/_index.md` includes it for you.
 
 ### Google Scholar
 
@@ -487,6 +500,10 @@ url = "/publications/"
 weight = 21
 ```
 
+**One level of nesting is rendered.** A grandchild (a `parent` pointing at an entry
+that itself has a `parent`) resolves correctly but is not drawn, which is deliberate —
+academic navigation does not need it. Say so if you do.
+
 On desktop a parent becomes a disclosure button — click or keyboard, not hover, so it
 works on touch and with a keyboard. `Escape` closes it, as does moving focus or clicking
 away, and `aria-expanded` / `aria-controls` are wired up. A parent is marked current
@@ -511,7 +528,9 @@ role = "Professeure de physique générale"
 affiliation = "Institut du radium, Paris"
 ```
 
-**Partial translations are expected.** Publication pages are generated for every
+**Partial translations are expected.** The example site leaves its `projects` section
+untranslated on purpose, so the fallback below actually runs and the test suite can
+assert it. Publication pages are generated for every
 language automatically, since the metadata is language-neutral and only the surrounding
 labels differ. For ordinary content, a menu entry whose section has no page in the
 current language links to the first language that does have one, carrying an `hreflang`
@@ -531,12 +550,34 @@ attribute, rather than leading to a 404.
   preloaded. No third-party requests, no CDN, nothing to consent to.
 - Images in content are converted to WebP and served with `srcset`.
 
+### Open Graph
+
+Every page carries `og:title`, `og:description`, `og:url`, `og:site_name`, `og:type`
+and `og:locale`, plus `og:locale:alternate` for each translation. The home page is
+typed as a **`profile`** with `profile:first_name` / `profile:last_name`, since a
+personal academic site is a person, not a generic website. Pages with a date add
+`article:published_time`, `article:modified_time`, `article:author` (the publication's
+real author list where there is one) and `article:tag`.
+
+Images carry `og:image:width`, `og:image:height` and `og:image:alt`. Supply your own
+with `image` in front matter — dimensions are read off the resource — and set
+`imageAlt` to describe it.
+
+- **Social share cards are drawn at build time.** A page with no `image` of its own gets
+  one composed from the palette's parchment and the page title set in the theme's own
+  serif, so a shared paper link is not a blank card. Hugo has no canvas primitive, so a
+  base image per palette is generated by `npm run build:share` and the text is drawn
+  onto it with `images.Text`. That needs a TrueType font, which the woff2 webfonts
+  cannot provide, so the theme ships a 68 KB latin subset of EB Garamond under
+  `assets/fonts/` with its OFL licence. Turn the whole thing off with
+  `params.shareCards = false`.
+
 ## Developing the theme
 
 Only needed if you are changing the theme itself.
 
 ```bash
-cd themes/hugo-academia
+cd themes/hugo-darkacademia
 npm install          # postinstall runs the whole build
 npm run build        # clean, sync vendors, build Tailwind
 npm run watch:css    # Tailwind in watch mode while editing
@@ -549,24 +590,53 @@ npm run build:chroma # regenerate syntax-highlighting CSS (needs hugo on PATH)
 node tools/screenshot.mjs http://localhost:1313/ screens home
 ```
 
-`assets/css/vendor/`, `assets/js/vendor/`, `assets/scss/vendor/` and `static/webfonts/`
-are build output and **are committed**, which is what lets site authors skip npm.
-Re-run `npm run build:css` after adding Tailwind classes to a template, or the class
-will not exist in the stylesheet.
+`assets/css/vendor/`, `assets/js/vendor/`, `assets/scss/vendor/`, `assets/images/share/`,
+`data/share_card.json` and `static/webfonts/` are build output and **are committed**,
+which is what lets site authors skip npm. Re-run `npm run build:css` after adding
+Tailwind classes to a template, or the class will not exist in the stylesheet.
+
+> **Do not run the full `npm run build` while `hugo server` is running.** It begins by
+> deleting the vendor directories, and the server will notice the stylesheet disappear,
+> rebuild without it, and keep serving unstyled pages even once the files come back —
+> restarting the server is the only cure. During development use `npm run watch:css`,
+> or the one-shot `npm run build:css`, neither of which deletes anything. For the same
+> reason, never point a build's `--destination` inside `exampleSite/`: the server
+> watches that tree, so its own output retriggers it in a loop.
 
 The one piece of real logic is the BibTeX parser, and it has a test:
-`tools/test-publications.sh` builds the example site against the `parsertest` config
-environment — which swaps in `exampleSite/assets/parser-fixture.bib`, kept separate
-from the demo bibliography so neither constrains the other — and diffs the generated
-`publications/index.json` against `tools/expected-publications.json`. The fixture
-deliberately contains quoted values, three levels of brace nesting, `\emph`, LaTeX
-accents, a `@string` line, a `@comment` entry, month names, a bare numeric year, a
-biblatex `date` with no `year`, and a DOI written as a full URL. If you change the
-parser on purpose, re-record it:
+`tools/test-publications.sh` pins both halves of the publication pipeline against
+fixtures, using config environments so neither constrains the demo bibliography:
+
+- **`parsertest`** reads `exampleSite/assets/parser-fixture.bib`, which deliberately
+  contains quoted values, three levels of brace nesting, `\emph`, LaTeX accents, a
+  `@string` line, a `@comment` entry, month names, a bare numeric year, a biblatex
+  `date` with no `year`, and a DOI written as a full URL.
+- **`openalextest`** adds `exampleSite/assets/openalex-fixture.json`, a recorded API
+  response read from disk so the OpenAlex normaliser is tested offline: type mapping,
+  a work with no venue, abstract reconstruction from the inverted index, and the merge
+  between sources — one recorded work shares a DOI with a `.bib` entry, so the curated
+  entry must win on title and venue while picking up the citation count and
+  open-access flag.
+
+Both write outside `exampleSite/`, because anything written inside it is seen by a
+running `hugo server`, which rebuilds, which writes more files. If you change the
+parser on purpose, re-record:
 
 ```bash
-cp exampleSite/public-test/publications/index.json tools/expected-publications.json
+cp .test-build/parsertest/publications/index.json tools/expected-publications.json
+cp .test-build/openalextest/publications/index.json tools/expected-openalex.json
 ```
+
+### Continuous integration
+
+`.github/workflows/ci.yml` runs the test suite, builds the example site with
+`--panicOnWarning`, and — because the no-npm promise only holds if the committed
+vendor output matches its sources — **fails if a fresh build produces anything
+different from what is committed**. A Lighthouse job asserts accessibility, best
+practices and SEO at 100; performance is reported but not gated, because a shared
+runner is too noisy to fail a build on.
+
+`.github/workflows/pages.yml` publishes the example site to GitHub Pages.
 
 ## Design notes
 
@@ -627,7 +697,7 @@ footer links to it automatically when the page exists. Configure with:
 
 ```toml
 [params.colophon]
-themeURL = "https://github.com/drmowinckels/hugo-academia"
+themeURL = "https://github.com/drmowinckels/hugo-darkacademia"
 source = "https://github.com/you/your-site"   # optional
 textFace = "EB Garamond"                      # optional overrides
 labelFace = "Courier Prime"

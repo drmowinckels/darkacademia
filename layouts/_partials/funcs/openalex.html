@@ -3,6 +3,8 @@
   funcs/parse-bibtex.html.
 
   Takes: dict "orcid" <string> "mailto" <string> "max" <int> "abstracts" <bool>
+         "fixture" <string, optional: a recorded response under assets/, read instead
+         of calling the API so the normaliser can be tested offline>
   Gives: slice of publication maps (empty if the ORCID is unset or the API is unreachable).
 
   shortcut: one request, up to 200 works (the OpenAlex page maximum); no cursor
@@ -10,13 +12,14 @@
 */}}
 
 {{- $orcid := trim (.orcid | default "") " " -}}
+{{- $fixture := .fixture | default "" -}}
 {{- $out := slice -}}
 
-{{- if $orcid -}}
+{{- if or $orcid $fixture -}}
   {{- $max := math.Min (.max | default 200) 200 | int -}}
-  {{- $url := printf "https://api.openalex.org/works?filter=author.orcid:%s&per-page=%d&sort=publication_year:desc" $orcid $max -}}
+  {{- $url := printf "https://api.openalex.org/works?filter=author.orcid:%s&per-page=%d&sort=publication_year:desc" (urlquery $orcid) $max -}}
   {{- with .mailto -}}
-    {{- $url = printf "%s&mailto=%s" $url . -}}
+    {{- $url = printf "%s&mailto=%s" $url (urlquery .) -}}
   {{- end -}}
 
   {{- $typeMap := dict
@@ -36,18 +39,33 @@
     "letter" "article"
   -}}
 
-  {{- $response := try (resources.GetRemote $url) -}}
-  {{- with $response.Err -}}
-    {{- warnf "hugo-academia: OpenAlex request failed (%s); publications fall back to BibTeX only" . -}}
-  {{- else -}}
-    {{- $json := dict -}}
-    {{- with $response.Value -}}
-      {{- $json = . | transform.Unmarshal -}}
+  {{- $json := dict -}}
+  {{- $failed := false -}}
+
+  {{- if $fixture -}}
+    {{- with resources.Get $fixture -}}
+      {{- $json = .Content | transform.Unmarshal -}}
+    {{- else -}}
+      {{- $failed = true -}}
+      {{- warnf "hugo-darkacademia: OpenAlex fixture %q not found under assets/" $fixture -}}
     {{- end -}}
+  {{- else -}}
+    {{- $response := try (resources.GetRemote $url) -}}
+    {{- with $response.Err -}}
+      {{- $failed = true -}}
+      {{- warnf "hugo-darkacademia: OpenAlex request failed (%s); publications fall back to BibTeX only" . -}}
+    {{- else -}}
+      {{- with $response.Value -}}
+        {{- $json = . | transform.Unmarshal -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $failed -}}
     {{- $count := int (index ($json.meta | default dict) "count" | default 0) -}}
     {{- $results := $json.results | default slice -}}
     {{- if gt $count (len $results) -}}
-      {{- warnf "hugo-academia: OpenAlex reports %d works but only %d were fetched; raise params.publications.openalexMax (max 200)" $count (len $results) -}}
+      {{- warnf "hugo-darkacademia: OpenAlex reports %d works but only %d were fetched; raise params.publications.openalexMax (max 200)" $count (len $results) -}}
     {{- end -}}
 
     {{- range $results -}}
@@ -88,7 +106,7 @@
           {{- end -}}
           {{- $words := slice -}}
           {{- range sort $pairs -}}
-            {{- $words = $words | append (index (split . "|") 1) -}}
+            {{- $words = $words | append (delimit (after 1 (split . "|")) "|") -}}
           {{- end -}}
           {{- $abstract = delimit $words " " -}}
         {{- end -}}

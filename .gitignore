@@ -4,6 +4,6 @@ public/
 resources/
 .DS_Store
 exampleSite/public/
-exampleSite/public-test/
+.test-build/
 exampleSite/resources/
 exampleSite/.hugo_build.lock

@@ -1,7 +1,7 @@
 ---
 title: Publications
-lead: Produites à partir d'un seul fichier BibTeX — et, au choix, complétées par OpenAlex.
+lead: Articles, chapitres et conférences, du plus récent au plus ancien.
 ---
 
-Chaque entrée ci-dessous provient de `assets/publications.bib`. Chaque article dispose
-également de sa propre page, porteuse des métadonnées de citation pour Google Scholar.
+Des tirés à part lorsque j'en dispose ; sinon, le lien renvoie à la revue. Écrivez-moi
+si vous cherchez quelque chose qui ne figure pas ici.
