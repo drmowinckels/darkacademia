@@ -549,6 +549,20 @@ attribute, rather than leading to a 404.
   Courier Prime for labels and code, `latin` subset, `font-display: swap`, Garamond
   preloaded. No third-party requests, no CDN, nothing to consent to.
 - Images in content are converted to WebP and served with `srcset`.
+
+### Open Graph
+
+Every page carries `og:title`, `og:description`, `og:url`, `og:site_name`, `og:type`
+and `og:locale`, plus `og:locale:alternate` for each translation. The home page is
+typed as a **`profile`** with `profile:first_name` / `profile:last_name`, since a
+personal academic site is a person, not a generic website. Pages with a date add
+`article:published_time`, `article:modified_time`, `article:author` (the publication's
+real author list where there is one) and `article:tag`.
+
+Images carry `og:image:width`, `og:image:height` and `og:image:alt`. Supply your own
+with `image` in front matter — dimensions are read off the resource — and set
+`imageAlt` to describe it.
+
 - **Social share cards are drawn at build time.** A page with no `image` of its own gets
   one composed from the palette's parchment and the page title set in the theme's own
   serif, so a shared paper link is not a blank card. Hugo has no canvas primitive, so a

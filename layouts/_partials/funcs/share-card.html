@@ -3,9 +3,9 @@
   the palette's parchment. Hugo has no canvas, so a base image per palette is generated
   by tools/build-share-base.mjs and the text is composed onto it here.
 
-  Returns the image's permalink, or "" when a card cannot be made.
+  Returns dict "url" "width" "height", or an empty dict when a card cannot be made.
 */}}
-{{- $url := "" -}}
+{{- $card := dict -}}
 {{- $palette := site.Params.palette | default "oxblood" -}}
 {{- $colours := index (index hugo.Data "share_card" | default dict) $palette -}}
 {{- $base := resources.Get (printf "images/share/%s.png" $palette) -}}
@@ -29,7 +29,7 @@
       "color" $colours.muted "size" 30 "x" 92 "y" 500 "font" $font "linespacing" 8
     ))
   -}}
-  {{- $url = $img.Permalink -}}
+  {{- $card = dict "url" $img.Permalink "width" $img.Width "height" $img.Height -}}
 {{- end -}}
 
-{{- return $url -}}
+{{- return $card -}}
