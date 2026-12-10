@@ -1,9 +1,8 @@
 ---
 title: Publications
-lead: Generated from a single BibTeX file — and optionally topped up from OpenAlex.
+lead: Papers, chapters and lectures, newest first.
 outputs: [html, rss, json, bibtex, ris]
 ---
 
-Every entry below comes from `assets/publications.bib`. Each paper also has its own page
-carrying Google Scholar citation metadata, so the work is indexable rather than just
-readable.
+Offprints where I have them; everything else links to the journal. Write if you want
+something I have not managed to put here.

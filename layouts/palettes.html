@@ -21,9 +21,6 @@
               <button type="button" class="btn btn-sm" data-palette-apply="{{ . }}">
                 {{ i18n "palette_apply" }}
               </button>
-              {{ if eq . $current }}
-                <span class="meta">{{ i18n "palette_site_default" }}</span>
-              {{ end }}
             </div>
           {{ end }}
         </section>

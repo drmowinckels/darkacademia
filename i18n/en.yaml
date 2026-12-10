@@ -5,7 +5,6 @@ toggle_theme: Toggle dark mode
 switch_language: Switch language
 back_to_top: Back to top
 last_updated: Last updated
-built_with: Built with Hugo
 
 read_more: Read more
 all_of: All
@@ -100,13 +99,10 @@ colophon_source: Source
 colophon_revised: Last revised
 ex_libris: Ex libris
 n_entries: "%s entries"
-light: Light
-dark: Dark
 palette_in_use: In use
 palette_apply: Browse the site in this palette
 palette_reset: Back to the site default
-palette_site_default: Site default
 palette_sample_title: Recherches sur les substances radioactives
 palette_sample_meta: "Université de Paris · 1903"
-palette_sample_link: A link, and the accent it carries
+palette_sample_link: Read the paper
 download_ris: Download all as RIS

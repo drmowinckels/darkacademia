@@ -5,7 +5,6 @@ toggle_theme: Basculer en mode sombre
 switch_language: Changer de langue
 back_to_top: Haut de page
 last_updated: Dernière mise à jour
-built_with: Réalisé avec Hugo
 
 read_more: Lire la suite
 all_of: Tout
@@ -101,13 +100,10 @@ colophon_source: Code source
 colophon_revised: Dernière révision
 ex_libris: Ex libris
 n_entries: "%s entrées"
-light: Clair
-dark: Sombre
 palette_in_use: Utilisée
 palette_apply: Parcourir le site dans cette palette
 palette_reset: Revenir à la palette du site
-palette_site_default: Palette du site
 palette_sample_title: Recherches sur les substances radioactives
 palette_sample_meta: "Université de Paris · 1903"
-palette_sample_link: Un lien, et la couleur qu'il porte
+palette_sample_link: Lire l'article
 download_ris: Tout télécharger en RIS

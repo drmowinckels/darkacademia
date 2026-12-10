@@ -5,7 +5,6 @@ toggle_theme: Bytt mellom lys og mørk
 switch_language: Bytt språk
 back_to_top: Til toppen
 last_updated: Sist oppdatert
-built_with: Laget med Hugo
 
 read_more: Les mer
 all_of: Alle
@@ -100,13 +99,10 @@ colophon_source: Kildekode
 colophon_revised: Sist revidert
 ex_libris: Ex libris
 n_entries: "%s oppføringer"
-light: Lys
-dark: Mørk
 palette_in_use: I bruk
 palette_apply: Se nettstedet i denne paletten
 palette_reset: Tilbake til nettstedets palett
-palette_site_default: Nettstedets palett
 palette_sample_title: Recherches sur les substances radioactives
 palette_sample_meta: "Université de Paris · 1903"
-palette_sample_link: En lenke, og fargen den bærer
+palette_sample_link: Les artikkelen
 download_ris: Last ned alt som RIS
