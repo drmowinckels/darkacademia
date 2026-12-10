@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+# The jobs only read the repository. Declaring it explicitly means the outcome does
+# not depend on the org/repo "default workflow permissions" setting, which can be
+# read-write and would otherwise hand a write token to code from a pull request.
+permissions:
+  contents: read
+
 env:
   HUGO_VERSION: "0.167.0"
 
@@ -34,7 +40,11 @@ jobs:
       # edits main.css and forgets to rebuild, this is where it is caught.
       - name: Committed vendor output is up to date
         run: |
-          if ! git diff --exit-code --stat; then
+          # Staging first is what makes untracked output visible: `git diff` alone
+          # reports tracked changes only, so a generator emitting a brand new file
+          # (a sixth palette's share card, say) would slip through green.
+          git add -A
+          if ! git diff --cached --exit-code --stat; then
             echo "::error::Committed build output differs from a fresh build. Run 'npm run build' and commit the result."
             exit 1
           fi
@@ -60,7 +70,7 @@ jobs:
           extended: true
 
       - run: npm ci
-      - run: hugo --source exampleSite --minify --baseURL http://localhost:8080/
+      - run: hugo --source exampleSite --minify --baseURL /
 
       # Accessibility, best practices and SEO are asserted; performance is reported
       # only, because a shared CI runner is too noisy to gate on.

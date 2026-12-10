@@ -6,7 +6,7 @@
 -}}
 {{- range .Pages.ByDate.Reverse -}}
 {{- $p := .Params -}}
-TY  - {{ index $types $p.pubType | default "GEN" }}
+TY  - {{ index $types ($p.pubType | default "misc") | default "GEN" }}
 {{ range $p.authors -}}
 AU  - {{ partial "funcs/name-last-first.html" . }}
 {{ end -}}
@@ -16,7 +16,7 @@ PY  - {{ $p.year }}
 {{ end -}}
 {{/* venue falls back to the publisher for books, and that belongs in PB, not T2. */ -}}
 {{ if and $p.venue (ne $p.venue $p.publisher) -}}
-{{ if eq $p.pubType "article" }}JO{{ else }}T2{{ end }}  - {{ $p.venue }}
+{{ if eq $p.pubType "article" }}JO{{ else if in (slice "phdthesis" "mastersthesis" "techreport") $p.pubType }}PB{{ else }}T2{{ end }}  - {{ $p.venue }}
 {{ end -}}
 {{ with $p.volume -}}
 VL  - {{ . }}
@@ -27,7 +27,7 @@ IS  - {{ . }}
 {{ with $p.pages -}}
 {{ $range := split (replace . "–" "-") "-" -}}
 SP  - {{ index $range 0 }}
-{{ if gt (len $range) 1 -}}
+{{ if and (gt (len $range) 1) (index $range 1) -}}
 EP  - {{ index $range 1 }}
 {{ end -}}
 {{ end -}}

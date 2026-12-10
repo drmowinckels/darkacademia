@@ -8,6 +8,8 @@ exampleSite/public/
 exampleSite/resources/
 tools/expected-publications.json
 tools/expected-openalex.json
+tools/expected-publications.ris
+tools/expected-openalex.ris
 exampleSite/assets/openalex-fixture.json
 data/share_card.json
 assets/images/share/

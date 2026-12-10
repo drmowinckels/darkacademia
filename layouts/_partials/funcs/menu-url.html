@@ -6,35 +6,49 @@
   rather than 404ing. Returns a dict: "url" and "lang" (empty when it is this language's
   own page).
 
+  Hugo has already prefixed $entry.URL with the baseURL path but NOT with the language
+  prefix, while site.GetPage wants a bare content path. Stripping the base path before
+  the lookup is what keeps this correct under a subpath baseURL such as a GitHub Pages
+  project site — getting it wrong sends every non-default-language link to a 404.
+
   Takes: dict "entry" <menu entry>
 */}}
 {{- $entry := .entry -}}
-{{- $url := $entry.URL -}}
-{{- with $entry.Page -}}
-  {{- $url = .RelPermalink -}}
-{{- end -}}
-
 {{- $target := "" -}}
 {{- $lang := "" -}}
 
-{{- if $url -}}
-  {{- with site.GetPage $url -}}
-    {{- $target = .RelPermalink -}}
-  {{- end -}}
+{{- with $entry.Page -}}
+  {{/* A pageRef entry already carries the final, language-correct URL. */}}
+  {{- $target = .RelPermalink -}}
+{{- else -}}
+  {{- $url := $entry.URL -}}
+  {{- if $url -}}
+    {{- if or (hasPrefix $url "http://") (hasPrefix $url "https://") (hasPrefix $url "mailto:") -}}
+      {{- $target = $url -}}
+    {{- else -}}
+      {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+      {{- $path := strings.TrimPrefix $base $url -}}
 
-  {{- if not $target -}}
-    {{- range site.Home.AllTranslations -}}
+      {{- with site.GetPage $path -}}
+        {{- $target = .RelPermalink -}}
+      {{- end -}}
+
       {{- if not $target -}}
-        {{- with .Site.GetPage $url -}}
-          {{- $target = .RelPermalink -}}
-          {{- $lang = .Language.Lang -}}
+        {{- range site.Home.AllTranslations -}}
+          {{- if not $target -}}
+            {{- with .Site.GetPage $path -}}
+              {{- $target = .RelPermalink -}}
+              {{- $lang = .Language.Lang -}}
+            {{- end -}}
+          {{- end -}}
         {{- end -}}
       {{- end -}}
-    {{- end -}}
-  {{- end -}}
 
-  {{- if not $target -}}
-    {{- $target = $url | relLangURL -}}
+      {{/* Nothing resolved: Hugo's own value is already base-prefixed and correct. */}}
+      {{- if not $target -}}
+        {{- $target = $url -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 

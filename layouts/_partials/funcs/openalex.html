@@ -17,9 +17,9 @@
 
 {{- if or $orcid $fixture -}}
   {{- $max := math.Min (.max | default 200) 200 | int -}}
-  {{- $url := printf "https://api.openalex.org/works?filter=author.orcid:%s&per-page=%d&sort=publication_year:desc" $orcid $max -}}
+  {{- $url := printf "https://api.openalex.org/works?filter=author.orcid:%s&per-page=%d&sort=publication_year:desc" (urlquery $orcid) $max -}}
   {{- with .mailto -}}
-    {{- $url = printf "%s&mailto=%s" $url . -}}
+    {{- $url = printf "%s&mailto=%s" $url (urlquery .) -}}
   {{- end -}}
 
   {{- $typeMap := dict
@@ -106,7 +106,7 @@
           {{- end -}}
           {{- $words := slice -}}
           {{- range sort $pairs -}}
-            {{- $words = $words | append (index (split . "|") 1) -}}
+            {{- $words = $words | append (delimit (after 1 (split . "|")) "|") -}}
           {{- end -}}
           {{- $abstract = delimit $words " " -}}
         {{- end -}}

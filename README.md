@@ -52,7 +52,7 @@ hugo mod get github.com/drmowinckels/darkacademia
     path = "github.com/drmowinckels/darkacademia"
 ```
 
-Requires Hugo **extended** 0.146 or newer (0.167+ recommended): the theme uses SCSS
+Requires Hugo **extended** 0.156 or newer (0.167+ recommended): the theme uses SCSS
 compilation, content adapters and the current template layout.
 
 ## Minimum configuration
@@ -151,7 +151,6 @@ The `exampleSite/` directory is a complete, working site — copy it as a starti
 | Key                 | Default            | What it does                                            |
 | ------------------- | ------------------ | ------------------------------------------------------- |
 | `bibtex`            | `publications.bib` | Path under `assets/`; absent means no BibTeX source     |
-| `section`           | `publications`     | Section the publication pages are generated into        |
 | `openalexORCID`     | `""`               | Set it to pull works from OpenAlex as well              |
 | `openalexMailto`    | `""`               | Your email — puts you in OpenAlex's polite request pool |
 | `openalexMax`       | `200`              | Works to request (200 is the API maximum per request)   |
@@ -297,7 +296,9 @@ shape. Use it on its own, or alongside a `.bib`:
 - Citation counts, open-access flags and a missing PDF link or abstract from OpenAlex
   are merged into the curated entry.
 - If the API is unreachable the build logs a warning and carries on with BibTeX only,
-  so a flaky network cannot break a deploy.
+  so a flaky network cannot break a deploy — **unless** you build with
+  `--panicOnWarning`, which promotes that warning to a failure. Either drop the flag or
+  accept that an OpenAlex outage fails the build.
 
 ### Downloads
 
@@ -307,6 +308,9 @@ Zotero, EndNote and Mendeley. Add the formats to the section's front matter:
 ```yaml
 outputs: [html, rss, json, bibtex, ris]
 ```
+
+Front matter is per-translation, so add the line to each `_index.<lang>.md` that should
+offer the downloads. `hugo new publications/_index.md` includes it for you.
 
 ### Google Scholar
 
@@ -496,6 +500,10 @@ url = "/publications/"
 weight = 21
 ```
 
+**One level of nesting is rendered.** A grandchild (a `parent` pointing at an entry
+that itself has a `parent`) resolves correctly but is not drawn, which is deliberate —
+academic navigation does not need it. Say so if you do.
+
 On desktop a parent becomes a disclosure button — click or keyboard, not hover, so it
 works on touch and with a keyboard. `Escape` closes it, as does moving focus or clicking
 away, and `aria-expanded` / `aria-controls` are wired up. A parent is marked current
@@ -520,7 +528,9 @@ role = "Professeure de physique générale"
 affiliation = "Institut du radium, Paris"
 ```
 
-**Partial translations are expected.** Publication pages are generated for every
+**Partial translations are expected.** The example site leaves its `projects` section
+untranslated on purpose, so the fallback below actually runs and the test suite can
+assert it. Publication pages are generated for every
 language automatically, since the metadata is language-neutral and only the surrounding
 labels differ. For ordinary content, a menu entry whose section has no page in the
 current language links to the first language that does have one, carrying an `hreflang`

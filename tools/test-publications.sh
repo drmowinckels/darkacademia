@@ -17,6 +17,9 @@
 #
 # Both are kept separate from the demo bibliography so neither constrains the other.
 #
+# The demo site deliberately leaves the projects section untranslated, so the menu's
+# partial-translation fallback actually executes and can be asserted.
+#
 # Output goes OUTSIDE exampleSite on purpose: anything written inside it is seen by a
 # running `hugo server`, which rebuilds, which writes more files, which the watcher
 # sees again.
@@ -31,12 +34,27 @@ check() {
   hugo --source exampleSite --environment "$env" --quiet \
     --destination "$out" --cleanDestinationDir
 
-  if diff -u "$expected" "$out/publications/index.json"; then
+  local ok=0
+  diff -u "$expected" "$out/publications/index.json" || ok=1
+
+  # The RIS export had 51 lines of type mapping and page splitting with nothing
+  # asserting it; this also pins funcs/name-last-first.html, whose only caller is the
+  # AU lines, and the OpenAlex abstract reconstruction, which reaches the AB field.
+  diff -u "${expected%.json}.ris" "$out/publications/publications.ris" || ok=1
+
+  # The nav behaviours were all mutation-green before these two greps existed.
+  grep -q 'nav-parent is-active' "$out/publications/index.html" \
+    || { echo "FAIL  $env: parent menu entry not marked active on a child page" >&2; ok=1; }
+  grep -q 'hreflang="en"' "$out/fr/index.html" \
+    || { echo "FAIL  $env: untranslated section did not fall back with hreflang" >&2; ok=1; }
+
+  if [ "$ok" = 0 ]; then
     echo "PASS  $env"
   else
     echo "FAIL  $env differs from $expected" >&2
     echo "      If the change is intended, run:" >&2
     echo "      cp $out/publications/index.json $expected" >&2
+    echo "      cp $out/publications/publications.ris ${expected%.json}.ris" >&2
     status=1
   fi
 }

@@ -17,6 +17,8 @@
         {{ end }}
       </div>
 
+      {{/* shortcut: one level of nesting is rendered, which is what academic navs use.
+           A grandchild entry is silently absent; add recursion here if anyone needs it. */}}
       <nav class="nav-links" aria-label="{{ i18n "nav_primary" }}">
         {{ range $i, $entry := site.Menus.main }}
           {{ $active := partial "funcs/menu-active.html" (dict "entry" $entry "page" $) }}
@@ -28,7 +30,7 @@
             <div
               class="nav-item"
               x-data="{ sub: false }"
-              @keydown.escape="sub = false"
+              @keydown.escape="sub = false; $el.querySelector('button').focus()"
               @focusout="if (!$el.contains($event.relatedTarget)) sub = false"
               @click.outside="sub = false"
             >
@@ -46,7 +48,9 @@
               <ul class="submenu" id="{{ $id }}" x-show="sub" x-cloak x-transition>
                 {{/* A parent that is also a page keeps a way in to that page. */}}
                 {{ with $link.url }}
-                  <li><a href="{{ . }}">{{ $label }}</a></li>
+                  <li>
+                    <a href="{{ . }}" {{ if $active }}aria-current="page"{{ end }}>{{ $label }}</a>
+                  </li>
                 {{ end }}
                 {{ range $entry.Children }}
                   {{ $childLink := partial "funcs/menu-url.html" (dict "entry" .) }}
@@ -64,14 +68,19 @@
               </ul>
             </div>
           {{ else }}
-            <a
-              class="nav-link{{ if $active }} is-active{{ end }}"
-              href="{{ $link.url }}"
-              {{ with $link.lang }}hreflang="{{ . }}"{{ end }}
-              {{ if $active }}aria-current="page"{{ end }}
-            >
-              {{ $label }}
-            </a>
+            {{ with $link.url }}
+              <a
+                class="nav-link{{ if $active }} is-active{{ end }}"
+                href="{{ . }}"
+                {{ with $link.lang }}hreflang="{{ . }}"{{ end }}
+                {{ if $active }}aria-current="page"{{ end }}
+              >
+                {{ $label }}
+              </a>
+            {{ else }}
+              {{/* A grouping entry whose children are all unpublished. */}}
+              <span class="nav-link">{{ $label }}</span>
+            {{ end }}
           {{ end }}
         {{ end }}
       </nav>

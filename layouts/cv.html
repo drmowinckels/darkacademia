@@ -68,7 +68,7 @@
 
     {{/* Publications belong on a CV; reuse the parsed list rather than retyping it. */}}
     {{ if .Params.includePublications | default false }}
-      {{ with site.GetPage (site.Params.publications.section | default "publications") }}
+      {{ with site.GetPage ("publications") }}
         <section class="cv-section">
           <h2 class="cv-section-title">{{ i18n "publications" }}</h2>
           {{ range .Pages.ByDate.Reverse }}

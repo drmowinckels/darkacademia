@@ -6,7 +6,6 @@ switch_language: Changer de langue
 back_to_top: Haut de page
 last_updated: Dernière mise à jour
 
-read_more: Lire la suite
 all_of: Tout
 none_found: Rien ici pour le moment.
 page_not_found: Page introuvable
@@ -29,7 +28,6 @@ selected_publications: Publications choisies
 recent_posts: Notes récentes
 all_publications: Toutes les publications
 view_all: Tout voir
-published_in: Publié dans
 abstract: Résumé
 cite_this: Citer
 copy_bibtex: Copier le BibTeX
@@ -40,7 +38,6 @@ download_bibtex: Tout télécharger en BibTeX
 filter_by_year: Année
 filter_by_type: Type
 preprint: Prépublication
-in_press: Sous presse
 authors: Auteurs
 doi: DOI
 pdf: PDF
@@ -56,8 +53,6 @@ award: Distinction
 upcoming_talks: À venir
 past_talks: Passées
 talk_at: à
-course_level: Niveau
-course_role: Rôle
 institution: Établissement
 
 repository: Dépôt
@@ -66,11 +61,8 @@ website: Site web
 
 print_cv: Imprimer ou enregistrer en PDF
 download_cv: Télécharger le CV
-present: aujourd'hui
 
 reading_time: "{{ . }} min de lecture"
-posted_on: Publié le
-updated_on: Mis à jour le
 tags: Mots-clés
 categories: Catégories
 series: Série
@@ -95,7 +87,6 @@ publishing_since: Publie depuis
 colophon_set_in: Composé en
 colophon_and: et
 colophon_built_with: Réalisé avec
-colophon_theme: thème
 colophon_source: Code source
 colophon_revised: Dernière révision
 ex_libris: Ex libris
@@ -107,3 +98,5 @@ palette_sample_title: Recherches sur les substances radioactives
 palette_sample_meta: "Université de Paris · 1903"
 palette_sample_link: Lire l'article
 download_ris: Tout télécharger en RIS
+light: Clair
+dark: Sombre

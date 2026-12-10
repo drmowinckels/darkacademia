@@ -4,7 +4,7 @@
   class="pub-entry"
   data-pub-year="{{ $p.year }}"
   data-pub-type="{{ $p.pubType }}"
-  x-show="matches({{ $p.year }}, '{{ $p.pubType }}')"
+  x-show="matches({{ $p.year | jsonify }}, {{ $p.pubType | jsonify }})"
 >
   <h3 class="pub-title">
     <a href="{{ .RelPermalink }}">{{ .Title }}</a>

@@ -6,7 +6,7 @@
   keeps only its final word as the family name. The .bib is parsed into display order
   upstream; if this ever matters, carry the family name through from the parser instead.
 */}}
-{{- $name := trim . " " -}}
+{{- $name := replaceRE `\s+` " " (trim . " ") -}}
 {{- $parts := split $name " " -}}
 {{- if gt (len $parts) 1 -}}
   {{- $last := index $parts (sub (len $parts) 1) -}}

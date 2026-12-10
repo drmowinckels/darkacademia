@@ -35,8 +35,10 @@
   {{ with site.Params.ogImage }}{{ $image = . | absURL }}{{ end }}
 {{ end }}
 {{/* Nothing supplied: draw one, so a shared link is not a blank card. */}}
-{{ if and (not $image) (site.Params.shareCards | default true) }}
-  {{ $image = partial "head/share-card.html" . }}
+{{/* Only pages someone would share. Taxonomy and term pages composite an image
+     nobody links to, and each one costs an images.Text pass. */}}
+{{ if and (not $image) (site.Params.shareCards | default true) (in (slice "home" "page" "section") .Kind) }}
+  {{ $image = partial "funcs/share-card.html" . }}
 {{ end }}
 
 <meta property="og:title" content="{{ $title }}" />
@@ -54,6 +56,6 @@
 {{ end }}
 
 {{/* Highwire Press tags: Google Scholar needs title, author and date, or it ignores the page. */}}
-{{ if eq .Type (site.Params.publications.section | default "publications") }}
+{{ if eq .Type ("publications") }}
   {{ partial "head/scholar-meta.html" . }}
 {{ end }}

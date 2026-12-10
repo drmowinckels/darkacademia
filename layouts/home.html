@@ -1,6 +1,6 @@
 {{ define "main" }}
   {{ $author := site.Params.author | default dict }}
-  {{ $pubPage := site.GetPage (site.Params.publications.section | default "publications") }}
+  {{ $pubPage := site.GetPage ("publications") }}
   {{ $blogPage := site.GetPage (site.Params.blogSection | default "blog") }}
   {{ $talksPage := site.GetPage "talks" }}
 

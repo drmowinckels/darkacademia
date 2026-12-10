@@ -11,6 +11,10 @@
 {{- $base := resources.Get (printf "images/share/%s.png" $palette) -}}
 {{- $font := resources.Get "fonts/share-card.ttf" -}}
 
+{{- if not $colours -}}
+  {{- warnf "darkacademia: no share-card colours for palette %q; run 'npm run build:share' after adding a palette" $palette -}}
+{{- end -}}
+
 {{- if and $base $font $colours -}}
   {{- $title := partial "funcs/wrap-text.html" (dict "text" .Title "width" 26 "max" 4) -}}
   {{- $byline := or site.Params.author.name site.Title -}}

@@ -8,11 +8,20 @@ function tokens(css, label) {
     new RegExp(`/\\* ${label} \\*/([\\s\\S]*?)/\\* end ${label} \\*/`),
   );
   if (!m) throw new Error(`token scope "${label}" not found`);
+  // Match ANY value, then reject what cannot be measured. Matching only 6-digit hex
+  // meant an unparseable value was dropped and later backfilled from the base palette,
+  // so that scheme got checked against the default's colour instead of its own.
   return Object.fromEntries(
-    [...m[1].matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((t) => [
-      t[1],
-      t[2],
-    ]),
+    [...m[1].matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map(([, name, raw]) => {
+      const value = raw.trim();
+      if (!/^#[0-9a-fA-F]{6}$/.test(value)) {
+        throw new Error(
+          `${label}: --color-${name} is "${value}". This checker only measures ` +
+            `6-digit hex; convert it, or teach the checker that format.`,
+        );
+      }
+      return [name, value];
+    }),
   );
 }
 
@@ -29,6 +38,21 @@ const names = [
     ),
   ),
 ];
+
+// Cross-check against the selectors themselves: a palette added without its marker
+// comments was previously invisible to this whole check.
+const declared = [
+  ...new Set(
+    [...palettesCss.matchAll(/\[data-palette="([\w-]+)"\]/g)].map((m) => m[1]),
+  ),
+];
+const unmarked = declared.filter((n) => !names.includes(n));
+if (unmarked.length) {
+  throw new Error(
+    `palette(s) ${unmarked.join(", ")} declared but missing ` +
+      `/* palette:<name>:light|dark */ markers, so they are never contrast-checked`,
+  );
+}
 if (names.length < 5)
   throw new Error(`expected at least 5 palettes, found ${names.length}`);
 

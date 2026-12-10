@@ -11,6 +11,7 @@
 >
   <div class="palette-card-head">
     <span class="palette-name">{{ .name }}</span>
+    <span class="visually-hidden">{{ i18n (cond .dark "dark" "light") }}</span>
     {{ if .current }}<span class="palette-current">{{ i18n "palette_in_use" }}</span>{{ end }}
   </div>
 

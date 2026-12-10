@@ -11,7 +11,9 @@
   {{- $active = or (.IsMenuCurrent "main" $entry) (.HasMenuCurrent "main" $entry) -}}
   {{- if not $active -}}
     {{- $link := partial "funcs/menu-url.html" (dict "entry" $entry) -}}
-    {{- if and $link.url (ne $link.url "/") -}}
+    {{/* Compare against the resolved home, not "/": under a subpath baseURL the
+         home entry resolves to /sub/ and a literal would match every page. */}}
+    {{- if and $link.url (ne $link.url site.Home.RelPermalink) -}}
       {{- $active = hasPrefix .RelPermalink $link.url -}}
     {{- end -}}
   {{- end -}}

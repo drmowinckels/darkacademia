@@ -72,8 +72,8 @@
                 <button
                   type="button"
                   class="filter-chip"
-                  @click="type = '{{ . }}'"
-                  :aria-pressed="type === '{{ . }}'"
+                  @click="type = {{ . | jsonify }}"
+                  :aria-pressed="type === {{ . | jsonify }}"
                 >
                   {{ or (i18n (printf "publication_types.%s" .)) . }}
                 </button>
@@ -85,7 +85,7 @@
         <div>
           {{ if site.Params.publications.groupByYear | default true }}
             {{ range $pages.GroupByParam "year" "desc" }}
-              <section x-show="year === 'all' || year === '{{ .Key }}'">
+              <section x-show="year === 'all' || year === {{ printf "%v" .Key | jsonify }}">
                 <h2 class="pub-year">{{ .Key }}</h2>
                 {{ range .Pages }}{{ partial "pub-entry.html" . }}{{ end }}
               </section>

@@ -3,6 +3,9 @@
   newlines inserted, for images.Text.
 
   Takes: dict "text" <string> "width" <int, characters per line> "max" <int, lines>
+
+  shortcut: a single word longer than "width" is emitted whole on its own line rather
+  than hyphenated, so it can overrun the card; titles are short enough in practice.
 */}}
 {{- $width := .width | default 26 -}}
 {{- $max := .max | default 4 -}}
@@ -10,7 +13,9 @@
 {{- $line := "" -}}
 {{- range split (replaceRE `\s+` " " (trim .text " ")) " " -}}
   {{- $candidate := cond (eq $line "") . (printf "%s %s" $line .) -}}
-  {{- if le (len $candidate) $width -}}
+  {{/* RuneCount, not len: len is byte length, so "Université" measured 11 not 10 and
+     a CJK title measured three times its visual width. */}}
+  {{- if le (strings.RuneCount $candidate) $width -}}
     {{- $line = $candidate -}}
   {{- else -}}
     {{- if $line }}{{ $lines = $lines | append $line }}{{ end -}}
