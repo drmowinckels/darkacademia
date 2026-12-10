@@ -1,34 +1,41 @@
 {{/*
   Resolve a menu entry's URL for the current language.
 
-  Academic sites are usually translated in part, not in whole, so a menu entry whose
-  section has no page in this language falls back to the first language that does have
-  one rather than 404ing. Returns a dict: "url" and "lang" (empty when it is this
-  language's own page).
+  Academic sites are usually translated in part, not in whole, so an entry whose section
+  has no page in this language falls back to the first language that does have one
+  rather than 404ing. Returns a dict: "url" and "lang" (empty when it is this language's
+  own page).
 
-  Takes: dict "url" <string>
+  Takes: dict "entry" <menu entry>
 */}}
-{{- $url := .url -}}
+{{- $entry := .entry -}}
+{{- $url := $entry.URL -}}
+{{- with $entry.Page -}}
+  {{- $url = .RelPermalink -}}
+{{- end -}}
+
 {{- $target := "" -}}
 {{- $lang := "" -}}
 
-{{- with site.GetPage $url -}}
-  {{- $target = .RelPermalink -}}
-{{- end -}}
+{{- if $url -}}
+  {{- with site.GetPage $url -}}
+    {{- $target = .RelPermalink -}}
+  {{- end -}}
 
-{{- if not $target -}}
-  {{- range site.Home.AllTranslations -}}
-    {{- if not $target -}}
-      {{- with .Site.GetPage $url -}}
-        {{- $target = .RelPermalink -}}
-        {{- $lang = .Language.Lang -}}
+  {{- if not $target -}}
+    {{- range site.Home.AllTranslations -}}
+      {{- if not $target -}}
+        {{- with .Site.GetPage $url -}}
+          {{- $target = .RelPermalink -}}
+          {{- $lang = .Language.Lang -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
-{{- end -}}
 
-{{- if not $target -}}
-  {{- $target = $url | relLangURL -}}
+  {{- if not $target -}}
+    {{- $target = $url | relLangURL -}}
+  {{- end -}}
 {{- end -}}
 
 {{- return dict "url" $target "lang" $lang -}}
