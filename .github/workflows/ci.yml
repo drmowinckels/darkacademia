@@ -70,7 +70,9 @@ jobs:
           extended: true
 
       - run: npm ci
-      - run: hugo --source exampleSite --minify --baseURL /
+      # No --baseURL override: the site's own absolute baseURL is what makes
+      # rel=canonical valid. A relative one scores seo 0.83.
+      - run: hugo --source exampleSite --minify
 
       # Accessibility, best practices and SEO are asserted; performance is reported
       # only, because a shared CI runner is too noisy to gate on.

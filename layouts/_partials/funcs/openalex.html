@@ -47,13 +47,13 @@
       {{- $json = .Content | transform.Unmarshal -}}
     {{- else -}}
       {{- $failed = true -}}
-      {{- warnf "darkacademia: OpenAlex fixture %q not found under assets/" $fixture -}}
+      {{- warnf "hugo-darkacademia: OpenAlex fixture %q not found under assets/" $fixture -}}
     {{- end -}}
   {{- else -}}
     {{- $response := try (resources.GetRemote $url) -}}
     {{- with $response.Err -}}
       {{- $failed = true -}}
-      {{- warnf "darkacademia: OpenAlex request failed (%s); publications fall back to BibTeX only" . -}}
+      {{- warnf "hugo-darkacademia: OpenAlex request failed (%s); publications fall back to BibTeX only" . -}}
     {{- else -}}
       {{- with $response.Value -}}
         {{- $json = . | transform.Unmarshal -}}
@@ -65,7 +65,7 @@
     {{- $count := int (index ($json.meta | default dict) "count" | default 0) -}}
     {{- $results := $json.results | default slice -}}
     {{- if gt $count (len $results) -}}
-      {{- warnf "darkacademia: OpenAlex reports %d works but only %d were fetched; raise params.publications.openalexMax (max 200)" $count (len $results) -}}
+      {{- warnf "hugo-darkacademia: OpenAlex reports %d works but only %d were fetched; raise params.publications.openalexMax (max 200)" $count (len $results) -}}
     {{- end -}}
 
     {{- range $results -}}

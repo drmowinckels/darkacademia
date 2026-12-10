@@ -34,8 +34,8 @@ As a git submodule:
 hugo new site my-site
 cd my-site
 git init
-git submodule add https://github.com/drmowinckels/darkacademia themes/darkacademia
-echo 'theme = "darkacademia"' >> hugo.toml
+git submodule add https://github.com/drmowinckels/hugo-darkacademia themes/hugo-darkacademia
+echo 'theme = "hugo-darkacademia"' >> hugo.toml
 hugo server
 ```
 
@@ -43,13 +43,13 @@ Or as a Hugo module:
 
 ```bash
 hugo mod init github.com/you/my-site
-hugo mod get github.com/drmowinckels/darkacademia
+hugo mod get github.com/drmowinckels/hugo-darkacademia
 ```
 
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/drmowinckels/darkacademia"
+    path = "github.com/drmowinckels/hugo-darkacademia"
 ```
 
 Requires Hugo **extended** 0.156 or newer (0.167+ recommended): the theme uses SCSS
@@ -60,7 +60,7 @@ compilation, content adapters and the current template layout.
 ```toml
 baseURL = "https://yourname.example/"
 title = "Your Name"
-theme = "darkacademia"
+theme = "hugo-darkacademia"
 
 [params]
 palette = "oxblood"
@@ -563,7 +563,7 @@ attribute, rather than leading to a 404.
 Only needed if you are changing the theme itself.
 
 ```bash
-cd themes/darkacademia
+cd themes/hugo-darkacademia
 npm install          # postinstall runs the whole build
 npm run build        # clean, sync vendors, build Tailwind
 npm run watch:css    # Tailwind in watch mode while editing
@@ -683,7 +683,7 @@ footer links to it automatically when the page exists. Configure with:
 
 ```toml
 [params.colophon]
-themeURL = "https://github.com/drmowinckels/darkacademia"
+themeURL = "https://github.com/drmowinckels/hugo-darkacademia"
 source = "https://github.com/you/your-site"   # optional
 textFace = "EB Garamond"                      # optional overrides
 labelFace = "Courier Prime"

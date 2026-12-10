@@ -1,6 +1,6 @@
 baseURL = "https://example.org/"
 title = "Marie Skłodowska-Curie"
-theme = "darkacademia"
+theme = "hugo-darkacademia"
 themesDir = "../.."
 
 defaultContentLanguage = "en"
@@ -64,7 +64,7 @@ photoCredit = 'Henri Manuel, c. 1920. <a href="https://commons.wikimedia.org/wik
 highlight = "Skłodowska-Curie"
 
 [params.colophon]
-themeURL = "https://github.com/drmowinckels/darkacademia"
+themeURL = "https://github.com/drmowinckels/hugo-darkacademia"
 
 [params.publications]
 bibtex = "publications.bib"

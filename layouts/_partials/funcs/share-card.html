@@ -12,7 +12,7 @@
 {{- $font := resources.Get "fonts/share-card.ttf" -}}
 
 {{- if not $colours -}}
-  {{- warnf "darkacademia: no share-card colours for palette %q; run 'npm run build:share' after adding a palette" $palette -}}
+  {{- warnf "hugo-darkacademia: no share-card colours for palette %q; run 'npm run build:share' after adding a palette" $palette -}}
 {{- end -}}
 
 {{- if and $base $font $colours -}}
