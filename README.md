@@ -566,10 +566,18 @@ npm run build:chroma # regenerate syntax-highlighting CSS (needs hugo on PATH)
 node tools/screenshot.mjs http://localhost:1313/ screens home
 ```
 
-`assets/css/vendor/`, `assets/js/vendor/`, `assets/scss/vendor/` and `static/webfonts/`
-are build output and **are committed**, which is what lets site authors skip npm.
-Re-run `npm run build:css` after adding Tailwind classes to a template, or the class
-will not exist in the stylesheet.
+`assets/css/vendor/`, `assets/js/vendor/`, `assets/scss/vendor/`, `assets/images/share/`,
+`data/share_card.json` and `static/webfonts/` are build output and **are committed**,
+which is what lets site authors skip npm. Re-run `npm run build:css` after adding
+Tailwind classes to a template, or the class will not exist in the stylesheet.
+
+> **Do not run the full `npm run build` while `hugo server` is running.** It begins by
+> deleting the vendor directories, and the server will notice the stylesheet disappear,
+> rebuild without it, and keep serving unstyled pages even once the files come back —
+> restarting the server is the only cure. During development use `npm run watch:css`,
+> or the one-shot `npm run build:css`, neither of which deletes anything. For the same
+> reason, never point a build's `--destination` inside `exampleSite/`: the server
+> watches that tree, so its own output retriggers it in a loop.
 
 The one piece of real logic is the BibTeX parser, and it has a test:
 `tools/test-publications.sh` pins both halves of the publication pipeline against
