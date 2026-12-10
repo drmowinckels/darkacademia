@@ -1,8 +1,8 @@
-name = "Hugo Academia"
+name = "Dark Academia"
 license = "MIT"
-licenselink = "https://github.com/drmowinckels/hugo-academia/blob/main/LICENSE.md"
+licenselink = "https://github.com/drmowinckels/darkacademia/blob/main/LICENSE.md"
 description = "Dark-academia Hugo theme for a single academic: EB Garamond and Courier Prime, parchment by day and a candlelit library by night. BibTeX- and OpenAlex-driven publications with Google Scholar metadata, CV, talks, teaching, projects and a blog. Tailwind CSS v4 and Alpine.js are pre-bundled — site users only need Hugo."
-homepage = "https://github.com/drmowinckels/hugo-academia"
+homepage = "https://github.com/drmowinckels/darkacademia"
 tags = ["academic", "research", "personal", "cv", "resume", "publications", "bibtex", "openalex", "blog", "multilingual", "responsive", "tailwindcss", "alpinejs", "font-awesome", "dark-mode", "dark-academia", "accessibility", "seo"]
 features = ["publications-from-bibtex", "publications-from-openalex", "google-scholar-metadata", "json-ld", "cv", "talks", "teaching", "projects", "blog", "multilingual", "dark-mode", "colour-presets", "print-stylesheet", "no-npm-required"]
 min_version = "0.146.0"

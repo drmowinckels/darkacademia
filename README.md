@@ -1,4 +1,4 @@
-# Hugo Academia
+# Dark Academia
 
 A dark-academia Hugo theme for one academic's website: an old-style text face, a
 typewriter for every label, parchment by day and a candlelit library by night.
@@ -34,8 +34,8 @@ As a git submodule:
 hugo new site my-site
 cd my-site
 git init
-git submodule add https://github.com/drmowinckels/hugo-academia themes/hugo-academia
-echo 'theme = "hugo-academia"' >> hugo.toml
+git submodule add https://github.com/drmowinckels/darkacademia themes/darkacademia
+echo 'theme = "darkacademia"' >> hugo.toml
 hugo server
 ```
 
@@ -43,13 +43,13 @@ Or as a Hugo module:
 
 ```bash
 hugo mod init github.com/you/my-site
-hugo mod get github.com/drmowinckels/hugo-academia
+hugo mod get github.com/drmowinckels/darkacademia
 ```
 
 ```toml
 [module]
   [[module.imports]]
-    path = "github.com/drmowinckels/hugo-academia"
+    path = "github.com/drmowinckels/darkacademia"
 ```
 
 Requires Hugo **extended** 0.146 or newer (0.167+ recommended): the theme uses SCSS
@@ -60,7 +60,7 @@ compilation, content adapters and the current template layout.
 ```toml
 baseURL = "https://yourname.example/"
 title = "Your Name"
-theme = "hugo-academia"
+theme = "darkacademia"
 
 [params]
 palette = "oxblood"
@@ -553,7 +553,7 @@ attribute, rather than leading to a 404.
 Only needed if you are changing the theme itself.
 
 ```bash
-cd themes/hugo-academia
+cd themes/darkacademia
 npm install          # postinstall runs the whole build
 npm run build        # clean, sync vendors, build Tailwind
 npm run watch:css    # Tailwind in watch mode while editing
@@ -673,7 +673,7 @@ footer links to it automatically when the page exists. Configure with:
 
 ```toml
 [params.colophon]
-themeURL = "https://github.com/drmowinckels/hugo-academia"
+themeURL = "https://github.com/drmowinckels/darkacademia"
 source = "https://github.com/you/your-site"   # optional
 textFace = "EB Garamond"                      # optional overrides
 labelFace = "Courier Prime"

@@ -16,7 +16,7 @@
     {{- i18n "colophon_built_with" }}
     <a href="https://gohugo.io/">Hugo {{ hugo.Version }}</a>
     {{- with $c.themeURL }} {{ i18n "colophon_and" }}
-      <a href="{{ . }}">{{ $c.themeName | default "Hugo Academia" }}</a>
+      <a href="{{ . }}">{{ $c.themeName | default "Dark Academia" }}</a>
     {{- end -}}.
     {{- with $c.source }}
       <a href="{{ . }}">{{ i18n "colophon_source" }}</a>.

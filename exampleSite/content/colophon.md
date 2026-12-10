@@ -4,7 +4,7 @@ layout: colophon
 lead: How this site is made.
 ---
 
-This site is a demonstration of the Hugo Academia theme, built around the published
+This site is a demonstration of the Dark Academia theme, built around the published
 work of Marie Skłodowska-Curie. The publications are generated from a single BibTeX
 file; the CV is generated from a YAML file; nothing on either page was typed twice.
 
